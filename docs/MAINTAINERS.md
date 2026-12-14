@@ -50,7 +50,7 @@ Cloudflare 直接连接本 GitHub 仓库，push `main` 由 Cloudflare 拉代码�
 - **`wrangler.toml` 必须含 `[assets] directory = "./dist"`**：新版 Git 连接项目走 Workers Builds，部署命令是 `wrangler deploy` 而非 `wrangler pages deploy`；`pages_build_output_dir` 只对传统 Pages 生效，用了会报 `Missing entry-point to Worker script or to assets directory`；
 - 控制台项目/Worker 名必须与 `wrangler.toml` 的 `name` 一致（均为 `shimai-poetry`），这是官方硬性要求，不一致会构建失败；
 - `scripts/build.mjs` 零依赖，按 `index.html` 的 `<script>` / `<link>` 实际引用复制文件到 `dist/`（26 个文件），新增数据文件同步 `index.html` 后无需改构建脚本；本地自检用 `npx wrangler deploy --dry-run`；
-- 项目名定为 `shimai-poetry`：`shimai.pages.dev` 已被他人占用且启用 Cloudflare Access 登录保护。部署成功后 Cloudflare 分配 `workers.dev` 子域，核对为 200 后回填 README；
+- 项目名定为 `shimai-poetry`：`shimai.pages.dev` 已被他人占用且启用 Cloudflare Access 登录保护。实际分配地址 **https://shimai-poetry.chenzhangchao.workers.dev/**（2026-12-14 首次成功部署，日志 `Uploaded 26 files` / `Success! Build completed.`），已回填 README；
 - **Git 集成项目不能改回 Direct Upload**，因此不要再加 `wrangler-action` 类工作流，也不要把 Deploy command 改成 `wrangler pages deploy`；
 - 两条渠道部署的是同一份内容，互不依赖；任一渠道挂掉，另一条仍可对外服务；
 - 同账号项目 `china_world_heritage` 是较早的 Pages Git 集成（0 个 Actions 工作流，`china-world-heritage.pages.dev` 返回 200），机制相同但部署环节不同，可作为 push 触发部署的参照。

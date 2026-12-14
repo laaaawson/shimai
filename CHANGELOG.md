@@ -3,6 +3,14 @@
 本项目采用 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格，日期为 `YYYY-MM-DD`。
 `package.json` 的版本号只表示工程结构版本，内容增补不逐一发版。
 
+## [1.2.2] - 2026-12-14 — Cloudflare 自动部署上线
+
+### 新增
+
+- Cloudflare Workers Builds 首次部署成功：日志 `Success! Uploaded 26 files`、`Uploaded shimai-poetry`、`Deployed shimai-poetry triggers`、`Success! Build completed.`，分配地址 **https://shimai-poetry.chenzhangchao.workers.dev/**。
+- README 顶部与部署章节、维护者手册回填实际域名；验证命令改为可直接执行的具体地址。
+- 至此两个公网渠道均可用：GitHub Pages（push main 自动发布）与 Cloudflare Workers Builds（Git 连接，push 自动部署），互不依赖。
+
 ## [1.2.1] - 2026-12-14 — 修复 Cloudflare Workers Builds 部署失败
 
 ### 修正

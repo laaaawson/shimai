@@ -9,7 +9,7 @@
 
 **在线预览**：<https://laaaawson.github.io/shimai/>（运行在 GitHub Pages 上，公网可访问，不依赖任何本地电脑；推送到 `main` 后约 1 分钟自动更新）
 
-备用分发：Cloudflare Workers Builds（控制台连接本 GitHub 仓库后自动部署，域名由 Cloudflare 分配，见[部署与自动发布](#部署与自动发布)）
+备用分发：<https://shimai-poetry.chenzhangchao.workers.dev/>（Cloudflare Workers Builds，连接本 GitHub 仓库后 push 自动部署，见[部署与自动发布](#部署与自动发布)）
 
 ---
 
@@ -173,13 +173,13 @@ git push origin add/<篇目或功能名>   # 然后开 Pull Request
 1. [Workers & Pages](https://dash.cloudflare.com/?to=%2F%3Aaccount%2Fworkers-and-pages) → **Create application** → **GitHub** → 选仓库 `laaaawson/shimai`；
 2. 项目/Worker 名填 **`shimai-poetry`**（必须与 `wrangler.toml` 的 `name` 一致，否则构建会失败）、Production branch = `main`；
 3. Build command = `npm run build`，Deploy command 保持默认 `npx wrangler deploy`（**不要**改成 `wrangler pages deploy`）；
-4. **Save and Deploy** → 日志出现 `Success: Build command completed` 且部署成功后，控制台给出 `workers.dev` 子域与 Preview URL。之后 push `main` 自动重新部署，PR 也有预览部署。
+4. **Save and Deploy** → 日志出现 `Success: Build command completed`、上传 26 个静态资产、`Success! Build completed.` 即部署成功。本项目实际分配的地址为 **<https://shimai-poetry.chenzhangchao.workers.dev/>**。之后 push `main` 自动重新部署，PR 也有预览部署。
 
-验证部署是否生效（把域名换成控制台实际分配的地址）：
+验证部署是否生效：
 
 ```bash
-curl -I https://<分配的子域>.workers.dev/                 # 200 且 server: cloudflare
-curl -s https://<分配的子域>.workers.dev/ | grep '<title>' # 诗脉 · 读懂诗人，再读他的诗
+curl -I https://shimai-poetry.chenzhangchao.workers.dev/                    # 200 且 server: cloudflare
+curl -s https://shimai-poetry.chenzhangchao.workers.dev/ | grep '<title>'   # 诗脉 · 读懂诗人，再读他的诗
 ```
 
 本地可先自检配置：`npm run build && npx wrangler deploy --dry-run`，应输出 `Read 28 files from the assets directory .../dist` 而不是缺 entry-point 的报错。
