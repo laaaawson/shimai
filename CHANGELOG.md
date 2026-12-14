@@ -10,7 +10,8 @@
 - `wrangler.toml` 去掉 `[assets] directory = "./dist"`（Workers Builds 形态），改为 `pages_build_output_dir = "./dist"`，与同账号已跑通的 Pages 项目 `china_world_heritage` 完全一致；避免控制台因检测到 Workers 资产配置而把仓库识别为 Worker 项目、执行 `npx wrangler deploy` 并分配 `*.workers.dev`。
 - README / MAINTAINERS 同步：明确**要删除的是 Worker（Workers Builds）项目而非 Pages 项目**；日志出现 `Deployed <项目名> triggers` 即说明 Worker 项目仍在。
 - 参照对象：`china_world_heritage` 的 `wrangler.toml` 为 `name` + `pages_build_output_dir` + `compatibility_date`，其站点 `china-world-heritage.pages.dev` 已验证 200。
-- 排错补充：日志出现 `It seems that you have run wrangler deploy on a Pages project` 说明 Pages 项目已建对、但 Deploy command 残留 `npx wrangler deploy`；改为 `npx wrangler pages deploy dist --project-name shimai-poetry` 或清空该字段。
+- 排错补充：日志出现 `It seems that you have run wrangler deploy on a Pages project` 说明 Pages 项目已建对、但 Deploy command 残留 `npx wrangler deploy`；改为 `npm run deploy:pages` 或清空该字段，改完需 Save 再触发新构建。
+- `package.json` 新增 `deploy:pages` 脚本（`npx wrangler pages deploy dist --project-name shimai-poetry`），供控制台 Deploy command 直接填写，避免长命令拼错。
 
 ## [1.2.3] - 2026-12-14 — Cloudflare 地址改为 pages.dev 短域名
 

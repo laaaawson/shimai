@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "deploy:pages": "npx wrangler pages deploy dist --project-name shimai-poetry",
     "check": "node scripts/validate.mjs",
     "check:strict": "node scripts/validate.mjs --strict",
     "stats": "node scripts/stats.mjs",
