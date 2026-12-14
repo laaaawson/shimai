@@ -18,6 +18,7 @@
 ### 文档补充
 
 - 新增「为什么 `china_world_heritage` 能直接部署」：`china_world_heritage` 创建于 2026-10-04，是旧版控制台的**存量 Pages Git 集成项目**（0 个 Actions、`Cloudflare Pages` check-run）；`shimai` 创建于 2026-12-14，改版后新建 Git 项目一律走 Workers Builds（官方 Git integration 文档首句 "For new Git-connected web applications, use Workers Builds"）。差异是创建时间与项目类型，不是仓库内容。
+- 排错新增「改掉地址名之后就访问不了」：地址由项目类型 + 项目名分配，改仓库文档不改变线上路由；能访问需「项目存在 + 至少一次成功部署 + 路由已配置」，核验靠 check-runs 的 `cloudflare-workers-and-pages` 与 Actions 步骤是否 skipped，而非改配置。
 - 新增「用 API 复刻传统 Pages Git 集成」：仍是 GA 的 `POST /accounts/{account_id}/pages/projects` 与 `POST .../projects/{project_name}/source`（Connect a Git repository，均需 `Pages Write`），README 给出两条可直接执行的 curl，已填 `owner_id=151591035`、`repo_id=1495915117`、`CF_ACCOUNT=a3bb63a0a6c32d7d9ddf4507342a5d41`；说明 GitHub App 仓库访问范围、13 个必填 `config` 字段、与 Direct Upload 互斥（走该路线不要配那两个 secrets）。`docs/MAINTAINERS.md` 同步。
 
 ### 待办（控制台侧）

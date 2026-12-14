@@ -239,6 +239,7 @@ curl -sS -X POST "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/page
 
 **当前方案（Direct Upload + Actions）**：
 
+- **「改掉地址名之后就访问不了」**：地址由 Cloudflare 的**项目类型 + 项目名**分配，仓库里 README / `wrangler.toml` 写的地址只是记录，改它不会改变线上路由。一个域名要能访问，必须同时满足：① 存在对应类型的项目；② 该项目有**至少一次成功部署**（把 `dist/` 的 26 个文件传上去）；③ Cloudflare 已自动配好路由。删掉原 Worker 项目后 `*.workers.dev` 立即失效，而新建的 Pages 项目若 0 次部署，`*.pages.dev` 同样是空壳。核验：看 commit 的 check-runs 是否有 `cloudflare-workers-and-pages` App（Git 集成项目是否存在），以及 Actions 里 `部署到 shimai-poetry.pages.dev` 步骤是否 `skipped`（secrets 未配 → 没有部署）；两者都指向「没有一次成功部署」，而不是配置写错了。GitHub Pages 那条渠道不依赖 Cloudflare，始终可用。
 - `Deploy Cloudflare Pages` 工作流显示跳过、日志出现 `未配置 CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID`：两个 secrets 没配齐，回到上面的第 3 步；配好后手动 Run workflow 即可，不必改代码。
 - 部署报 `Authentication error [code: 10000]` / `A request to the Cloudflare API (/pages/projects/shimai-poetry) failed`：token 缺少 **`Account | Cloudflare Pages | Edit`** 权限，或 `CLOUDFLARE_ACCOUNT_ID` 填错（本项目为 `a3bb63a0a6c32d7d9ddf4507342a5d41`）。在 My Profile → API Tokens 检查该 token 权限，不要用 Workers Builds 自动生成的那个。
 - 报 `Missing entry-point to Worker script or to assets directory`：说明部署误用了 `npx wrangler deploy`（Worker 形态）。工作流里用的是 `pages deploy dist`，**不要**照日志建议加回 `[assets]`，那会回到 `*.workers.dev`。
