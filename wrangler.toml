@@ -1,0 +1,5 @@
+# Cloudflare Pages 项目配置（Git 集成部署时由控制台读取构建设置，此文件用于本地 wrangler 与项目标识）
+# 与控制台项目名保持一致，产物目录由 npm run build 生成。
+name = "shimai-poetry"
+pages_build_output_dir = "./dist"
+compatibility_date = "2025-09-01"

@@ -9,7 +9,7 @@
 
 **在线预览**：<https://laaaawson.github.io/shimai/>（运行在 GitHub Pages 上，公网可访问，不依赖任何本地电脑；推送到 `main` 后约 1 分钟自动更新）
 
-备用分发：<https://shimai-poetry.pages.dev/>（Cloudflare Pages，配置两个 secrets 后启用，见[部署与自动发布](#部署与自动发布)）
+备用分发：<https://shimai-poetry.pages.dev/>（Cloudflare Pages，控制台连接本 GitHub 仓库后自动部署，见[部署与自动发布](#部署与自动发布)）
 
 ---
 
@@ -105,13 +105,16 @@ shimai/
 │   └── app.js              # 渲染层：hash 路由、页面、抽屉、linkify、名句高亮
 ├── scripts/
 │   ├── lib/data.mjs        # 公共装载模块（与浏览器同序合并执行）
+│   ├── build.mjs           # npm run build：零依赖组装 dist/（Cloudflare 构建用）
 │   ├── validate.mjs        # npm run check
 │   ├── stats.mjs           # npm run stats
 │   └── serve.mjs           # npm run serve
 ├── docs/
 │   ├── DATA_FORMAT.md      # 数据字典与新增数据规范
 │   └── MAINTAINERS.md      # 维护与发布流程
-├── .github/                # Issue / PR 模板、Actions（校验 + Pages 部署）
+├── wrangler.toml           # Cloudflare Pages 项目名与产物目录
+├── .node-version           # 构建环境 Node 版本
+├── .github/                # Issue / PR 模板、Actions（校验 + GitHub Pages 部署）
 ├── CONTRIBUTING.md         # 贡献指南
 ├── CHANGELOG.md
 ├── LICENSE                 # 代码：MIT
@@ -150,22 +153,47 @@ git push origin add/<篇目或功能名>   # 然后开 Pull Request
 
 ## 部署与自动发布
 
-本站是纯静态站，推送到 `main` 即发布，**不需要本地电脑常开**。仓库里有三条工作流：
+本站是纯静态站，推送到 `main` 即发布，**不需要本地电脑常开**。仓库里有两条 GitHub Actions 工作流：
 
 | 工作流 | 作用 |
 | --- | --- |
 | `Validate`（`validate.yml`） | 每次 PR / push 跑 `npm run check` 与规模统计 |
 | `Deploy Pages`（`pages.yml`） | 组装 `_site`（index.html + css/ + js/）并部署到 **GitHub Pages**，地址固定为 `https://laaaawson.github.io/shimai/` |
-| `Deploy Cloudflare Pages`（`cloudflare-pages.yml`） | 可选的第二渠道，配好凭据后部署到 **Cloudflare Pages**，地址形如 `https://shimai-poetry.pages.dev/` |
 
-启用 Cloudflare Pages（一次性，约 3 分钟）：
+### Cloudflare Pages：连接 GitHub 自动部署
 
-1. 在 [Cloudflare API Tokens](https://dash.cloudflare.com/?to=%2F%3Aaccount%2Fapi-tokens) 创建自定义 Token，权限为 **Account · Cloudflare Pages · Edit**；
-2. 在 Cloudflare 控制台的 Zone Overview 右侧 API 区找到 **Account ID**；
-3. 在 GitHub 仓库 **Settings → Secrets and variables → Actions** 新建两个 secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`；
-4. 下次推送 `main`（或在 Actions 里手动 `Run workflow`）即自动创建 `shimai-poetry` 项目并部署，地址为 `https://shimai-poetry.pages.dev/`（已确认该子域未被占用；`shimai.pages.dev` 属于他人且启用了登录保护，故未采用）。也可在 Cloudflare 里另绑自定义域名。
+除了 GitHub Actions，Cloudflare Pages 原生支持 **Git 集成**：push 到 `main` 时由 Cloudflare 自己拉代码、构建、发布，**不需要 API Token、不需要 secrets、不需要额外工作流**。本仓库已按此形态配置：
 
-未配置 secrets 时该工作流会**安全跳过**，不影响 GitHub Pages 与校验。两条渠道互不依赖，可只留其一。
+- `npm run build` → `scripts/build.mjs`（零依赖，按 `index.html` 的实际引用把入口与 25 个 JS/CSS 复制到 `dist/`）；
+- `wrangler.toml`：项目名 `shimai-poetry`、`pages_build_output_dir = "./dist"`；
+- `.node-version`：构建环境锁定 Node 22。
+
+一次性操作（Cloudflare 控制台，约 2 分钟）：
+
+1. [Workers & Pages](https://dash.cloudflare.com/?to=%2F%3Aaccount%2Fworkers-and-pages) → **Create application** → **Continue to Pages** → **Import an existing Git repository** → 选 **GitHub**，按提示授权（首次需允许 Cloudflare Pages 访问仓库）；
+2. 仓库选 `laaaawson/shimai` → **Begin setup**；
+3. **Set up builds and deployments**：项目名 `shimai-poetry`；Production branch = `main`；Framework preset 留空（无框架）；Build command = `npm run build`；Build output directory = `dist`；
+4. **Save and Deploy** → 构建日志跑完即得到 `https://shimai-poetry.pages.dev/`。之后每次 push `main` 自动重新部署，PR 还有预览部署。
+
+验证部署是否生效：
+
+```bash
+curl -I https://shimai-poetry.pages.dev/                    # 200 且 server: cloudflare
+curl -s https://shimai-poetry.pages.dev/ | grep '<title>'   # 诗脉 · 读懂诗人，再读他的诗
+```
+
+控制台项目页可看到 production URL 与对应 commit；改动一次内容并 push 后，部署列表应新增一条。
+
+> 项目名不要填 `shimai`：`shimai.pages.dev` 已被他人占用且启用 Cloudflare Access 登录保护，`shimai-poetry` 经 DNS 探测未分配。
+> Git 集成项目**不能**再改回 Direct Upload，所以仓库里不放 `wrangler-action` 工作流。两条渠道互不依赖，部署的是同一份内容。
+
+### 实证：同账号已跑通的 Git 集成
+
+`china_world_heritage`（<https://github.com/laaaawson/china_world_heritage>）是同一账号下已上线的 Cloudflare Pages 项目，可作为「push 即自动部署」的直接证据：
+
+- 仓库里 **0 个 GitHub Actions 工作流**（`actions/runs` 返回 `total_count: 0`），但 `https://china-world-heritage.pages.dev/` 返回 200、响应头 `server: cloudflare`；
+- 它的 `README.md` 写明部署方式：推送 GitHub → 控制台连接仓库 → 构建设置 `npm run build` / `dist` → 保存后自动部署；`wrangler.toml` 注释里也提到「Git 集成部署时」的控制台配置；
+- 本仓库沿用同样的构建设置，因此只需在控制台完成一次连接即可复现。
 
 ---
 

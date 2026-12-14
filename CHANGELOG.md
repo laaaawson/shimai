@@ -3,6 +3,19 @@
 本项目采用 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格，日期为 `YYYY-MM-DD`。
 `package.json` 的版本号只表示工程结构版本，内容增补不逐一发版。
 
+## [1.2.0] - 2026-12-14 — 改为 Cloudflare Git 集成自动部署
+
+### 修正
+
+- 移除 `.github/workflows/cloudflare-pages.yml`（Direct Upload + 两个 secrets）。Cloudflare 官方规定 **Git 集成项目不能切换回 Direct Upload**，两种方案互斥；改由 Cloudflare 控制台直接连接 GitHub 仓库自动部署。
+- 不再需要 `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`，也不再需要 Actions 工作流参与 Cloudflare 发布。
+
+### 新增
+
+- `scripts/build.mjs` + `npm run build`：零依赖按 `index.html` 的实际引用组装 `dist/`，供 Cloudflare 构建使用。
+- `wrangler.toml`（项目名 `shimai-poetry`、`pages_build_output_dir`）与 `.node-version`（Node 22）。
+- README 部署章节改为 Git 集成 4 步操作、验证命令与「同账号已跑通项目」的实证；维护者手册补充互斥与构建设置要点。
+
 ## [1.1.0] - 2026-12-14 — Cloudflare Pages 可选分发
 
 ### 新增
