@@ -1,7 +1,8 @@
 name: Deploy Cloudflare Pages
 
 # 可选的第二分发渠道：配好 secrets 后，推送 main 会同时部署到 Cloudflare Pages，
-# 拿到类似 https://shimai.pages.dev/ 的公网地址。未配置时安全跳过，GitHub Pages 不受影响。
+# 拿到 https://shimai-poetry.pages.dev/ 的公网地址。未配置时安全跳过，GitHub Pages 不受影响。
+# 注：shimai.pages.dev 已被他人占用且启用 Cloudflare Access，故项目名取 shimai-poetry。
 on:
   push:
     branches: [main]
@@ -45,7 +46,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages project create shimai --production-branch=main
+          command: pages project create shimai-poetry --production-branch=main
 
       - name: 部署
         if: steps.cf.outputs.ready == 'true'
@@ -53,5 +54,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy _site --project-name=shimai --branch=main
+          command: pages deploy _site --project-name=shimai-poetry --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}

@@ -7,9 +7,10 @@
 
 ### 新增
 
-- `.github/workflows/cloudflare-pages.yml`：可选的 Cloudflare Pages 自动部署，配好 `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` 后推送 `main` 即部署到 `shimai.pages.dev`；未配置凭据时安全跳过。
-- 首次部署会自动执行 `pages project create shimai`，不必先在 Cloudflare 控制台手工建项目。
+- `.github/workflows/cloudflare-pages.yml`：可选的 Cloudflare Pages 自动部署，配好 `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` 后推送 `main` 即部署到 `shimai-poetry.pages.dev`；未配置凭据时安全跳过。
+- 首次部署会自动执行 `pages project create shimai-poetry`，不必先在 Cloudflare 控制台手工建项目。
 - README 新增「部署与自动发布」章节（含三条工作流说明与 secrets 配置步骤），维护者手册补充 Cloudflare 渠道的维护要点。
+- 项目名避坑：`shimai.pages.dev` 已被他人占用并启用 Cloudflare Access，改用未被占用的 `shimai-poetry`。
 - 明确线上地址为 `https://laaaawson.github.io/shimai/`，公网可访问、不依赖本地电脑。
 
 ## [1.0.0] - 2026-12-14 — 首次开源

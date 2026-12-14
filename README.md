@@ -9,7 +9,7 @@
 
 **在线预览**：<https://laaaawson.github.io/shimai/>（运行在 GitHub Pages 上，公网可访问，不依赖任何本地电脑；推送到 `main` 后约 1 分钟自动更新）
 
-备用分发：<https://shimai.pages.dev/>（Cloudflare Pages，配置两个 secrets 后启用，见[部署与自动发布](#部署与自动发布)）
+备用分发：<https://shimai-poetry.pages.dev/>（Cloudflare Pages，配置两个 secrets 后启用，见[部署与自动发布](#部署与自动发布)）
 
 ---
 
@@ -156,14 +156,14 @@ git push origin add/<篇目或功能名>   # 然后开 Pull Request
 | --- | --- |
 | `Validate`（`validate.yml`） | 每次 PR / push 跑 `npm run check` 与规模统计 |
 | `Deploy Pages`（`pages.yml`） | 组装 `_site`（index.html + css/ + js/）并部署到 **GitHub Pages**，地址固定为 `https://laaaawson.github.io/shimai/` |
-| `Deploy Cloudflare Pages`（`cloudflare-pages.yml`） | 可选的第二渠道，配好凭据后部署到 **Cloudflare Pages**，地址形如 `https://shimai.pages.dev/` |
+| `Deploy Cloudflare Pages`（`cloudflare-pages.yml`） | 可选的第二渠道，配好凭据后部署到 **Cloudflare Pages**，地址形如 `https://shimai-poetry.pages.dev/` |
 
 启用 Cloudflare Pages（一次性，约 3 分钟）：
 
 1. 在 [Cloudflare API Tokens](https://dash.cloudflare.com/?to=%2F%3Aaccount%2Fapi-tokens) 创建自定义 Token，权限为 **Account · Cloudflare Pages · Edit**；
 2. 在 Cloudflare 控制台的 Zone Overview 右侧 API 区找到 **Account ID**；
 3. 在 GitHub 仓库 **Settings → Secrets and variables → Actions** 新建两个 secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`；
-4. 下次推送 `main`（或在 Actions 里手动 `Run workflow`）即自动创建 `shimai` 项目并部署。域名默认是 `<项目名>.pages.dev`，也可在 Cloudflare 里绑定自定义域名。
+4. 下次推送 `main`（或在 Actions 里手动 `Run workflow`）即自动创建 `shimai-poetry` 项目并部署，地址为 `https://shimai-poetry.pages.dev/`（已确认该子域未被占用；`shimai.pages.dev` 属于他人且启用了登录保护，故未采用）。也可在 Cloudflare 里另绑自定义域名。
 
 未配置 secrets 时该工作流会**安全跳过**，不影响 GitHub Pages 与校验。两条渠道互不依赖，可只留其一。
 

@@ -47,9 +47,9 @@ npm run serve                    # 人工点一遍新增篇目与相邻链路
 要点：
 
 - 工作流先用 shell 检查 secrets 是否存在，缺失时输出 notice 并跳过，不会让 CI 变红；
-- `pages project create shimai --production-branch=main` 加了 `continue-on-error`，只在首次部署时真正建项目，其后报错可忽略；
+- `pages project create shimai-poetry --production-branch=main` 加了 `continue-on-error`，只在首次部署时真正建项目，其后报错可忽略；
 - 两条渠道部署的是同一份 `index.html + css/ + js/`，内容完全一致；若其中一条挂了，另一条仍可对外服务；
-- 首次成功部署后，把实际分配到的 `*.pages.dev` 地址回填 README（若项目名被占用，Cloudflare 会加后缀）。
+- 项目名定为 `shimai-poetry`：`shimai.pages.dev` 已被他人占用且启用 Cloudflare Access 登录保护，`shimai-poetry.pages.dev` 经 DNS 探测未分配。首次部署成功后核对该地址是否为 200，若 Cloudflare 分配了带后缀的域名，回填 README。
 
 ### 版本与 CHANGELOG
 
