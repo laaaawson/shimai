@@ -15,9 +15,14 @@
 - `npm run deploy:pages` 补上 `--branch=main`，与工作流命令一致。
 - README 部署章节重写为 Direct Upload + Actions 的 4 步凭据配置、验证命令与当前方案排错；原 Git 集成排错保留为「历史排查记录」；`docs/MAINTAINERS.md` 同步；`wrangler.toml` 注释更新。
 
+### 文档补充
+
+- 新增「为什么 `china_world_heritage` 能直接部署」：`china_world_heritage` 创建于 2026-10-04，是旧版控制台的**存量 Pages Git 集成项目**（0 个 Actions、`Cloudflare Pages` check-run）；`shimai` 创建于 2026-12-14，改版后新建 Git 项目一律走 Workers Builds（官方 Git integration 文档首句 "For new Git-connected web applications, use Workers Builds"）。差异是创建时间与项目类型，不是仓库内容。
+- 新增「用 API 复刻传统 Pages Git 集成」：仍是 GA 的 `POST /accounts/{account_id}/pages/projects` 与 `POST .../projects/{project_name}/source`（Connect a Git repository，均需 `Pages Write`），README 给出两条可直接执行的 curl，已填 `owner_id=151591035`、`repo_id=1495915117`、`CF_ACCOUNT=a3bb63a0a6c32d7d9ddf4507342a5d41`；说明 GitHub App 仓库访问范围、13 个必填 `config` 字段、与 Direct Upload 互斥（走该路线不要配那两个 secrets）。`docs/MAINTAINERS.md` 同步。
+
 ### 待办（控制台侧）
 
-- 新建带 `Account | Cloudflare Pages | Edit` 的自定义 token，与 Account ID 一起写入仓库 secrets；建议删除遗留的同名 Worker（Workers Builds）项目。之后 push 即自动部署到 `https://shimai-poetry.pages.dev/`。
+- 二选一：① 新建带 `Account | Cloudflare Pages | Edit` 的自定义 token，与 Account ID 一起写入仓库 secrets（当前 Direct Upload + Actions 方案）；② 用带 `Pages Write` 的 token 执行上面两条 curl 建立 Git 集成项目（不配 secrets）。两者都能得到 `https://shimai-poetry.pages.dev/`，建议删除遗留的同名 Worker（Workers Builds）项目。
 
 ## [1.2.4] - 2026-12-14 — wrangler.toml 改回 Pages 形态
 

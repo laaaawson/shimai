@@ -194,6 +194,39 @@ curl -s https://shimai-poetry.pages.dev/ | grep '<title>'        # 诗脉 · 读
 > 项目名不要填 `shimai`：`shimai.pages.dev` 已被他人占用且启用 Cloudflare Access 登录保护。
 > 早期版本曾把 Direct Upload 换成 Pages Git 集成（官方规定 Git 集成项目不能切回 Direct Upload）；现因控制台不再提供 Git 集成入口，恢复 Direct Upload 由 Actions 承担。两条渠道（GitHub Pages / Cloudflare Pages）互不依赖，部署的是同一份内容。
 
+### 为什么 `china_world_heritage` 能直接部署
+
+`china_world_heritage` 仓库创建于 **2026-10-04**，是旧版控制台创建的**存量 Pages Git 集成项目**：0 个 GitHub Actions 工作流，但每个 commit 都有 GitHub App `cloudflare-workers-and-pages` 写入的 `Cloudflare Pages` 检查，`china-world-heritage.pages.dev` 返回 200。Cloudflare 继续支持存量项目，所以它能一直「push 即部署」。
+
+`shimai` 创建于 **2026-12-14**（改版后），新建的 Git 连接项目一律走 Workers Builds——官方 [Git integration 文档](https://developers.cloudflare.com/pages/get-started/git-integration/) 开头即写明「For new Git-connected web applications, use Workers Builds」。差异是**项目创建时间与类型**，不是仓库内容、不是构建命令、也不是账号权限。
+
+### 可选：用 API 复刻传统 Pages Git 集成
+
+控制台不给入口，但 **Pages REST API 的 Git 集成端点仍是 GA**：`POST /accounts/{account_id}/pages/projects`（`Pages Write`）与 `POST /accounts/{account_id}/pages/projects/{project_name}/source`（Connect a Git repository，`Pages Write`）。用它们可以建出与 `china_world_heritage` 完全同型的项目，push 自动部署、不需要 secrets、不需要仓库内工作流。
+
+前提：GitHub 账号已连接 Cloudflare（`china_world_heritage` 的 check-run 已证明 GitHub App `cloudflare-workers-and-pages` 已授权该账号）；若 App 的仓库访问范围是「仅选定仓库」，需在 GitHub → Settings → Applications → Cloudflare Pages → Configure 里把 `shimai` 加进去。再准备一个带 **`Pages Write`** 权限的 API Token。
+
+```bash
+export CF_TOKEN="<带 Pages Write 的 API Token>"
+export CF_ACCOUNT="a3bb63a0a6c32d7d9ddf4507342a5d41"
+
+# 1) 创建 Pages 项目（构建设置与控制台一致）
+curl -sS -X POST "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/pages/projects" \
+  -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+  --data '{"name":"shimai-poetry","production_branch":"main","build_config":{"build_command":"npm run build","destination_dir":"dist","build_caching":true}}'
+
+# 2) 连接 GitHub 仓库，启用 Git 集成部署
+curl -sS -X POST "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/pages/projects/shimai-poetry/source" \
+  -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+  --data '{"type":"github","config":{"owner":"laaaawson","owner_id":"151591035","repo_name":"shimai","repo_id":"1495915117","production_branch":"main","deployments_enabled":true,"production_deployments_enabled":true,"pr_comments_enabled":true,"preview_deployment_setting":"all","preview_branch_includes":[],"preview_branch_excludes":[],"path_includes":[],"path_excludes":[]}}'
+```
+
+`owner_id` / `repo_id` 来自 GitHub API（`users/laaaawson` 与 `repos/laaaawson/shimai` 的 `id`），上面已填好。`source` 的 13 个 `config` 字段在 API 中均为必填（`deployments_enabled` 已废弃但仍需给出）。若第 1 步返回项目已存在，跳过第 1 步直接执行第 2 步；若占用名字的是 Worker（Workers Builds）项目，先在控制台删掉它。
+
+成功后 push `main` 由 Cloudflare 直接构建并发布 `dist/`，`https://shimai-poetry.pages.dev/` 生效，commit 上出现 `Cloudflare Pages: Deployed successfully` 检查——与 `china_world_heritage` 完全一致。
+
+> **两条路线互斥**：走 API Git 集成就不要配置 `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` 这两个 secrets，否则 `cloudflare-pages.yml` 会尝试 Direct Upload 到同一个 Git 集成项目。当前 secrets 未配，工作流安全跳过，两者不冲突；任选其一即可。
+
 ### 背景实证：同账号已跑通的 Pages 项目
 
 `china_world_heritage`（<https://github.com/laaaawson/china_world_heritage>）是同一账号下已上线的 Cloudflare Pages 项目，说明 `<项目名>.pages.dev` 这条短地址确实可用：

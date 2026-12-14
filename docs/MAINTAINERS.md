@@ -56,6 +56,8 @@ npm run serve                    # 人工点一遍新增篇目与相邻链路
 - 两条渠道部署的是同一份内容，互不依赖；任一渠道挂掉，另一条仍可对外服务；
 - 同账号 `china_world_heritage` 是**旧版控制台创建的传统 Pages Git 集成**（0 个 Actions 工作流、每 commit 有 `Cloudflare Pages: Deployed successfully` check-run、`china-world-heritage.pages.dev` 返回 200），证明 `<项目名>.pages.dev` 可用，但新版控制台已无法复现该创建入口。
 
+**为何 `china_world_heritage` 能「直接部署」**：该项目仓库创建于 2026-10-04，是旧版控制台创建的**存量 Pages Git 集成项目**（0 个 Actions、每 commit 有 `Cloudflare Pages` check-run）；Cloudflare 继续支持存量项目，但新版控制台新建 Git 项目一律导向 Workers Builds（官方 Git integration 文档首句 "For new Git-connected web applications, use Workers Builds"）。差异是创建时间与项目类型，不是仓库内容或权限。若想复刻，可用仍为 GA 的 Pages API：`POST /accounts/{account_id}/pages/projects`（`Pages Write`）建项目 + `POST /accounts/{account_id}/pages/projects/{project_name}/source`（Connect a Git repository，`Pages Write`）连仓库，完整 curl 见 [README](../README.md#可选：用-api-复刻传统-pages-git-集成)；`owner_id=151591035`、`repo_id=1495915117`。走该路线时**不要**配那两个 secrets（Git 集成与 Direct Upload 互斥）。
+
 历史排查记录（1.2.0–1.2.4 的 Git 集成路线）：日志出现 `Executing user deploy command: npx wrangler deploy` / `Deployed <项目名> triggers` / `*.workers.dev` 即 Workers Builds 项目；`It seems that you have run wrangler deploy on a Pages project` + `Missing entry-point...` 说明 Pages 项目已建对但 Deploy command 残留；`Authentication error [code: 10000]` 说明 Workers Builds 自动生成 token 无 Cloudflare Pages 权限（其权限为 Account Settings/Workers Scripts/Workers KV/Workers R2/Workers Routes/User Details），账号是 Super Administrator 也无效，受限的是 token。地址由**项目类型**决定，改仓库文件或在旧项目上重试部署都不会变成 `pages.dev`。
 
 ### 版本与 CHANGELOG
