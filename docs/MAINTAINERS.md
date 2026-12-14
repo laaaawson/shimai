@@ -50,8 +50,8 @@ Cloudflare 直接连接本 GitHub 仓库，push `main` 由 Cloudflare 拉代码�
 - 构建设置：Framework preset = None，Build command = `npm run build`，**Build output directory = `dist`**，Production branch = `main`；Node 版本由 `.node-version` 锁定为 22（实测 `nodejs@22.24.0`）；
 - 项目名 `shimai-poetry` 决定地址 **https://shimai-poetry.pages.dev/**（`shimai.pages.dev` 已被他人占用且启用 Cloudflare Access 登录保护）；
 - **名称冲突**：同账号下原 Workers Builds 项目也叫 `shimai-poetry`，新建 Pages 项目前须先在该项目 → Settings → General → Delete project 删除（或改名）；原地址 `https://shimai-poetry.chenzhangchao.workers.dev/` 随之停用；
-- **判据**：构建日志出现 `Executing user deploy command: npx wrangler deploy` / `Deployed <项目名> triggers` / `*.workers.dev`，即为 Workers Builds 项目（2026-12-14 21:13Z 的部署日志即属此类）；地址由项目类型决定，改仓库配置或在旧项目上重试部署都无效，必须新建传统 Pages 项目；
-- `wrangler.toml` 保留 `name` 与 `[assets] directory = "./dist"`，仅用于 Workers Builds 形态回退与本地 `npx wrangler deploy --dry-run` 自检；Pages 构建不读它，也不执行 `wrangler deploy`；
+- **判据**：构建日志出现 `Executing user deploy command: npx wrangler deploy` / `Deployed <项目名> triggers` / `*.workers.dev`，即为 Workers Builds 项目（2026-12-14 21:13Z 与 21:4x 两次部署日志均属此类）；地址由项目类型决定，改仓库配置或在旧项目上重试部署都无效。要删除的是那个 **Worker 项目**（不是 Pages 项目），再新建传统 Pages 项目；
+- `wrangler.toml` 为 **Pages 形态**：`name = "shimai-poetry"` + `pages_build_output_dir = "./dist"`（与同账号 `china_world_heritage` 一致），不含 `[assets]`；1.2.4 起由 Workers Builds 形态改回，避免控制台把仓库识别为 Worker 项目而执行 `npx wrangler deploy`；
 - `scripts/build.mjs` 零依赖，按 `index.html` 的 `<script>` / `<link>` 实际引用复制文件到 `dist/`（26 个文件），新增数据文件同步 `index.html` 后无需改构建脚本；
 - **Git 集成项目不能改回 Direct Upload**，因此不要再加 `wrangler-action` 类工作流；
 - 两条渠道部署的是同一份内容，互不依赖；任一渠道挂掉，另一条仍可对外服务；

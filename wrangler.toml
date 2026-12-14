@@ -1,13 +1,12 @@
-# Wrangler 配置（保留给 Workers Builds 形态，供回退或本地自检使用）
-# 当前对外部署形态：Cloudflare Pages Git 集成，
-# 控制台构建设置 = npm run build / Build output directory = dist，
-# 地址为 https://shimai-poetry.pages.dev/；Pages 部署不执行 wrangler deploy。
+# Cloudflare Pages（传统 Git 集成）配置
+# 控制台入口：Create application → 页面底部 Get started / Continue to Pages
+#             → Import an existing Git repository
+# 构建设置：Build command = npm run build，Build output directory = dist
+# 对外地址：https://shimai-poetry.pages.dev/
+# 形态与同账号已跑通的 Pages 项目 china_world_heritage 保持一致。
 #
-# 若改用 Workers Builds（新建 Git 连接项目，部署命令默认 npx wrangler deploy）：
-# 项目名必须与下面的 name 一致，且 [assets] 指向构建产物目录，
-# 否则会报 "Missing entry-point to Worker script or to assets directory"。
+# 不要改回 [assets]（Workers Builds 形态）：那会让部署走 npx wrangler deploy
+# 并分配 <项目名>.<账户子域>.workers.dev，而不是 <项目名>.pages.dev。
 name = "shimai-poetry"
+pages_build_output_dir = "./dist"
 compatibility_date = "2025-09-01"
-
-[assets]
-directory = "./dist"

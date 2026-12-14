@@ -168,7 +168,7 @@ git push origin add/<篇目或功能名>   # 然后开 Pull Request
 
 - `npm run build` → `scripts/build.mjs`（零依赖，按 `index.html` 的实际引用把入口与 25 个 JS/CSS 复制到 `dist/`，共 26 个文件）；
 - `.node-version`：构建环境锁定 Node 22（Cloudflare 日志实测 `nodejs@22.24.0`）；
-- `wrangler.toml` 保留 `name = "shimai-poetry"` 与 `[assets] directory = "./dist"`，供 **Workers Builds** 形态使用；传统 Pages Git 集成不执行 `wrangler deploy`，构建设置以控制台填写的 Build command / Build output directory 为准。
+- `wrangler.toml` 为 **Pages 形态**：`name = "shimai-poetry"` + `pages_build_output_dir = "./dist"`，与同账号已跑通的 `china_world_heritage` 一致；控制台构建设置仍以 Build command / Build output directory 为准，不执行 `wrangler deploy`。**不要**改回 `[assets]`（Workers Builds 形态），否则会被识别为 Worker 项目并分配 `*.workers.dev` 域名。
 
 一次性操作（Cloudflare 控制台，约 2 分钟）：
 
@@ -179,7 +179,7 @@ git push origin add/<篇目或功能名>   # 然后开 Pull Request
 
 > ⚠️ 同账号下若仍存在名为 `shimai-poetry` 的 Workers Builds 项目，名称会冲突：先在该项目 → Settings → General → Delete project 删除（或改名），再新建 Pages 项目。原地址 `https://shimai-poetry.chenzhangchao.workers.dev/` 随之停用。
 
-> 🔎 **如何确认选对了项目类型**：创建页若只有 **Build command** 与 **Build output directory** → 传统 Pages（正确）；若出现 **Deploy command**（默认 `npx wrangler deploy`）→ 选成了 Workers Builds。构建日志里出现 `Executing user deploy command: npx wrangler deploy`、`Deployed <项目名> triggers` 或 `https://<项目名>.<账户子域>.workers.dev`，都说明是在旧的 Workers Builds 项目上部署：**地址由项目类型决定，改仓库文件、改 Deploy command 或在旧项目上重新部署都不会得到 `pages.dev` 域名**，必须新建 Pages 项目。
+> 🔎 **如何确认选对了项目类型**：创建页若只有 **Build command** 与 **Build output directory** → 传统 Pages（正确）；若出现 **Deploy command**（默认 `npx wrangler deploy`）→ 选成了 Workers Builds。构建日志里出现 `Executing user deploy command: npx wrangler deploy`、`Deployed <项目名> triggers` 或 `https://<项目名>.<账户子域>.workers.dev`，都说明是在旧的 Workers Builds 项目上部署：**地址由项目类型决定，改仓库文件、改 Deploy command 或在旧项目上重新部署都不会得到 `pages.dev` 域名**，必须新建 Pages 项目。另注意要删除的是那个 **Worker（Workers Builds）项目**，不是 Pages 项目；`Deployed shimai-poetry triggers` 出现即说明 Worker 项目仍然存在。
 
 验证部署是否生效：
 
@@ -202,7 +202,7 @@ curl -s https://shimai-poetry.pages.dev/ | grep '<title>'        # 诗脉 · 读
 
 ### 排错
 
-- 若构建日志出现 `Success: Build command completed` 后报 `✘ [ERROR] Missing entry-point to Worker script or to assets directory`，说明项目仍走 Workers Builds（`npx wrangler deploy`），需要 `wrangler.toml` 含 `[assets] directory = "./dist"`；传统 Pages 由控制台直接发布 `dist/`，不会出现这一步。
+- 若构建日志出现 `Success: Build command completed` 后报 `✘ [ERROR] Missing entry-point to Worker script or to assets directory`，说明项目仍走 Workers Builds（`npx wrangler deploy`），即选错了项目类型；**不要**加回 `[assets]` 补救（那只会继续得到 `*.workers.dev`），应删除该 Worker 项目并新建 Pages 项目；传统 Pages 由控制台直接发布 `dist/`，不会出现这一步。
 - 若 Pages 部署后页面 404 或资源加载不全，检查 **Build output directory 是否为 `dist`**（不是仓库根目录，也不是 `dist/` 的子目录）、Build command 是否为 `npm run build`，以及 `.node-version` 是否被覆盖。
 - 若控制台提示项目名已被占用，参见上方的名称冲突说明（先删除同名的 Workers Builds 项目）。
 

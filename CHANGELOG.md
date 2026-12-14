@@ -3,6 +3,14 @@
 本项目采用 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格，日期为 `YYYY-MM-DD`。
 `package.json` 的版本号只表示工程结构版本，内容增补不逐一发版。
 
+## [1.2.4] - 2026-12-14 — wrangler.toml 改回 Pages 形态
+
+### 修正
+
+- `wrangler.toml` 去掉 `[assets] directory = "./dist"`（Workers Builds 形态），改为 `pages_build_output_dir = "./dist"`，与同账号已跑通的 Pages 项目 `china_world_heritage` 完全一致；避免控制台因检测到 Workers 资产配置而把仓库识别为 Worker 项目、执行 `npx wrangler deploy` 并分配 `*.workers.dev`。
+- README / MAINTAINERS 同步：明确**要删除的是 Worker（Workers Builds）项目而非 Pages 项目**；日志出现 `Deployed <项目名> triggers` 即说明 Worker 项目仍在。
+- 参照对象：`china_world_heritage` 的 `wrangler.toml` 为 `name` + `pages_build_output_dir` + `compatibility_date`，其站点 `china-world-heritage.pages.dev` 已验证 200。
+
 ## [1.2.3] - 2026-12-14 — Cloudflare 地址改为 pages.dev 短域名
 
 ### 修正
