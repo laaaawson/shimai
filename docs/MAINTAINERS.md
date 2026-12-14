@@ -44,9 +44,11 @@ npm run serve                    # 人工点一遍新增篇目与相邻链路
 
 控制台改版后，「创建应用程序 → 来自 Git 仓库 → 使用 GitHub 继续」直达 Workers Builds（`*.workers.dev`），传统 Pages Git 集成入口不再提供。因此由仓库内 `.github/workflows/cloudflare-pages.yml` 在 push `main` 时构建并发布到 **Pages Direct Upload** 项目，仍然是通过 GitHub 自动部署。配置步骤与排错见 [README 的部署章节](../README.md#部署与自动发布)。
 
+**对外地址定为 `https://shimai-poetry.pages.dev/`（1.2.6）**：workers.dev 的路由格式固定为 `<项目名>.<账户子域>.workers.dev`，账户子域无法省略或由仓库改动，只有 Pages 的 `<项目名>.pages.dev` 不含账户信息，因此用它替换带用户名的旧地址。仓库配置无需变动。
+
 要点：
 
-- 一次性凭据：My Profile → API Tokens 新建带 **`Account | Cloudflare Pages | Edit`** 的自定义 token（明文只显示一次），连同 Account ID（`a3bb63a0a6c32d7d9ddf4507342a5d41`）写入仓库 secrets `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`；未配置时工作流安全跳过；
+- 一次性凭据：My Profile → API Tokens 新建带 **`Account | Cloudflare Pages | Edit`** 的自定义 token（明文只显示一次），连同 Account ID（`a3bb63a0a6c32d7d9ddf4507342a5d41`）写入仓库 secrets `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`；未配置时工作流安全跳过。**当前状态（1.2.6）**：两个 secrets 尚未配置，部署步骤全部 `skipped`，短域名还没有第一次成功部署；配好后手动 Run workflow 或 push `main` 即生效；
 - 工作流：检查凭据 → `npm run build` → 首次 `pages project create shimai-poetry --production-branch=main`（`continue-on-error`，项目已存在时忽略）→ `pages deploy dist --project-name=shimai-poetry --branch=main`，用 `cloudflare/wrangler-action@v4` 注入凭据；`workflow_dispatch` 可手动触发；
 - 项目名 `shimai-poetry` 决定地址 **https://shimai-poetry.pages.dev/**（`shimai.pages.dev` 已被他人占用且启用 Cloudflare Access 登录保护）；
 - `npm run deploy:pages`（`npx wrangler pages deploy dist --project-name=shimai-poetry --branch=main`）供本地或控制台备用，与工作流命令一致；

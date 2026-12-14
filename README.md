@@ -9,7 +9,7 @@
 
 **在线预览**：<https://laaaawson.github.io/shimai/>（运行在 GitHub Pages 上，公网可访问，不依赖任何本地电脑；推送到 `main` 后约 1 分钟自动更新）
 
-备用分发：<https://shimai-poetry.pages.dev/>（Cloudflare Pages，由 `cloudflare-pages.yml` 工作流在 push 时自动部署，见[部署与自动发布](#部署与自动发布)）
+备用分发：<https://shimai-poetry.pages.dev/>（Cloudflare Pages 短域名，**不含账户名**，由 `cloudflare-pages.yml` 工作流在 push 时自动部署；首次生效需配置两个 secrets，见[部署与自动发布](#部署与自动发布)）
 
 ---
 
@@ -163,6 +163,8 @@ git push origin add/<篇目或功能名>   # 然后开 Pull Request
 
 ### Cloudflare：通过 GitHub Actions 自动部署（Pages Direct Upload）
 
+**为什么换地址能去掉内嵌的账户名**：Cloudflare 的 workers.dev 路由格式固定为 `<项目名>.<账户子域>.workers.dev`，`<账户子域>` 是账号级设置，仓库改不了、也**不能省略**（不存在 `<项目名>.workers.dev` 这种地址）；控制台的 Workers & Pages → Your subdomain → Change 只能把它换成另一个字符串，且会影响该账号下所有 Worker。因此本项目把对外备用地址固定为 **<https://shimai-poetry.pages.dev/>** —— Cloudflare Pages 分配的 `<项目名>.pages.dev` 不含任何账户信息。代价是发布必须由 Pages 项目承担。
+
 Cloudflare 控制台改版后，「创建应用程序 → 来自 Git 仓库 → **使用 GitHub 继续**」只会进入 **Workers Builds** 创建页（有「部署命令」「预览命令」，分配 `<项目名>.<账户子域>.workers.dev`），传统 **Pages Git 集成**入口（Continue to Pages / Get started）已不再提供。为拿到 `https://shimai-poetry.pages.dev/`，本项目改用 **Pages Direct Upload 项目 + GitHub Actions**：push `main` 由工作流构建并发布，仍然是通过 GitHub 自动部署，不依赖本地电脑。
 
 仓库侧准备：
@@ -171,6 +173,8 @@ Cloudflare 控制台改版后，「创建应用程序 → 来自 Git 仓库 → 
 - `.node-version`：构建环境锁定 Node 22；`wrangler.toml` 保持 **Pages 形态**（`name = "shimai-poetry"` + `pages_build_output_dir = "./dist"`），**不要**改回 `[assets]`（Workers Builds 形态）；
 - `npm run deploy:pages`：`npx wrangler pages deploy dist --project-name=shimai-poetry --branch=main`，供本地或控制台备用；
 - `.github/workflows/cloudflare-pages.yml`：检查凭据 → `npm run build` → 首次自动执行 `pages project create shimai-poetry --production-branch=main` → `pages deploy dist`。**未配置 secrets 时安全跳过**，不影响 GitHub Pages。
+
+**当前状态（1.2.6 核验）**：仓库侧已就绪并同步到 GitHub；但仓库 secrets 数为 0，`Deploy Cloudflare Pages` 里的 `构建 dist/`、首次创建项目、`部署到 shimai-poetry.pages.dev` 三步均 `skipped`，短域名还没有**第一次成功部署**，暂时是空壳。GitHub Pages 那条渠道不受影响，始终可用。下面 4 步是唯一剩余的一次性动作，配完即长期自动生效。
 
 一次性操作（约 3 分钟）：
 

@@ -3,6 +3,22 @@
 本项目采用 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格，日期为 `YYYY-MM-DD`。
 `package.json` 的版本号只表示工程结构版本，内容增补不逐一发版。
 
+## [1.2.6] - 2026-12-14 — 对外地址去掉账户名，定为 pages.dev 短域名
+
+### 决定
+
+- 用户要求去掉 `https://shimai-poetry.chenzhangchao.workers.dev/` 中内嵌的账户子域。Cloudflare 官方 [workers.dev 文档](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/) 明确路由格式固定为 `<Worker 名>.<账户子域>.workers.dev`：账户子域只能在控制台 Workers & Pages → Your subdomain → **Change** 改名（账号级，影响所有 Worker），仓库侧无法省略，也不存在 `<项目名>.workers.dev`。故改用 `<项目名>.pages.dev` 形态，对外备用地址固定为 **<https://shimai-poetry.pages.dev/>**，不含任何账户信息；旧的 `*.workers.dev` 地址随遗留 Worker 项目删除而停用。
+- 仓库配置无需改动：`wrangler.toml` 保持 Pages 形态（`name` + `pages_build_output_dir`），`cloudflare-pages.yml` 工作流、`npm run build` / `deploy:pages` 均已就绪。
+
+### 核验（提交时实测）
+
+- 远程 `main` 已同步；GitHub Actions 三条工作流最近一次均 success，但 `Deploy Cloudflare Pages` 的部署步骤全部 `skipped`（仓库 secrets `total_count: 0`），因此短域名尚未有第一次成功部署；`https://laaaawson.github.io/shimai/` 正常可用。
+- 唯一剩余的一次性操作：在 GitHub 配 `CLOUDFLARE_API_TOKEN`（含 `Account | Cloudflare Pages | Edit`）与 `CLOUDFLARE_ACCOUNT_ID`，然后手动 Run workflow 或 push `main`；配好后每次 push 自动更新，无需再改代码。
+
+### 文档
+
+- README 顶部备用分发标注「不含账户名」，部署章节补充「为什么 pages.dev 能去掉用户名」、当前状态与核验判据；维护者手册同步。
+
 ## [1.2.5] - 2026-12-14 — 改用 GitHub Actions 自动部署 Cloudflare Pages
 
 ### 背景
