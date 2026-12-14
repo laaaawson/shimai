@@ -9,7 +9,7 @@
 
 **在线预览**：<https://laaaawson.github.io/shimai/>（运行在 GitHub Pages 上，公网可访问，不依赖任何本地电脑；推送到 `main` 后约 1 分钟自动更新）
 
-备用分发：<https://shimai-poetry.pages.dev/>（Cloudflare Pages，控制台连接本 GitHub 仓库后自动部署，见[部署与自动发布](#部署与自动发布)）
+备用分发：Cloudflare Workers Builds（控制台连接本 GitHub 仓库后自动部署，域名由 Cloudflare 分配，见[部署与自动发布](#部署与自动发布)）
 
 ---
 
@@ -160,32 +160,32 @@ git push origin add/<篇目或功能名>   # 然后开 Pull Request
 | `Validate`（`validate.yml`） | 每次 PR / push 跑 `npm run check` 与规模统计 |
 | `Deploy Pages`（`pages.yml`） | 组装 `_site`（index.html + css/ + js/）并部署到 **GitHub Pages**，地址固定为 `https://laaaawson.github.io/shimai/` |
 
-### Cloudflare Pages：连接 GitHub 自动部署
+### Cloudflare：连接 GitHub 自动部署（Workers Builds）
 
-除了 GitHub Actions，Cloudflare Pages 原生支持 **Git 集成**：push 到 `main` 时由 Cloudflare 自己拉代码、构建、发布，**不需要 API Token、不需要 secrets、不需要额外工作流**。本仓库已按此形态配置：
+除了 GitHub Actions，Cloudflare 的 **Git 集成 / Workers Builds** 可在 push 到 `main` 时自动拉代码、构建、发布，**不需要 API Token、不需要 secrets、不需要仓库内工作流**。新建的 Git 连接项目默认部署命令是 `npx wrangler deploy`，因此本仓库按 Workers 静态资产形态配置：
 
-- `npm run build` → `scripts/build.mjs`（零依赖，按 `index.html` 的实际引用把入口与 25 个 JS/CSS 复制到 `dist/`）；
-- `wrangler.toml`：项目名 `shimai-poetry`、`pages_build_output_dir = "./dist"`；
-- `.node-version`：构建环境锁定 Node 22。
+- `npm run build` → `scripts/build.mjs`（零依赖，按 `index.html` 的实际引用把入口与 25 个 JS/CSS 复制到 `dist/`，共 26 个文件）；
+- `wrangler.toml`：`name = "shimai-poetry"`、`[assets] directory = "./dist"` —— **`[assets]` 是必需的**，否则 `wrangler deploy` 报 `Missing entry-point to Worker script or to assets directory`；
+- `.node-version`：构建环境锁定 Node 22（Cloudflare 日志实测 `nodejs@22.24.0`）。
 
 一次性操作（Cloudflare 控制台，约 2 分钟）：
 
-1. [Workers & Pages](https://dash.cloudflare.com/?to=%2F%3Aaccount%2Fworkers-and-pages) → **Create application** → **Continue to Pages** → **Import an existing Git repository** → 选 **GitHub**，按提示授权（首次需允许 Cloudflare Pages 访问仓库）；
-2. 仓库选 `laaaawson/shimai` → **Begin setup**；
-3. **Set up builds and deployments**：项目名 `shimai-poetry`；Production branch = `main`；Framework preset 留空（无框架）；Build command = `npm run build`；Build output directory = `dist`；
-4. **Save and Deploy** → 构建日志跑完即得到 `https://shimai-poetry.pages.dev/`。之后每次 push `main` 自动重新部署，PR 还有预览部署。
+1. [Workers & Pages](https://dash.cloudflare.com/?to=%2F%3Aaccount%2Fworkers-and-pages) → **Create application** → **GitHub** → 选仓库 `laaaawson/shimai`；
+2. 项目/Worker 名填 **`shimai-poetry`**（必须与 `wrangler.toml` 的 `name` 一致，否则构建会失败）、Production branch = `main`；
+3. Build command = `npm run build`，Deploy command 保持默认 `npx wrangler deploy`（**不要**改成 `wrangler pages deploy`）；
+4. **Save and Deploy** → 日志出现 `Success: Build command completed` 且部署成功后，控制台给出 `workers.dev` 子域与 Preview URL。之后 push `main` 自动重新部署，PR 也有预览部署。
 
-验证部署是否生效：
+验证部署是否生效（把域名换成控制台实际分配的地址）：
 
 ```bash
-curl -I https://shimai-poetry.pages.dev/                    # 200 且 server: cloudflare
-curl -s https://shimai-poetry.pages.dev/ | grep '<title>'   # 诗脉 · 读懂诗人，再读他的诗
+curl -I https://<分配的子域>.workers.dev/                 # 200 且 server: cloudflare
+curl -s https://<分配的子域>.workers.dev/ | grep '<title>' # 诗脉 · 读懂诗人，再读他的诗
 ```
 
-控制台项目页可看到 production URL 与对应 commit；改动一次内容并 push 后，部署列表应新增一条。
+本地可先自检配置：`npm run build && npx wrangler deploy --dry-run`，应输出 `Read 28 files from the assets directory .../dist` 而不是缺 entry-point 的报错。
 
-> 项目名不要填 `shimai`：`shimai.pages.dev` 已被他人占用且启用 Cloudflare Access 登录保护，`shimai-poetry` 经 DNS 探测未分配。
-> Git 集成项目**不能**再改回 Direct Upload，所以仓库里不放 `wrangler-action` 工作流。两条渠道互不依赖，部署的是同一份内容。
+> 项目名不要填 `shimai`：`shimai.pages.dev` 已被他人占用且启用 Cloudflare Access 登录保护。
+> Git 集成项目**不能**改回 Direct Upload，所以仓库里不放 `wrangler-action` 工作流。两条渠道互不依赖，部署的是同一份内容。
 
 ### 实证：同账号已跑通的 Git 集成
 
@@ -193,7 +193,18 @@ curl -s https://shimai-poetry.pages.dev/ | grep '<title>'   # 诗脉 · 读懂�
 
 - 仓库里 **0 个 GitHub Actions 工作流**（`actions/runs` 返回 `total_count: 0`），但 `https://china-world-heritage.pages.dev/` 返回 200、响应头 `server: cloudflare`；
 - 它的 `README.md` 写明部署方式：推送 GitHub → 控制台连接仓库 → 构建设置 `npm run build` / `dist` → 保存后自动部署；`wrangler.toml` 注释里也提到「Git 集成部署时」的控制台配置；
-- 本仓库沿用同样的构建设置，因此只需在控制台完成一次连接即可复现。
+- 该项目是较早的 **Pages Git 集成**（部署由 Cloudflare 直接发布 `dist/`）；本仓库这次连接的是新版 **Workers Builds**（部署命令 `npx wrangler deploy`），因此额外需要 `wrangler.toml` 里的 `[assets]`。两者都遵循「push 即自动部署」，只是部署环节不同。
+
+### 排错：构建成功但部署失败
+
+若构建日志出现 `Success: Build command completed` 之后：
+
+```
+Executing user deploy command: npx wrangler deploy
+✘ [ERROR] Missing entry-point to Worker script or to assets directory
+```
+
+说明 `wrangler.toml` 缺少 `[assets] directory = "./dist"`（或误用了只在传统 Pages 生效的 `pages_build_output_dir`）。补上 `[assets]` 后重新部署即可；这是 1.2.1 修正的内容。另一个常见失败是控制台项目名与 `wrangler.toml` 的 `name` 不一致，官方要求两者必须相同。
 
 ---
 

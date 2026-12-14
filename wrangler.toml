@@ -1,5 +1,9 @@
-# Cloudflare Pages 项目配置（Git 集成部署时由控制台读取构建设置，此文件用于本地 wrangler 与项目标识）
-# 与控制台项目名保持一致，产物目录由 npm run build 生成。
+# Cloudflare Workers Builds（Git 连接项目）配置
+# 控制台：Build command = npm run build，产物写入 dist/；
+# 默认 Deploy command = npx wrangler deploy，需由 [assets] 指向该目录，
+# 否则会报 "Missing entry-point to Worker script or to assets directory"。
 name = "shimai-poetry"
-pages_build_output_dir = "./dist"
 compatibility_date = "2025-09-01"
+
+[assets]
+directory = "./dist"

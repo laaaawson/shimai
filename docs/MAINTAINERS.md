@@ -40,18 +40,20 @@ npm run serve                    # 人工点一遍新增篇目与相邻链路
 
 仓库设置里 Pages 的 Source 需为 **GitHub Actions**。首次部署前由维护者在 Settings → Pages 确认一次；`Deploy Pages` 工作流使用 `actions/configure-pages` 自动读取配置。
 
-### Cloudflare Pages（Git 集成，控制台一次性配置）
+### Cloudflare Workers Builds（Git 集成，控制台一次性配置）
 
-Cloudflare 直接连接本 GitHub 仓库，push `main` 由 Cloudflare 拉代码、构建、发布，**不需要 API Token、secrets 或仓库内工作流**。配置步骤见 [README 的部署章节](../README.md#部署与自动发布)。
+Cloudflare 直接连接本 GitHub 仓库，push `main` 由 Cloudflare 拉代码、构建、发布，**不需要 API Token、secrets 或仓库内工作流**。配置步骤与排错见 [README 的部署章节](../README.md#部署与自动发布)。
 
 要点：
 
-- 构建设置：Build command = `npm run build`，Build output directory = `dist`，Production branch = `main`，Framework preset 留空；Node 版本由 `.node-version` 锁定为 22；
-- `scripts/build.mjs` 零依赖，按 `index.html` 的 `<script>` / `<link>` 实际引用复制文件到 `dist/`，新增数据文件同步 `index.html` 后无需改构建脚本；
-- 项目名定为 `shimai-poetry`：`shimai.pages.dev` 已被他人占用且启用 Cloudflare Access 登录保护，`shimai-poetry.pages.dev` 经 DNS 探测未分配。首次部署成功后核对该地址是否为 200，若 Cloudflare 分配了带后缀的域名，回填 README；
-- **Git 集成项目不能改回 Direct Upload**，因此不要再加 `wrangler-action` 类工作流；如需关掉自动部署，在 Cloudflare 项目设置里禁用 automatic deployments，而不是改仓库；
+- 构建设置：Build command = `npm run build`，Deploy command 保持默认 `npx wrangler deploy`，Production branch = `main`；Node 版本由 `.node-version` 锁定为 22（实测 `nodejs@22.24.0`）；
+- **`wrangler.toml` 必须含 `[assets] directory = "./dist"`**：新版 Git 连接项目走 Workers Builds，部署命令是 `wrangler deploy` 而非 `wrangler pages deploy`；`pages_build_output_dir` 只对传统 Pages 生效，用了会报 `Missing entry-point to Worker script or to assets directory`；
+- 控制台项目/Worker 名必须与 `wrangler.toml` 的 `name` 一致（均为 `shimai-poetry`），这是官方硬性要求，不一致会构建失败；
+- `scripts/build.mjs` 零依赖，按 `index.html` 的 `<script>` / `<link>` 实际引用复制文件到 `dist/`（26 个文件），新增数据文件同步 `index.html` 后无需改构建脚本；本地自检用 `npx wrangler deploy --dry-run`；
+- 项目名定为 `shimai-poetry`：`shimai.pages.dev` 已被他人占用且启用 Cloudflare Access 登录保护。部署成功后 Cloudflare 分配 `workers.dev` 子域，核对为 200 后回填 README；
+- **Git 集成项目不能改回 Direct Upload**，因此不要再加 `wrangler-action` 类工作流，也不要把 Deploy command 改成 `wrangler pages deploy`；
 - 两条渠道部署的是同一份内容，互不依赖；任一渠道挂掉，另一条仍可对外服务；
-- 同账号项目 `china_world_heritage` 已用同一形态上线（0 个 Actions 工作流，`china-world-heritage.pages.dev` 返回 200），可作为配置参照。
+- 同账号项目 `china_world_heritage` 是较早的 Pages Git 集成（0 个 Actions 工作流，`china-world-heritage.pages.dev` 返回 200），机制相同但部署环节不同，可作为 push 触发部署的参照。
 
 ### 版本与 CHANGELOG
 

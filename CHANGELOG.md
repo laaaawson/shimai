@@ -3,6 +3,17 @@
 本项目采用 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格，日期为 `YYYY-MM-DD`。
 `package.json` 的版本号只表示工程结构版本，内容增补不逐一发版。
 
+## [1.2.1] - 2026-12-14 — 修复 Cloudflare Workers Builds 部署失败
+
+### 修正
+
+- `wrangler.toml` 的 `pages_build_output_dir` 改为 `[assets] directory = "./dist"`。新版 Git 连接项目走 **Workers Builds**，部署命令是 `npx wrangler deploy`；原字段只对传统 Pages 生效，导致构建成功但部署报 `Missing entry-point to Worker script or to assets directory`。
+- 本地 `npx wrangler deploy --dry-run` 验证通过（`Read 28 files from the assets directory .../dist`）。
+
+### 文档
+
+- README 部署章节改为 Workers Builds 的构建/部署命令说明、域名说明与「构建成功但部署失败」排错小节；维护者手册补充 `[assets]`、项目名必须与 `name` 一致等要点。
+
 ## [1.2.0] - 2026-12-14 — 改为 Cloudflare Git 集成自动部署
 
 ### 修正
