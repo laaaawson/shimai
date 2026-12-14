@@ -3,6 +3,19 @@
 本项目采用 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格，日期为 `YYYY-MM-DD`。
 `package.json` 的版本号只表示工程结构版本，内容增补不逐一发版。
 
+## [1.2.3] - 2026-12-14 — Cloudflare 地址改为 pages.dev 短域名
+
+### 修正
+
+- 备用分发地址由 **https://shimai-poetry.chenzhangchao.workers.dev/** 改为 **https://shimai-poetry.pages.dev/**，部署形态从 Workers Builds 切回传统 **Pages Git 集成**（构建设置 `npm run build` / `dist`，由 Cloudflare 直接发布产物）。
+- README 部署章节、验证命令、排错说明与维护者手册同步重写；`wrangler.toml` 保留为 Workers Builds 回退配置并注明当前形态。
+- 说明命名规则：`workers.dev` 是 Cloudflare 管理的公共 zone，Worker 路由固定为 `<Worker 名>.<账户子域>.workers.dev`，账户子域不可省略、也不能绑自定义域，因此 `shimai-poetry.workers.dev` 无法作为站点地址；Pages 的 `<项目名>.pages.dev` 才是可用的短地址。
+- 明确名称冲突处理：同账号原有同名 Workers Builds 项目须先删除或改名，再新建 Pages 项目。
+
+### 待办（控制台侧）
+
+- 在 Cloudflare Workers & Pages → Continue to Pages → Import an existing Git repository 建项目 `shimai-poetry`，推送后自动部署；仓库侧已就绪。
+
 ## [1.2.2] - 2026-12-14 — Cloudflare 自动部署上线
 
 ### 新增
