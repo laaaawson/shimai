@@ -40,25 +40,23 @@ npm run serve                    # 人工点一遍新增篇目与相邻链路
 
 仓库设置里 Pages 的 Source 需为 **GitHub Actions**。首次部署前由维护者在 Settings → Pages 确认一次；`Deploy Pages` 工作流使用 `actions/configure-pages` 自动读取配置。
 
-### Cloudflare Pages（Git 集成，控制台一次性配置）
+### Cloudflare Pages（Direct Upload + GitHub Actions）
 
-Cloudflare 直接连接本 GitHub 仓库，push `main` 由 Cloudflare 拉代码、构建、发布，**不需要 API Token、secrets 或仓库内工作流**。配置步骤与排错见 [README 的部署章节](../README.md#部署与自动发布)。
+控制台改版后，「创建应用程序 → 来自 Git 仓库 → 使用 GitHub 继续」直达 Workers Builds（`*.workers.dev`），传统 Pages Git 集成入口不再提供。因此由仓库内 `.github/workflows/cloudflare-pages.yml` 在 push `main` 时构建并发布到 **Pages Direct Upload** 项目，仍然是通过 GitHub 自动部署。配置步骤与排错见 [README 的部署章节](../README.md#部署与自动发布)。
 
 要点：
 
-- 控制台入口必须走 **Continue to Pages / Get started → Import an existing Git repository**（传统 Pages），**不要**选 Workers Builds；
-- 构建设置：Framework preset = None，Build command = `npm run build`，**Build output directory = `dist`**，Production branch = `main`；Node 版本由 `.node-version` 锁定为 22（实测 `nodejs@22.24.0`）；
+- 一次性凭据：My Profile → API Tokens 新建带 **`Account | Cloudflare Pages | Edit`** 的自定义 token（明文只显示一次），连同 Account ID（`a3bb63a0a6c32d7d9ddf4507342a5d41`）写入仓库 secrets `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`；未配置时工作流安全跳过；
+- 工作流：检查凭据 → `npm run build` → 首次 `pages project create shimai-poetry --production-branch=main`（`continue-on-error`，项目已存在时忽略）→ `pages deploy dist --project-name=shimai-poetry --branch=main`，用 `cloudflare/wrangler-action@v4` 注入凭据；`workflow_dispatch` 可手动触发；
 - 项目名 `shimai-poetry` 决定地址 **https://shimai-poetry.pages.dev/**（`shimai.pages.dev` 已被他人占用且启用 Cloudflare Access 登录保护）；
-- **名称冲突**：同账号下原 Workers Builds 项目也叫 `shimai-poetry`，新建 Pages 项目前须先在该项目 → Settings → General → Delete project 删除（或改名）；原地址 `https://shimai-poetry.chenzhangchao.workers.dev/` 随之停用；
-- **判据**：构建日志出现 `Executing user deploy command: npx wrangler deploy` / `Deployed <项目名> triggers` / `*.workers.dev`，即为 Workers Builds 项目（2026-12-14 21:13Z 与 21:4x 两次部署日志均属此类）；地址由项目类型决定，改仓库配置或在旧项目上重试部署都无效。要删除的是那个 **Worker 项目**（不是 Pages 项目），再新建传统 Pages 项目；
-- **Pages 项目 + 残留 Deploy command**（2026-12-14 22:00Z、22:12Z 两次日志完全相同）：wrangler 警告 `It seems that you have run wrangler deploy on a Pages project` 说明 Pages 项目已建对，但 Settings → Build 的 Deploy command 仍为 `npx wrangler deploy`，于是报 `Missing entry-point...` 失败。改为 **`npm run deploy:pages`**（package.json 已备好脚本）或清空 Deploy command，改完必须 Save 再触发新构建；不要加回 `[assets]`。日志 `Executing user deploy command:` 后的内容即当前生效值，可用来确认字段是否真的改了；
-- **Git 集成判据（可代为核验）**：传统 Pages Git 集成项目连上本仓库后，每个 commit 会由 GitHub App `cloudflare-workers-and-pages` 写入 check-run `Cloudflare Pages: Deployed successfully`（对照 `china_world_heritage` 的 `7eef32a` 有，本仓库所有 commit 均无）。截至 1.2.4，本仓库仍只有 Workers Builds 的 CI 在跑，Pages 项目尚未以 Git 集成方式连接；
-- **API token 权限（22:24Z 日志）**：Deploy command 改为 `npm run deploy:pages` 后报 `/pages/projects/shimai-poetry` 的 `Authentication error [code: 10000]`。官方 Workers Builds 自动生成 token 的权限为 Account Settings(read)、Workers Scripts(edit)、Workers KV Storage(edit)、Workers R2 Storage(edit)、Workers Routes(edit)、User Details/Memberships(read)，**无 Cloudflare Pages 权限**。需在 **My Profile → API Tokens** 补 `Cloudflare Pages: Edit`（Pages Write），或在 Settings → Build → API token 换成自建带该权限的 token；账号是 Super Administrator 也没用，因为受限的是 token；
-- `wrangler.toml` 为 **Pages 形态**：`name = "shimai-poetry"` + `pages_build_output_dir = "./dist"`（与同账号 `china_world_heritage` 一致），不含 `[assets]`；1.2.4 起由 Workers Builds 形态改回，避免控制台把仓库识别为 Worker 项目而执行 `npx wrangler deploy`；
-- `scripts/build.mjs` 零依赖，按 `index.html` 的 `<script>` / `<link>` 实际引用复制文件到 `dist/`（26 个文件），新增数据文件同步 `index.html` 后无需改构建脚本；
-- **Git 集成项目不能改回 Direct Upload**，因此不要再加 `wrangler-action` 类工作流；
+- `npm run deploy:pages`（`npx wrangler pages deploy dist --project-name=shimai-poetry --branch=main`）供本地或控制台备用，与工作流命令一致；
+- `wrangler.toml` 保持 **Pages 形态**（`name` + `pages_build_output_dir`），**不含 `[assets]`**；加上 `[assets]` 会让部署被识别为 Worker 项目、分配 `*.workers.dev`；
+- `scripts/build.mjs` 零依赖，按 `index.html` 的 `<script>` / `<link>` 实际引用复制文件到 `dist/`（26 个文件），新增数据文件同步 `index.html` 后无需改构建脚本；Node 由 `.node-version` 与工作流 `setup-node` 锁定为 22；
+- **清理遗留 Worker 项目**：同账号下旧 Workers Builds 项目也叫 `shimai-poetry`，建议 Settings → General → Delete project 删除，否则 push 时它仍会尝试 `npx wrangler deploy` 并产生失败构建；旧地址 `https://shimai-poetry.chenzhangchao.workers.dev/` 随之停用；
 - 两条渠道部署的是同一份内容，互不依赖；任一渠道挂掉，另一条仍可对外服务；
-- 同账号项目 `china_world_heritage` 是同类型的 Pages Git 集成（0 个 Actions 工作流，`china-world-heritage.pages.dev` 返回 200），可作为 push 触发部署的直接参照。
+- 同账号 `china_world_heritage` 是**旧版控制台创建的传统 Pages Git 集成**（0 个 Actions 工作流、每 commit 有 `Cloudflare Pages: Deployed successfully` check-run、`china-world-heritage.pages.dev` 返回 200），证明 `<项目名>.pages.dev` 可用，但新版控制台已无法复现该创建入口。
+
+历史排查记录（1.2.0–1.2.4 的 Git 集成路线）：日志出现 `Executing user deploy command: npx wrangler deploy` / `Deployed <项目名> triggers` / `*.workers.dev` 即 Workers Builds 项目；`It seems that you have run wrangler deploy on a Pages project` + `Missing entry-point...` 说明 Pages 项目已建对但 Deploy command 残留；`Authentication error [code: 10000]` 说明 Workers Builds 自动生成 token 无 Cloudflare Pages 权限（其权限为 Account Settings/Workers Scripts/Workers KV/Workers R2/Workers Routes/User Details），账号是 Super Administrator 也无效，受限的是 token。地址由**项目类型**决定，改仓库文件或在旧项目上重试部署都不会变成 `pages.dev`。
 
 ### 版本与 CHANGELOG
 

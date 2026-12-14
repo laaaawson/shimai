@@ -3,6 +3,22 @@
 本项目采用 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格，日期为 `YYYY-MM-DD`。
 `package.json` 的版本号只表示工程结构版本，内容增补不逐一发版。
 
+## [1.2.5] - 2026-12-14 — 改用 GitHub Actions 自动部署 Cloudflare Pages
+
+### 背景
+
+控制台改版后「创建应用程序 → 来自 Git 仓库 → 使用 GitHub 继续」直达 **Workers Builds** 创建页（有「部署命令」「预览命令」，分配 `<项目名>.<账户子域>.workers.dev`），传统 **Pages Git 集成**入口（Continue to Pages / Get started）已不再提供，且 Workers Builds 自动生成的 API token 不含 Cloudflare Pages 权限。为拿到 `https://shimai-poetry.pages.dev/`，改由仓库内工作流承担发布。
+
+### 新增
+
+- 恢复 `.github/workflows/cloudflare-pages.yml`：push `main` / `workflow_dispatch` 触发，检查 secrets → `npm run build` → 首次自动 `pages project create shimai-poetry --production-branch=main` → `cloudflare/wrangler-action@v4` 执行 `pages deploy dist --project-name=shimai-poetry --branch=main`；未配置 `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` 时安全跳过，不影响 GitHub Pages。
+- `npm run deploy:pages` 补上 `--branch=main`，与工作流命令一致。
+- README 部署章节重写为 Direct Upload + Actions 的 4 步凭据配置、验证命令与当前方案排错；原 Git 集成排错保留为「历史排查记录」；`docs/MAINTAINERS.md` 同步；`wrangler.toml` 注释更新。
+
+### 待办（控制台侧）
+
+- 新建带 `Account | Cloudflare Pages | Edit` 的自定义 token，与 Account ID 一起写入仓库 secrets；建议删除遗留的同名 Worker（Workers Builds）项目。之后 push 即自动部署到 `https://shimai-poetry.pages.dev/`。
+
 ## [1.2.4] - 2026-12-14 — wrangler.toml 改回 Pages 形态
 
 ### 修正

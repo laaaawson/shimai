@@ -1,12 +1,14 @@
-# Cloudflare Pages（传统 Git 集成）配置
-# 控制台入口：Create application → 页面底部 Get started / Continue to Pages
-#             → Import an existing Git repository
-# 构建设置：Build command = npm run build，Build output directory = dist
+# Cloudflare Pages 项目配置
+# 当前部署方式：Pages Direct Upload + GitHub Actions（.github/workflows/cloudflare-pages.yml）
+#   push main → npm run build → wrangler pages deploy dist --project-name=shimai-poetry --branch=main
+# 控制台改版后「使用 GitHub 继续」直达 Workers Builds（*.workers.dev），
+# 传统 Pages Git 集成入口不再提供，因此改由 Actions 发布，仍是通过 GitHub 自动部署。
 # 对外地址：https://shimai-poetry.pages.dev/
-# 形态与同账号已跑通的 Pages 项目 china_world_heritage 保持一致。
 #
 # 不要改回 [assets]（Workers Builds 形态）：那会让部署走 npx wrangler deploy
 # 并分配 <项目名>.<账户子域>.workers.dev，而不是 <项目名>.pages.dev。
+# pages_build_output_dir 与同账号已跑通的 Pages 项目 china_world_heritage 保持一致，
+# 供 Pages Git 集成形态使用；Direct Upload 部署由工作流显式指定 dist/。
 name = "shimai-poetry"
 pages_build_output_dir = "./dist"
 compatibility_date = "2025-09-01"
