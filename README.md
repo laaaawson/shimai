@@ -205,6 +205,9 @@ curl -s https://shimai-poetry.pages.dev/ | grep '<title>'        # 诗脉 · 读
 - 若日志出现 `It seems that you have run wrangler deploy on a Pages project, wrangler pages deploy should be used instead` 并报 `Missing entry-point to Worker script or to assets directory`：**Pages 项目已建对**（wrangler 已通过 API 识别到它是 Pages 项目），但 **Settings → Build 里的 Deploy command 仍是 `npx wrangler deploy`**（Workers Builds 残留）。把它改成 **`npm run deploy:pages`**（即 `npx wrangler pages deploy dist --project-name shimai-poetry`），或清空 Deploy command 让 Pages 按 Build output directory 直接发布 `dist`；**不要**加回 `[assets]`。
   - 改完必须点 **Save / Save changes 保存构建设置**，再触发一次新构建（push 或 Retry deployment）；只点 Retry 而不保存不会生效。
   - **验证改动已生效**：新构建日志的 `Executing user deploy command:` 后面应变成你填的新命令；若仍是 `npx wrangler deploy`，说明字段没保存成功或改错了项目。
+- 若 Deploy command 已改为 `npm run deploy:pages`，却报 `A request to the Cloudflare API (/pages/projects/shimai-poetry) failed` + `Authentication error [code: 10000]`：这是 **API token 权限不足**，不是账号权限问题（账号本身可以是 Super Administrator）。Workers Builds 自动生成的 token 只带 Account Settings(read)、Workers Scripts(edit)、Workers KV/R2 Storage(edit)、Workers Routes(edit)，**不含 Cloudflare Pages 权限**。两条解法：
+  1. 到 **My Profile → API Tokens** 给该 token 增加 `Account | Cloudflare Pages | Edit`（新权限体系为 Pages Write），或新建一个带此权限的 token 后在项目 **Settings → Build → API token** 中选中它，再重新部署；
+  2. 走零凭据路线：删除 Worker 项目，从 **Continue to Pages → Import an existing Git repository** 真正连上仓库（Pages 由 Cloudflare 内部发布 `dist`，不需要 API token）。
 - 若构建日志出现 `Success: Build command completed` 后报 `✘ [ERROR] Missing entry-point to Worker script or to assets directory`，说明项目仍走 Workers Builds（`npx wrangler deploy`），即选错了项目类型；**不要**加回 `[assets]` 补救（那只会继续得到 `*.workers.dev`），应删除该 Worker 项目并新建 Pages 项目；传统 Pages 由控制台直接发布 `dist/`，不会出现这一步。
 - 若 Pages 部署后页面 404 或资源加载不全，检查 **Build output directory 是否为 `dist`**（不是仓库根目录，也不是 `dist/` 的子目录）、Build command 是否为 `npm run build`，以及 `.node-version` 是否被覆盖。
 - 若控制台提示项目名已被占用，参见上方的名称冲突说明（先删除同名的 Workers Builds 项目）。

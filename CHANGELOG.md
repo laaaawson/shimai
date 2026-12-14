@@ -12,6 +12,7 @@
 - 参照对象：`china_world_heritage` 的 `wrangler.toml` 为 `name` + `pages_build_output_dir` + `compatibility_date`，其站点 `china-world-heritage.pages.dev` 已验证 200。
 - 排错补充：日志出现 `It seems that you have run wrangler deploy on a Pages project` 说明 Pages 项目已建对、但 Deploy command 残留 `npx wrangler deploy`；改为 `npm run deploy:pages` 或清空该字段，改完需 Save 再触发新构建。
 - `package.json` 新增 `deploy:pages` 脚本（`npx wrangler pages deploy dist --project-name shimai-poetry`），供控制台 Deploy command 直接填写，避免长命令拼错。
+- 排错补充 `Authentication error [code: 10000]`：Workers Builds 自动生成 token 无 Cloudflare Pages 权限，需在 My Profile → API Tokens 补 `Cloudflare Pages: Edit`（Pages Write）或换自建 token；也可改走零凭据的传统 Pages Git 集成。
 
 ## [1.2.3] - 2026-12-14 — Cloudflare 地址改为 pages.dev 短域名
 
