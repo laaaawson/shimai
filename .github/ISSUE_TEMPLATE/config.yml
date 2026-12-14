@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 贡献指南
+    url: https://github.com/laaaawson/shimai/blob/main/CONTRIBUTING.md
+    about: 动手之前，先看怎么补一篇作品、怎么跑校验
+  - name: 数据字典
+    url: https://github.com/laaaawson/shimai/blob/main/docs/DATA_FORMAT.md
+    about: 字段含义、脚本加载顺序、名句高亮机制

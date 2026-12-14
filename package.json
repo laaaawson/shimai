@@ -1,0 +1,25 @@
+{
+  "name": "shimai",
+  "version": "1.0.0",
+  "private": false,
+  "description": "诗脉 · 以人读诗的古诗文学习图谱：顺着一个人的一生，读懂他写下的每一首诗",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/validate.mjs",
+    "check:strict": "node scripts/validate.mjs --strict",
+    "stats": "node scripts/stats.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "keywords": [
+    "古诗文",
+    "语文",
+    "教育",
+    "知识图谱",
+    "静态站",
+    "classical-chinese-poetry"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,29 @@
+name: 功能建议 / 工程改进
+description: 前端交互、样式、可访问性、校验工具与文档的建议
+title: "[建议] "
+labels: ["frontend"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本项目坚持零依赖、零构建、公开只读静态站。涉及引入依赖或后端服务的建议，请先说明理由。
+        工程类讨论请看 [维护者手册](https://github.com/laaaawson/shimai/blob/main/docs/MAINTAINERS.md)。
+  - type: textarea
+    id: idea
+    attributes:
+      label: 想解决什么问题
+      description: 描述现状、期望，以及谁会因此受益（学生 / 教师 / 维护者）。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 大致做法（可选）
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: 影响范围
+      options:
+        - label: 会改动数据结构或 index.html 的脚本顺序
+        - label: 会引入新的 npm 依赖或构建步骤
+        - label: 只涉及 CSS / 文案 / 文档

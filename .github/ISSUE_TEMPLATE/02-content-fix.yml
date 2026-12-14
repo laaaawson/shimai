@@ -1,0 +1,49 @@
+name: 内容纠错
+description: 史实、时序、引文、归属、断句、错字或高亮问题
+title: "[纠错] "
+labels: ["content/fix"]
+body:
+  - type: markdown
+    attributes:
+      value: 请尽量给出可核查的依据（年表、别集版本、教材篇目）。有争议的归属我们会「存疑并注明」，不会替读者下结论。
+  - type: input
+    id: location
+    attributes:
+      label: 出错位置
+      description: 页面或数据文件 + 篇名/诗人名
+      placeholder: 例如：王安石生平节点 8 / data-bajia.js
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 错误类型
+      options:
+        - 年份 / 时序错误
+        - 史实或人物关系错误
+        - 作品归属或篇名错误
+        - 原文断句、异文、错字
+        - 译文或注释不准确
+        - 名句高亮划了半句 / 遗漏
+        - 链接、点击、排版问题
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: 现在写的是
+    validations:
+      required: true
+  - type: textarea
+    id: should
+    attributes:
+      label: 应该改成
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 依据
+      placeholder: 出处、页码、链接或年表说明
+    validations:
+      required: true

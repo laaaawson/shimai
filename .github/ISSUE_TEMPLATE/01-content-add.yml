@@ -1,0 +1,51 @@
+name: 补录篇目 / 诗人
+description: 课本里、生平里出现过，但站上还没有完整解读的篇目或诗人
+title: "[补录] "
+labels: ["content/add-work"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢！补录前请先翻一下 [作品库](https://laaaawson.github.io/shimai/#/works)，避免重复。
+        字段写法见 [数据字典](https://github.com/laaaawson/shimai/blob/main/docs/DATA_FORMAT.md)。
+  - type: input
+    id: work-title
+    attributes:
+      label: 篇名或诗人名
+      placeholder: 例如：春江花月夜 / 张若虚
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - 补一篇作品的完整解读
+        - 补一位新诗人（含生平）
+        - 丰富某位诗人已有的生平
+        - 补正文里的诗句入口 / 人物卡
+    validations:
+      required: true
+  - type: input
+    id: school
+    attributes:
+      label: 学段
+      placeholder: 小学 / 初中 / 高中 / 大学
+  - type: textarea
+    id: source
+    attributes:
+      label: 原文与出处依据
+      description: 打算采用哪个版本（教材、别集、总集），是否有异文。原文必须完整，不能节选。
+      placeholder: 依据《全唐诗》卷××，人教版高中语文选修……
+  - type: textarea
+    id: context
+    attributes:
+      label: 为什么会有这一首
+      description: 创作年份、作者处境、与生平哪一节点扣合；可留空由认领者查证。
+  - type: checkboxes
+    id: claim
+    attributes:
+      label: 认领
+      options:
+        - label: 我愿意自己提 PR 补上（建议先在此认领，避免撞车）
+          required: false
