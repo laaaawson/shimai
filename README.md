@@ -202,6 +202,7 @@ curl -s https://shimai-poetry.pages.dev/ | grep '<title>'        # 诗脉 · 读
 
 ### 排错
 
+- 若日志出现 `It seems that you have run wrangler deploy on a Pages project, wrangler pages deploy should be used instead` 并报 `Missing entry-point to Worker script or to assets directory`：**Pages 项目已建对**（wrangler 已通过 API 识别到它是 Pages 项目），但 **Settings → Build 里的 Deploy command 仍是 `npx wrangler deploy`**（Workers Builds 残留）。把它改成 `npx wrangler pages deploy dist --project-name shimai-poetry`，或清空 Deploy command 让 Pages 按 Build output directory 直接发布 `dist`；**不要**加回 `[assets]`。
 - 若构建日志出现 `Success: Build command completed` 后报 `✘ [ERROR] Missing entry-point to Worker script or to assets directory`，说明项目仍走 Workers Builds（`npx wrangler deploy`），即选错了项目类型；**不要**加回 `[assets]` 补救（那只会继续得到 `*.workers.dev`），应删除该 Worker 项目并新建 Pages 项目；传统 Pages 由控制台直接发布 `dist/`，不会出现这一步。
 - 若 Pages 部署后页面 404 或资源加载不全，检查 **Build output directory 是否为 `dist`**（不是仓库根目录，也不是 `dist/` 的子目录）、Build command 是否为 `npm run build`，以及 `.node-version` 是否被覆盖。
 - 若控制台提示项目名已被占用，参见上方的名称冲突说明（先删除同名的 Workers Builds 项目）。
