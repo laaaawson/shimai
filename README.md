@@ -179,6 +179,8 @@ git push origin add/<篇目或功能名>   # 然后开 Pull Request
 
 > ⚠️ 同账号下若仍存在名为 `shimai-poetry` 的 Workers Builds 项目，名称会冲突：先在该项目 → Settings → General → Delete project 删除（或改名），再新建 Pages 项目。原地址 `https://shimai-poetry.chenzhangchao.workers.dev/` 随之停用。
 
+> 🔎 **如何确认选对了项目类型**：创建页若只有 **Build command** 与 **Build output directory** → 传统 Pages（正确）；若出现 **Deploy command**（默认 `npx wrangler deploy`）→ 选成了 Workers Builds。构建日志里出现 `Executing user deploy command: npx wrangler deploy`、`Deployed <项目名> triggers` 或 `https://<项目名>.<账户子域>.workers.dev`，都说明是在旧的 Workers Builds 项目上部署：**地址由项目类型决定，改仓库文件、改 Deploy command 或在旧项目上重新部署都不会得到 `pages.dev` 域名**，必须新建 Pages 项目。
+
 验证部署是否生效：
 
 ```bash

@@ -11,6 +11,7 @@
 - README 部署章节、验证命令、排错说明与维护者手册同步重写；`wrangler.toml` 保留为 Workers Builds 回退配置并注明当前形态。
 - 说明命名规则：`workers.dev` 是 Cloudflare 管理的公共 zone，Worker 路由固定为 `<Worker 名>.<账户子域>.workers.dev`，账户子域不可省略、也不能绑自定义域，因此 `shimai-poetry.workers.dev` 无法作为站点地址；Pages 的 `<项目名>.pages.dev` 才是可用的短地址。
 - 明确名称冲突处理：同账号原有同名 Workers Builds 项目须先删除或改名，再新建 Pages 项目。
+- 补充「如何确认选对项目类型」判据：日志出现 `npx wrangler deploy` / `Deployed ... triggers` / `*.workers.dev` 即为 Workers Builds，地址由项目类型决定，改仓库文件或在旧项目上重新部署都不会变成 `pages.dev`。
 
 ### 待办（控制台侧）
 
