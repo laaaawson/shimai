@@ -3,6 +3,19 @@
 本项目采用 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格，日期为 `YYYY-MM-DD`。
 `package.json` 的版本号只表示工程结构版本，内容增补不逐一发版。
 
+## [1.2.7] - 2026-12-14 — 补充 Git 集成构建失败日志的判据与修复
+
+### 诊断（用户贴出 15:17–15:19Z Cloudflare 构建日志）
+
+- 构建部分全对：`nodejs@22.24.0`、`bun install` 无包、`npm run build` 产出 26 文件、`Success: Build command completed`。失败在 `Executing user deploy command: npx wrangler deploy` → `✘ [ERROR] Missing entry-point to Worker script or to assets directory`。
+- wrangler 4.173.1 的警告 `It seems that you have run wrangler deploy on a Pages project` 说明名为 `shimai-poetry` 的 **Pages 项目已存在**（Git 集成已连上本仓库，日志跑的是 1.2.6 代码）；问题是控制台 Settings → Build 的 **Deploy command 残留 `npx wrangler deploy`**，而 `wrangler.toml` 为 Pages 形态无 `[assets]`。
+- 结论：不是仓库配置错误，仓库侧无需任何改动；修复在 Cloudflare 控制台——**清空 Deploy command**（Pages 按 `dist` 直接发布，零 token），或改填 `npm run deploy:pages` 但需 token 带 `Cloudflare Pages: Edit`；必须点 Save 再触发新构建。错误日志建议的 `[assets]` / `main` 不能加，会退回 `*.workers.dev`。
+
+### 文档
+
+- README 排错章节新增「Cloudflare 控制台 Git 集成构建（1.2.7 实测日志判据）」小节，含日志逐行判据、修复与验证、与 Direct Upload 互斥说明；`docs/MAINTAINERS.md` 同步一句。
+- 核验：GitHub secrets 仍为 0、commit 上无 `cloudflare-workers-and-pages` 检查，说明这次构建来自控制台 Git 集成项目而非 GitHub Actions；`Validate` / `Deploy Pages` / `Deploy Cloudflare Pages` 三条 Actions 仍 success。
+
 ## [1.2.6] - 2026-12-14 — 对外地址去掉账户名，定为 pages.dev 短域名
 
 ### 决定

@@ -241,6 +241,14 @@ curl -sS -X POST "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/page
 
 ### 排错
 
+**Cloudflare 控制台 Git 集成构建（1.2.7 实测日志判据）**：
+
+- 日志出现 `shimai@1.2.6 build`、`Success: Build command completed`、`dist/ 共 26 个文件`：代码与构建都没问题；出现 `It seems that you have run wrangler deploy on a Pages project, wrangler pages deploy should be used instead` 说明 **`shimai-poetry` Pages 项目已经建对**（wrangler 通过 API 识别到项目类型）。失败点只在控制台 **Settings → Build 的 Deploy command 仍是 `npx wrangler deploy`**（Workers Builds 残留）：本仓库 `wrangler.toml` 是 Pages 形态（无 `[assets]`），所以 `wrangler deploy` 报 `Missing entry-point to Worker script or to assets directory`。
+- 修复：**清空 Deploy command**（优先，Pages 按 Build output directory 直接发布 `dist/`，不需要 API token），并确认 Build command = `npm run build`、Build output directory = `dist`，点 **Save** 保存后再 Retry deployment 或 push `main`；只点 Retry 而不保存不会生效。若改填 `npm run deploy:pages`，则要求该项目 API token 带 **`Account | Cloudflare Pages | Edit`**，否则会报 `Authentication error [code: 10000]`。
+- **不要**照错误提示给 `wrangler.toml` 加 `[assets]` 或 `main`：那会回到 Worker 形态、分配 `<项目名>.<账户子域>.workers.dev`，与「去掉账户名」的目标相反。仓库配置无需改动。
+- 验证：新日志不再出现 `Executing user deploy command`，且 `curl -I https://shimai-poetry.pages.dev/` 返回 200 且 `server: cloudflare`；在此之前该地址是 0 次成功部署的空壳。
+- 与 Direct Upload 互斥：走这条 Git 集成路线就**不要**配 `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`（当前 secrets 仍为 0），否则 `cloudflare-pages.yml` 会向同一个 Pages 项目重复发布。
+
 **当前方案（Direct Upload + Actions）**：
 
 - **「改掉地址名之后就访问不了」**：地址由 Cloudflare 的**项目类型 + 项目名**分配，仓库里 README / `wrangler.toml` 写的地址只是记录，改它不会改变线上路由。一个域名要能访问，必须同时满足：① 存在对应类型的项目；② 该项目有**至少一次成功部署**（把 `dist/` 的 26 个文件传上去）；③ Cloudflare 已自动配好路由。删掉原 Worker 项目后 `*.workers.dev` 立即失效，而新建的 Pages 项目若 0 次部署，`*.pages.dev` 同样是空壳。核验：看 commit 的 check-runs 是否有 `cloudflare-workers-and-pages` App（Git 集成项目是否存在），以及 Actions 里 `部署到 shimai-poetry.pages.dev` 步骤是否 `skipped`（secrets 未配 → 没有部署）；两者都指向「没有一次成功部署」，而不是配置写错了。GitHub Pages 那条渠道不依赖 Cloudflare，始终可用。
