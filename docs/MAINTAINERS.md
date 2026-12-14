@@ -40,6 +40,17 @@ npm run serve                    # 人工点一遍新增篇目与相邻链路
 
 仓库设置里 Pages 的 Source 需为 **GitHub Actions**。首次部署前由维护者在 Settings → Pages 确认一次；`Deploy Pages` 工作流使用 `actions/configure-pages` 自动读取配置。
 
+### Cloudflare Pages（可选第二渠道）
+
+`cloudflare-pages.yml` 使用 `cloudflare/wrangler-action@v4` 的 Direct Upload，把同样的 `_site` 目录发到 Cloudflare Pages，得到 `<项目名>.pages.dev` 的公网地址。启用方式见 [README 的部署章节](../README.md#部署与自动发布)，需要 `CLOUDFLARE_API_TOKEN`（权限 Account · Cloudflare Pages · Edit）与 `CLOUDFLARE_ACCOUNT_ID` 两个 secrets。
+
+要点：
+
+- 工作流先用 shell 检查 secrets 是否存在，缺失时输出 notice 并跳过，不会让 CI 变红；
+- `pages project create shimai --production-branch=main` 加了 `continue-on-error`，只在首次部署时真正建项目，其后报错可忽略；
+- 两条渠道部署的是同一份 `index.html + css/ + js/`，内容完全一致；若其中一条挂了，另一条仍可对外服务；
+- 首次成功部署后，把实际分配到的 `*.pages.dev` 地址回填 README（若项目名被占用，Cloudflare 会加后缀）。
+
 ### 版本与 CHANGELOG
 
 `package.json` 的 `version` 只表示**工程结构**的版本，内容增补不逐一发版。下列情况才升版本：

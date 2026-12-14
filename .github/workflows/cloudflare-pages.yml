@@ -1,0 +1,57 @@
+name: Deploy Cloudflare Pages
+
+# 可选的第二分发渠道：配好 secrets 后，推送 main 会同时部署到 Cloudflare Pages，
+# 拿到类似 https://shimai.pages.dev/ 的公网地址。未配置时安全跳过，GitHub Pages 不受影响。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deploy:
+    name: 部署到 Cloudflare Pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 组装静态站（只发布站点运行所需文件）
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r css js _site/
+
+      - name: 检查 Cloudflare 凭据
+        id: cf
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CF_TOKEN" ] && [ -n "$CF_ACCOUNT" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::未配置 CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID，跳过 Cloudflare Pages 部署"
+          fi
+
+      # 项目已存在时该命令会报错，忽略即可；仅在首次部署时真正创建
+      - name: 首次创建 Pages 项目（若不存在）
+        if: steps.cf.outputs.ready == 'true'
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create shimai --production-branch=main
+
+      - name: 部署
+        if: steps.cf.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site --project-name=shimai --branch=main
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
