@@ -172,13 +172,14 @@ git push origin add/<篇目或功能名>   # 然后开 Pull Request
 一次性操作（Cloudflare 控制台，约 2 分钟）：
 
 1. 确认仓库已推送到 GitHub（`laaaawson/shimai`，`main` 分支）；
-2. Cloudflare 控制台 → **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**（已有 `shimai-poetry` 项目则直接进入该项目 Settings）；
+2. 打开 **Pages 专属创建入口**：<https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/pages>（即 Workers & Pages → **Create application** 页面底部「**Looking to deploy Pages? Get Started**」/「Continue to Pages」链接；直接点 GitHub 卡片会进 Workers Builds 创建页，那里有「部署命令」「预览命令」两个输入框，**不是** Pages）→ **Import an existing Git repository**（已有 `shimai-poetry` Pages 项目则直接进入该项目 Settings）；
 3. 选择仓库 `laaaawson/shimai`，构建设置只填三项：
    - **Production branch** = `main`
    - **Build command** = `npm run build`
    - **Build output directory** = `dist`
    - 若界面有 **Deploy command** 字段：**清空留空**，不要填 `npx wrangler deploy`（那是 Worker 形态的命令）；
 4. **Save and Deploy**：日志出现 `Success: Build command completed`、上传 `dist/` 的 31 个文件、部署成功即上线。之后每次 push `main` 自动重新部署，PR 也有预览部署。
+   - **成功判据（可远程核验）**：Pages Git 集成部署成功后，GitHub commit 上会出现由 GitHub App `cloudflare-workers-and-pages` 写入的 check-run **`Cloudflare Pages: Deployed successfully`**（同账号 `china_world_heritage` 的每个 commit 都有）；本仓库所有 commit 目前只有两条 `github-actions` 检查（数据一致性校验、部署到 GitHub Pages），说明尚未连上 Pages Git 集成。
 
 仓库侧对应文件：
 
@@ -201,7 +202,8 @@ curl -sI https://shimai-poetry.pages.dev/favicon.svg | head -1  # 200
 
 ### 排错
 
-- **构建日志 `Success: Build command completed` 后报 `Missing entry-point to Worker script or to assets directory`**，且上面有 `It seems that you have run wrangler deploy on a Pages project`：Pages 项目本身是对的，只是 **Deploy command 残留 `npx wrangler deploy`**。到该项目 Settings → Build **清空 Deploy command**（若坚持填命令，须用 `npx wrangler pages deploy dist --project-name=shimai-poetry --branch=main` 并保证 token 有 `Cloudflare Pages: Edit`，否则报 `Authentication error [code: 10000]`），**点 Save 保存**后再 Retry deployment 或 push。**不要**照错误提示给 `wrangler.toml` 加 `[assets]`，那会退回 Worker 形态。
+- **构建日志出现 `Executing user deploy command: npx wrangler deploy`，随后 `It seems that you have run wrangler deploy on a Pages project`（该警告只因仓库 `wrangler.toml` 含 `pages_build_output_dir` 而触发）并报 `Missing entry-point to Worker script or to assets directory`**：说明这次构建跑在 **Worker（Workers Builds）项目**上、部署命令仍是默认的 `npx wrangler deploy`，**不是 Pages Git 集成项目**（Pages 项目没有「部署命令」这一步，构建完直接发布 `dist/`）。处理：Workers & Pages 里找到带「部署命令 / 预览命令」的那个同名项目 → Settings → General → **Delete project** 删除；然后从上面的 Pages 创建入口重新连接 Git。**不要**照错误提示给 `wrangler.toml` 加 `[assets]`，那会退回 `*.workers.dev` 形态。
+- 若确认已有 Pages 项目且在 Settings → Build 里看到 Deploy command 残留：**清空 Deploy command**（或填 `npx wrangler pages deploy dist --project-name=shimai-poetry --branch=main` 且保证 token 有 `Cloudflare Pages: Edit`），点 **Save** 后再 Retry deployment。
 - **地址打不开但日志成功**：确认部署落在 `shimai-poetry` 这个 Pages 项目上，且至少有一次成功部署；`*.pages.dev` 需要首次部署完成后才可访问。
 - **页面 404 或样式/脚本丢失**：检查 Build output directory 是 `dist`（不是仓库根、也不是 `dist/` 子目录）、Build command 是 `npm run build`。
 - **push 后同时出现一条失败的 Workers Builds 构建**（`Executing user deploy command: npx wrangler deploy` / `Deployed shimai-poetry triggers` / `*.workers.dev`）：同账号下还留着同名的旧 Worker（Workers Builds）项目，Settings → General → Delete 删除它即可；旧地址 `https://shimai-poetry.chenzhangchao.workers.dev/` 随之停用。

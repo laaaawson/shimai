@@ -3,6 +3,14 @@
 本项目采用 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格，日期为 `YYYY-MM-DD`。
 `package.json` 的版本号只表示工程结构版本，内容增补不逐一发版。
 
+## [1.3.1] - 2026-12-15 — 补充 Pages 专属创建入口与可远程核验的部署判据
+
+### 文档
+
+- README 部署章节：给出 Pages 专属创建直达链接 `https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/pages`（等价于 Create application 页面底部「Looking to deploy Pages? Get Started」），并写明 Git 集成成功判据为 GitHub commit 出现 `Cloudflare Pages: Deployed successfully` check-run（App `cloudflare-workers-and-pages`）。
+- README 排错：2026-12-15T06:20Z 日志（`Executing user deploy command: npx wrangler deploy` → `on a Pages project` 警告 → `Missing entry-point`）判定为仍跑在 Worker（Workers Builds）项目上；警告只因 `wrangler.toml` 含 `pages_build_output_dir` 触发，不代表 Pages 项目已连通。处理：删除带「部署命令 / 预览命令」的同名 Worker 项目，再从 Pages 入口重新连接 Git。
+- `docs/MAINTAINERS.md` 同步创建入口与 check-run 判据。
+
 ## [1.3.0] - 2026-12-15 — 对齐参考站点 china_world_heritage：Pages 控制台直连部署 + 静态文件完善
 
 ### 参考对象
