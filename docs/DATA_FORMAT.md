@@ -26,7 +26,8 @@
 | 13–16 | `data-sourceworks.js` ~ `data-sourceworks4.js` | 出处卡篇目升级为完整解读，并把 `POEM_SOURCES` 指向新作品 |
 | 17–22 | `data-moreworks.js` ~ `data-moreworks6.js` | 生平里点名、未成解读的篇目补全（6 批） |
 | 23 | `data-morepoems.js` | 新增作品的名句入口（`Object.assign(POEM_SOURCES, ...)`） |
-| 24 | `app.js` | 渲染层，最后加载 |
+| 24 | `data-stageworks.js` | 节点作品挂载补丁：正文里引用了诗句或《篇名》却未挂到该节点 `works` 的作品，按 `poetId → 'year|title'` 统一补上 |
+| 25 | `app.js` | 渲染层，最后加载 |
 
 第 12 位 `entities.js` 之后的文件可以直接改写 `POEM_SOURCES`、追加 `PERSONS`，这是**有意的覆盖**：把原本只有出处卡的 key 升级成 `{ work: '作品id' }`。
 

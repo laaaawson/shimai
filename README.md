@@ -107,6 +107,7 @@ shimai/
 │   ├── data-sourceworks*.js# 出处卡篇目升级为完整解读（4 批）
 │   ├── data-moreworks*.js  # 生平里点名、未成解读的篇目补全（6 批）
 │   ├── data-morepoems.js   # 新增作品的名句入口
+│   ├── data-stageworks.js  # 节点作品挂载补丁：正文引用的作品补挂到 stages[].works
 │   └── app.js              # 渲染层：hash 路由、页面、抽屉、linkify、名句高亮
 ├── scripts/
 │   ├── lib/data.mjs        # 公共装载模块（与浏览器同序合并执行）
