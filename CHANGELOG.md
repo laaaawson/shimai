@@ -3,6 +3,29 @@
 本项目采用 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格，日期为 `YYYY-MM-DD`。
 `package.json` 的版本号只表示工程结构版本，内容增补不逐一发版。
 
+## [1.3.0] - 2026-12-15 — 对齐参考站点 china_world_heritage：Pages 控制台直连部署 + 静态文件完善
+
+### 参考对象
+
+[laaaawson/china_world_heritage](https://github.com/laaaawson/china_world_heritage)：0 个 Cloudflare Actions、无 secrets，`wrangler.toml` 为 `name` + `pages_build_output_dir` + `compatibility_date`，Cloudflare Pages 控制台连接仓库后 push 自动构建发布；并带 `favicon.svg`、`robots.txt`、SEO/OG meta、sitemap、404 等静态完善项。
+
+### 部署（简化）
+
+- 删除 `.github/workflows/cloudflare-pages.yml`（Direct Upload + 两个 secrets 路线）与 `package.json` 的 `deploy:pages` 脚本：Cloudflare 发布只走 **Pages 控制台直连 GitHub**，与 `china_world_heritage` 一致；仓库里只剩 `Validate` 与 `Deploy Pages`（GitHub Pages）两条工作流。
+- `wrangler.toml` 重写为参考同款并注明控制台构建设置（Build command = `npm run build`、Build output directory = `dist`、Deploy command 留空）；仍为 Pages 形态，无 `[assets]`、无 D1 绑定（本站不需要访问计数）。
+- README 部署章节从约 120 行精简为「控制台四步 + 仓库侧文件 + 验证 + 5 条排错」，删除 Direct Upload / secrets / API curl / 历史长排错；`docs/MAINTAINERS.md` 同步。
+
+### 静态完善（对齐参考项目）
+
+- 新增 `favicon.svg`（朱砂印章 + 诗笺线条 + 金点，品牌色 `#a8332a`）、`robots.txt`（Allow + Sitemap）、`sitemap.xml`（hash 路由单页，仅首页）、`404.html`（内联样式，兼容 Cloudflare Pages 根路径与 GitHub Pages `/shimai/` 子路径）、`_headers`（安全头 + 缓存策略，Cloudflare Pages 生效）。
+- `index.html` 的 `<head>` 补齐：`theme-color`、`favicon`、`canonical`（指向 `https://shimai-poetry.pages.dev/`）、Open Graph（type / site_name / title / description / url / locale / image）、`twitter:card`、WebSite JSON-LD。
+- `scripts/build.mjs` 增加 5 个站点静态文件复制，构建产物 26 → 31 个文件；缺文件直接报错。
+
+### 核验
+
+- `npm run check` 错误 0 警告 0（内容建议 19）；`npm run build` 31 文件；本地 `npm run serve` 验证 `/favicon.svg`、`/robots.txt`、`/sitemap.xml`、`/404.html` 均可访问且首页正常。
+- 遗留（控制台侧）：`shimai-poetry` Pages 项目的 Deploy command 仍需清空并保存一次（1.2.7 日志判据），之后 push 即自动部署。
+
 ## [1.2.7] - 2026-12-14 — 补充 Git 集成构建失败日志的判据与修复
 
 ### 诊断（用户贴出 15:17–15:19Z Cloudflare 构建日志）

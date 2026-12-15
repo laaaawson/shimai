@@ -11,6 +11,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const assets = [...html.matchAll(/(?:src|href)="((?:js|css)\/[^"]+)"/g)].map(m => m[1]);
+// 站点级静态文件（与参考站点 china_world_heritage 的 public/ 等价）
+const staticFiles = ['favicon.svg', 'robots.txt', 'sitemap.xml', '404.html', '_headers'];
 
 if (!assets.length) throw new Error('index.html 中未解析到 js/ 或 css/ 资源');
 
@@ -23,5 +25,13 @@ assets.forEach(a => {
   if (!fs.existsSync(path.join(root, a))) throw new Error('缺少资源：' + a);
   fs.copyFileSync(path.join(root, a), dest);
 });
+staticFiles.forEach(f => {
+  const src = path.join(root, f);
+  if (!fs.existsSync(src)) throw new Error('缺少静态文件：' + f);
+  fs.copyFileSync(src, path.join(out, f));
+});
 
-console.log(`构建完成：dist/ 共 ${assets.length + 1} 个文件（按 index.html 实际引用顺序）`);
+console.log(
+  `构建完成：dist/ 共 ${assets.length + staticFiles.length + 1} 个文件` +
+  `（index.html + ${assets.length} 个引用资源 + ${staticFiles.length} 个静态文件）`
+);

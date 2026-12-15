@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shimai-poetry.pages.dev/sitemap.xml

@@ -23,14 +23,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
       - uses: actions/configure-pages@v5
-      - name: 组装静态站（只发布站点运行所需文件）
-        run: |
-          mkdir -p _site
-          cp index.html _site/
-          cp -r css js _site/
+      - name: 构建静态站（npm run build → dist/）
+        run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: '_site'
+          path: 'dist'
       - id: deployment
         uses: actions/deploy-pages@v4

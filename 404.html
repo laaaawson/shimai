@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>页面未找到 · 诗脉</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a8332a">
+<style>
+  :root{--paper:#f7f3ea;--ink:#22201c;--ink-3:#7a746a;--line:#ddd5c5;--cinnabar:#a8332a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:24px}
+  main{max-width:440px;text-align:center}
+  .seal{width:56px;height:56px;margin:0 auto 22px;border-radius:8px;background:var(--cinnabar);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-family:"Songti SC","STSong","SimSun",serif;
+    font-size:32px;font-weight:700;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}
+  h1{font-family:"Songti SC","STSong","SimSun",serif;font-size:26px;letter-spacing:.06em;margin-bottom:10px}
+  p{color:var(--ink-3);font-size:15px;margin-bottom:28px}
+  a{display:inline-block;padding:11px 26px;border-radius:8px;background:var(--cinnabar);color:#fff;
+    text-decoration:none;font-size:15px;letter-spacing:.04em;transition:opacity .18s}
+  a:hover{opacity:.88}
+  .hint{margin-top:18px;font-size:12px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <div class="seal">诗</div>
+  <h1>这一页散佚在风里了</h1>
+  <p>你要找的页面不存在，或者已经换了位置。</p>
+  <a id="homeLink" href="/#/home">回到诗脉首页</a>
+  <div class="hint">诗脉 · 顺着一个人的一生，读懂他写下的每一首诗</div>
+</main>
+<script>
+  // GitHub Pages 项目站点挂在 /shimai/ 子路径，其余环境在根路径
+  if (location.hostname.endsWith('github.io')) document.getElementById('homeLink').href = '/shimai/#/home';
+</script>
+</body>
+</html>

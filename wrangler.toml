@@ -1,14 +1,13 @@
-# Cloudflare Pages 项目配置
-# 当前部署方式：Pages Direct Upload + GitHub Actions（.github/workflows/cloudflare-pages.yml）
-#   push main → npm run build → wrangler pages deploy dist --project-name=shimai-poetry --branch=main
-# 控制台改版后「使用 GitHub 继续」直达 Workers Builds（*.workers.dev），
-# 传统 Pages Git 集成入口不再提供，因此改由 Actions 发布，仍是通过 GitHub 自动部署。
-# 对外地址：https://shimai-poetry.pages.dev/
-#
-# 不要改回 [assets]（Workers Builds 形态）：那会让部署走 npx wrangler deploy
-# 并分配 <项目名>.<账户子域>.workers.dev，而不是 <项目名>.pages.dev。
-# pages_build_output_dir 与同账号已跑通的 Pages 项目 china_world_heritage 保持一致，
-# 供 Pages Git 集成形态使用；Direct Upload 部署由工作流显式指定 dist/。
+# Cloudflare Pages 项目配置（与同账号 china_world_heritage 一致）
+# 部署方式：Cloudflare Pages 控制台直接连接本 GitHub 仓库，push main 自动构建发布。
+# 控制台 Pages 项目 → Settings → Build：
+#   Production branch      = main
+#   Build command          = npm run build
+#   Build output directory = dist
+#   Deploy command         = 留空（出现该字段时不要填 npx wrangler deploy）
+# 不需要 GitHub Actions、secrets 或 API Token。
+# 不要改成 [assets] / main 的 Worker 形态：那会分配 <项目名>.<账户子域>.workers.dev，
+# 而 pages_build_output_dir 才是 Pages 项目形态，分配 <项目名>.pages.dev。
 name = "shimai-poetry"
 pages_build_output_dir = "./dist"
 compatibility_date = "2025-09-01"
