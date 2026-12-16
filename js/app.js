@@ -161,7 +161,7 @@
     const entries = [
       {num:'01', title:'从诗人进入', desc:'顺着一个人的一生，看他如何在际遇里写下诗句——先读懂人，再读懂诗。', href:'#/poets'},
       {num:'02', title:'从时代进入', desc:'诗文盛世里群星同台。看同一个时代，如何造就截然不同的命运与歌声。', href:'#/eras'},
-      {num:'03', title:'从课文篇目进入', desc:'按学段、体裁、主题查找课本里学过的作品，直达逐篇精讲。', href:'#/works'}
+      {num:'03', title:'从课文篇目进入', desc:'按朝代、体裁、季节、学段或意象（春天、树木、建筑）查找作品，直达逐篇精讲。', href:'#/works'}
     ];
     const featuredPoets = POETS.slice(0,3).map(p => poetCard(p)).join('');
     return `
@@ -350,30 +350,35 @@
 
   /* ---------- 页面：作品库 ---------- */
   function viewWorks(){
-    const state = {dynasty:'all', form:'all', school:'all', q:''};
+    const state = {dynasty:'all', form:'all', season:'all', school:'all', q:''};
     const workList = Object.values(WORKS);
     const dynasties = ['all'].concat(TAXONOMY.dynasties.filter(d => workList.some(w => w.dynastyGroup === d)));
     const forms = ['all'].concat(TAXONOMY.forms.filter(f => workList.some(w => w.formGroup === f)));
+    const seasons = ['all'].concat(SEASONS.filter(s => workList.some(w => (w.seasons || []).includes(s))));
     const schoolOrder = ['小学', '初中', '高中', '大学'];
     const schools = ['all'].concat(schoolOrder.filter(s => workList.some(w => w.school === s))
       .concat(workList.map(w => w.school).filter((s, i, a) => s && a.indexOf(s) === i && !schoolOrder.includes(s))));
 
+    /* 搜索口径：篇名、主题、诗人、原文 + 季节（含「春天/秋季」等同义写法）+ 意象标签（树木/建筑等） */
+    function searchText(w){
+      const p = poetById(w.poetId);
+      const seasonText = (w.seasons || []).map(s => (SEASON_WORDS[s] || [s]).join(' ')).join(' ');
+      return [w.title, w.theme, w.original.join(''), p ? p.name : '', seasonText, (w.tags || []).join(' ')].join(' ');
+    }
     /* skip 传某个筛选维度时，忽略该维度自身的选择，用于计算每个选项在当前其他条件下的可选数量 */
     function matches(w, skip){
       if(skip !== 'dynasty' && state.dynasty !== 'all' && w.dynastyGroup !== state.dynasty) return false;
       if(skip !== 'form' && state.form !== 'all' && w.formGroup !== state.form) return false;
+      if(skip !== 'season' && state.season !== 'all' && !(w.seasons || []).includes(state.season)) return false;
       if(skip !== 'school' && state.school !== 'all' && w.school !== state.school) return false;
-      if(state.q){
-        const p = poetById(w.poetId);
-        const hay = [w.title, w.theme, w.original.join(''), p ? p.name : ''].join('');
-        if(hay.indexOf(state.q) === -1) return false;
-      }
+      if(state.q && searchText(w).indexOf(state.q) === -1) return false;
       return true;
     }
     function matchesValue(w, key, value){
       if(value === 'all') return true;
       if(key === 'dynasty') return w.dynastyGroup === value;
       if(key === 'form') return w.formGroup === value;
+      if(key === 'season') return (w.seasons || []).includes(value);
       if(key === 'school') return w.school === value;
       return true;
     }
@@ -418,7 +423,7 @@
         btn.querySelector('.chip-count').textContent = n;
       });
       const reset = document.getElementById('workReset');
-      const dirty = state.dynasty !== 'all' || state.form !== 'all' || state.school !== 'all' || !!state.q;
+      const dirty = state.dynasty !== 'all' || state.form !== 'all' || state.season !== 'all' || state.school !== 'all' || !!state.q;
       reset.hidden = !dirty;
       reset.textContent = dirty ? `清除筛选（${filtered().length} 篇）` : '清除筛选';
     }
@@ -431,16 +436,21 @@
         <section class="section-tight wrap">
           <div class="eyebrow">作品库</div>
           <h2 class="h-section">课本里的每一篇，都有来处</h2>
-          <p class="section-lead">按学段、体裁、主题筛选，找到你要读的那一篇。共收录 ${workCount()} 篇精讲，一律为完整原文，名句高亮标出。</p>
+          <p class="section-lead">按朝代、体裁、季节、学段筛选，或直接搜索意象（如 春天、树木、建筑），找到你要读的那一篇。共收录 ${workCount()} 篇精讲，一律为完整原文，名句高亮标出。</p>
           <div class="filter-bar" id="workFilters">
             ${group('朝代','dynasty',dynasties)}
             ${group('体裁','form',forms)}
+            ${group('季节','season',seasons)}
             ${group('学段','school',schools)}
             <div class="search-box">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-              <input id="workSearch" type="search" placeholder="搜索作品、诗人或诗句" value="${esc(state.q)}">
+              <input id="workSearch" type="search" placeholder="搜索作品、诗人、季节或意象（如 春天 / 树木 / 建筑）" value="${esc(state.q)}">
             </div>
             <button class="chip chip-reset" id="workReset" type="button" hidden>清除筛选</button>
+            <div class="search-hints">
+              <span class="filter-label">试试搜</span>
+              ${['春天', '秋天', '月亮', '树木', '建筑', '边塞', '田园', '儿童'].map(q => `<button type="button" class="search-hint" data-quick="${q}">${q}</button>`).join('')}
+            </div>
           </div>
           <div id="workResults">${buildGrid()}</div>
         </section>`;
@@ -448,6 +458,13 @@
     app.innerHTML = html();
     updateChips();
     document.getElementById('workFilters').addEventListener('click', e => {
+      const quick = e.target.closest('[data-quick]');
+      if(quick){
+        state.q = quick.getAttribute('data-quick');
+        document.getElementById('workSearch').value = state.q;
+        refresh();
+        return;
+      }
       const b = e.target.closest('.chip[data-key]');
       if(!b || b.disabled) return;
       state[b.getAttribute('data-key')] = b.getAttribute('data-value');
@@ -456,6 +473,7 @@
     document.getElementById('workReset').addEventListener('click', () => {
       state.dynasty = 'all';
       state.form = 'all';
+      state.season = 'all';
       state.school = 'all';
       state.q = '';
       document.getElementById('workSearch').value = '';
@@ -465,6 +483,15 @@
       state.q = e.target.value.trim();
       refresh();
     });
+  }
+
+  /* 作品里的季节与意象标签（季节已单独显示，这里只列意象；最多展示 10 个，其余折叠） */
+  function tagLine(w){
+    const tags = w.tags || [];
+    if(!tags.length) return '';
+    const shown = tags.slice(0, 10).map(t => `<span class="tag-soft">${esc(t)}</span>`).join('');
+    const more = tags.length > 10 ? `<span class="tag-soft muted">+${tags.length - 10}</span>` : '';
+    return `<div class="entity-tags-line"><span class="filter-label">意象</span>${shown}${more}</div>`;
   }
 
   /* ---------- 页面：作品详情 ---------- */
@@ -486,7 +513,9 @@
             <span class="tag cinnabar">${esc(w.form)}</span>
             <span class="tag jade">${esc(w.theme)}</span>
             <span class="tag gold">${esc(w.school)}</span>
+            ${(w.seasons || []).map(s => `<span class="tag">${esc(s)}季</span>`).join('')}
           </div>
+          ${tagLine(w)}
         </div>
 
         <section class="detail-section">
@@ -581,7 +610,9 @@
           <span class="tag cinnabar">${esc(w.form)}</span>
           <span class="tag jade">${esc(w.theme)}</span>
           <span class="tag gold">${esc(w.school)}</span>
+          ${(w.seasons || []).map(s => `<span class="tag">${esc(s)}季</span>`).join('')}
         </div>
+        ${tagLine(w)}
       </div>
       <div class="drawer-body">
         <section class="dsec">

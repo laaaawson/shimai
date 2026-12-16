@@ -44,7 +44,7 @@ try {
   err(`数据装载失败：${e.message}`);
   report();
 }
-const { POETS, WORKS, ERAS, POEM_SOURCES, PERSONS, TAXONOMY } = D;
+const { POETS, WORKS, ERAS, POEM_SOURCES, PERSONS, TAXONOMY, SEASONS } = D;
 
 /* ---------- 2. 诗人与生平 ---------- */
 const poetIds = new Set();
@@ -109,6 +109,19 @@ if (!TAXONOMY || !Array.isArray(TAXONOMY.dynasties) || !Array.isArray(TAXONOMY.f
   Object.entries(WORKS).forEach(([key, w]) => {
     if (!dset.has(w.dynastyGroup)) err(`作品 ${key} 的 dynastyGroup 不在分类口径内：${w.dynastyGroup}`);
     if (!fset.has(w.formGroup)) err(`作品 ${key} 的 formGroup 不在分类口径内：${w.formGroup}`);
+  });
+}
+
+/* ---------- 3.2 季节与意象标签（筛选与搜索） ---------- */
+if (!Array.isArray(SEASONS) || !SEASONS.length) {
+  err('未加载季节口径 SEASONS（请确认 index.html 已引入 js/data-tags.js）');
+} else {
+  const sset = new Set(SEASONS);
+  Object.entries(WORKS).forEach(([key, w]) => {
+    if (!Array.isArray(w.seasons)) err(`作品 ${key} 缺少 seasons 数组`);
+    else w.seasons.forEach(s => { if (!sset.has(s)) err(`作品 ${key} 的季节不在口径内：${s}`); });
+    if (!Array.isArray(w.tags)) err(`作品 ${key} 缺少 tags 数组`);
+    else w.tags.forEach(t => { if (typeof t !== 'string' || !t) err(`作品 ${key} 的 tags 含空值`); });
   });
 }
 

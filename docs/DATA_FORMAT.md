@@ -28,7 +28,8 @@
 | 23 | `data-morepoems.js` | 新增作品的名句入口（`Object.assign(POEM_SOURCES, ...)`） |
 | 24 | `data-stageworks.js` | 节点作品挂载补丁：正文里引用了诗句或《篇名》却未挂到该节点 `works` 的作品，按 `poetId → 'year|title'` 统一补上 |
 | 25 | `data-taxonomy.js` | 分类口径 `TAXONOMY`：把细分朝代/体裁归并为筛选分组，为诗人补 `dynastyGroup`、为作品补 `dynastyGroup` / `formGroup` |
-| 26 | `app.js` | 渲染层，最后加载 |
+| 26 | `data-tags.js` | 季节与意象标签：`SEASONS` / `WORK_SEASONS` / `TAG_RULES`，为作品补 `seasons` 与 `tags`，并提供 `SEASON_WORDS` 供搜索扩展 |
+| 27 | `app.js` | 渲染层，最后加载 |
 
 第 12 位 `entities.js` 之后的文件可以直接改写 `POEM_SOURCES`、追加 `PERSONS`，这是**有意的覆盖**：把原本只有出处卡的 key 升级成 `{ work: '作品id' }`。
 
@@ -125,6 +126,8 @@ STAGE_PATCH['sushi'] = [ /* 完整 stages 数组 */ ];
 | `why` | string | ✓ | **为什么会有这一首** |
 | `famous` | string[] | 选填 | 传诵名句，每条必须能在某行 `original` 中原样命中 |
 | `dynastyGroup` / `formGroup` | string | 派生 | 由 `data-taxonomy.js` 按 `TAXONOMY.dynastyOf()` / `TAXONOMY.formOf()` 生成，供作品库筛选；**不要手写进原始作品对象** |
+| `seasons` | string[] | 派生 | `['春']` 等季节标签，由 `data-tags.js` 的 `WORK_SEASONS` 写入；允许一首跨两季（如 `'春秋'`），无明确季节线索则留空 |
+| `tags` | string[] | 派生 | 意象标签（树木、建筑、月亮、边塞……），由 `TAG_RULES` 按原文正则生成，`TAG_ADD` / `TAG_REMOVE` 做少量补丁；搜索框按标签命中上位词 |
 
 七层解读在抽屉里依次呈现：原文 → 注释与译文 → 人物故事 → 创作背景 → 为什么会有这首 → 延伸视频。
 
@@ -148,7 +151,14 @@ Object.assign(WORKS, MORE_WORKS_A);
 - 跨代诗人用 `POET_DYNASTY_GROUP` 单独指定（王冕→元、宋濂→明、张岱→明、李清照→南宋）。
 - 新增原始标签若不属于已有口径，需在 `TAXONOMY` 的对应函数里补规则，否则会落到「其他」或被归进散文，`npm run check` 会检查 `dynastyGroup` / `formGroup` 是否都在口径列表内。
 
-作品库筛选条会实时显示每个选项在当前其他条件下的可匹配篇数；组合后为 0 的选项置灰不可点，需先切回「全部」或点「清除筛选」。
+### 季节与意象标签（`js/data-tags.js`）
+
+- `WORK_SEASONS`：`作品 id → 季节字符串`，如 `'春'`、`'春秋'`、`'夏'`；**新增诗词时按标题/原文的时令线索补一条**。没有明确季节线索的作品不写，`seasons` 为空数组，仍会出现在「全部」与搜索中。
+- `TAG_RULES`：`标签名 → 正则`，对 `title + original` 匹配生成 `tags`（如「树木」匹配 松/柏/柳/竹/枫，「建筑」匹配 楼/阁/亭/堂/寺/院……）。`TAG_ADD` 用于补比喻/文化义漏标，`TAG_REMOVE` 用于去「雪喻浪花」这类误标。
+- 新增意象分类：在 `TAG_RULES` 加一行，规则尽量用名词和两字词，避免「边」「关」「卒」这类单字在散文中误命中；改完跑 `npm run check` 并抽查该标签命中标题。
+- 搜索框口径：`title + theme + original + 诗人名 + 季节同义词（春天/秋季…） + tags`，因此搜「春天」命中 `seasons` 含春的作品，搜「树木」「建筑」命中带相应意象标签的作品。
+
+作品库筛选条会实时显示每个选项在当前其他条件下的可匹配篇数；组合后为 0 的选项置灰不可点，需先切回「全部」或点「清除筛选」。搜索框下另有一排「试试搜」快捷词（春天、秋天、月亮、树木、建筑、边塞、田园、儿童）。
 
 ---
 
