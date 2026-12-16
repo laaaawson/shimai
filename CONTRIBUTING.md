@@ -102,7 +102,7 @@ PR 描述里请说明「补了什么 / 依据什么版本与资料 / 是否新�
 
 ## 补一位诗人 / 丰富生平
 
-> 想补哪一位，可先看 [`docs/ROADMAP.md`](docs/ROADMAP.md) 的后续批次清单；新批次诗人可新建 `js/data-extra6.js`（生平）与 `js/data-moreworks8.js`（作品），名句与人物卡放 `js/data-morepoems3.js`，再按顺序接入 `index.html`。
+> 想补哪一位，可先看 [`docs/ROADMAP.md`](docs/ROADMAP.md) 的后续批次清单；新批次诗人可新建 `js/data-extra8.js`（生平）与 `js/data-moreworks10.js`（作品），名句与人物卡放 `js/data-morepoems5.js`，再按顺序接入 `index.html`。
 
 
 诗人对象字段见 [数据字典](docs/DATA_FORMAT.md#诗人poets)。生平节点 `stages` 的规格：

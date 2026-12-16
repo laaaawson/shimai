@@ -17,6 +17,30 @@ const SEASON_WORDS = {
 
 /* 作品 id → 季节（多季连写，如 '秋冬'） */
 const WORK_SEASONS = {
+  /* 第七批诗人新增作品（季节标注见各篇时令线索） */
+  zhangxian_tianxianzi: '春',
+  zhangxian_yiconghua: '春',
+  zhangxian_qianqiusui: '春',
+  songqi_yulouchun: '春',
+  songqi_luohua: '春',
+  meiyaochen_lushan: '秋',
+  meiyaochen_dongxi: '春',
+  meiyaochen_sumuzhe: '春',
+  sushunqin_huaipo: '春',
+  sushunqin_xiayi: '夏',
+  yanjidao_linjiangxian: '春',
+  yanjidao_zhegutian: '春',
+  chenshidao_chunhuai: '春',
+  zhanglei_yezuo: '秋',
+  zhanglei_xiari: '夏',
+  zhanglei_hedunwu: '夏',
+  chaobuzhi_moyuer: '夏',
+  chaobuzhi_yanjiaoer: '冬',
+  lizhiyi_xiechichun: '春',
+  zhudunru_xiangjianhuan: '秋',
+  zhudunru_zhegutian: '冬',
+  yuefei_xiaochongshan: '秋',
+  yuefei_cuixiating: '春',
   /* 第六批诗人新增作品（季节标注见各篇时令线索） */
   liangzhouci1: '秋',
   liangzhouci2: '春',
