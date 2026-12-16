@@ -232,9 +232,10 @@
   /* ---------- 页面：诗人谱 ---------- */
   function viewPoets(){
     let filter = 'all';
-    const dynasties = ['all'].concat(Array.from(new Set(POETS.map(p => p.dynasty))));
+    const dynasties = ['all'].concat(TAXONOMY.dynasties.filter(d => POETS.some(p => p.dynastyGroup === d)));
+    const countOf = d => d === 'all' ? POETS.length : POETS.filter(p => p.dynastyGroup === d).length;
     function html(){
-      const list = filter === 'all' ? POETS : POETS.filter(p => p.dynasty === filter);
+      const list = filter === 'all' ? POETS : POETS.filter(p => p.dynastyGroup === filter);
       return `
         <section class="section-tight wrap">
           <div class="eyebrow">诗人谱</div>
@@ -243,7 +244,7 @@
           <div class="filter-bar">
             <div class="filter-group" id="dynastyFilter">
               <span class="filter-label">朝代</span>
-              ${dynasties.map(d => `<button class="chip ${d===filter?'active':''}" data-filter="${esc(d)}">${d==='all'?'全部':esc(d)}</button>`).join('')}
+              ${dynasties.map(d => `<button class="chip ${d===filter?'active':''}" data-filter="${esc(d)}">${d==='all'?'全部':esc(d)}<span class="chip-count">${countOf(d)}</span></button>`).join('')}
             </div>
           </div>
           <div class="poet-grid" id="poetGrid">${list.map(poetCard).join('')}</div>
@@ -350,25 +351,41 @@
   /* ---------- 页面：作品库 ---------- */
   function viewWorks(){
     const state = {dynasty:'all', form:'all', school:'all', q:''};
-    const dynasties = ['all'].concat(Array.from(new Set(Object.values(WORKS).map(w => w.dynasty))));
-    const forms = ['all'].concat(Array.from(new Set(Object.values(WORKS).map(w => w.form))));
-    const schools = ['all'].concat(Array.from(new Set(Object.values(WORKS).map(w => w.school))));
+    const workList = Object.values(WORKS);
+    const dynasties = ['all'].concat(TAXONOMY.dynasties.filter(d => workList.some(w => w.dynastyGroup === d)));
+    const forms = ['all'].concat(TAXONOMY.forms.filter(f => workList.some(w => w.formGroup === f)));
+    const schoolOrder = ['小学', '初中', '高中', '大学'];
+    const schools = ['all'].concat(schoolOrder.filter(s => workList.some(w => w.school === s))
+      .concat(workList.map(w => w.school).filter((s, i, a) => s && a.indexOf(s) === i && !schoolOrder.includes(s))));
 
+    /* skip 传某个筛选维度时，忽略该维度自身的选择，用于计算每个选项在当前其他条件下的可选数量 */
+    function matches(w, skip){
+      if(skip !== 'dynasty' && state.dynasty !== 'all' && w.dynastyGroup !== state.dynasty) return false;
+      if(skip !== 'form' && state.form !== 'all' && w.formGroup !== state.form) return false;
+      if(skip !== 'school' && state.school !== 'all' && w.school !== state.school) return false;
+      if(state.q){
+        const p = poetById(w.poetId);
+        const hay = [w.title, w.theme, w.original.join(''), p ? p.name : ''].join('');
+        if(hay.indexOf(state.q) === -1) return false;
+      }
+      return true;
+    }
+    function matchesValue(w, key, value){
+      if(value === 'all') return true;
+      if(key === 'dynasty') return w.dynastyGroup === value;
+      if(key === 'form') return w.formGroup === value;
+      if(key === 'school') return w.school === value;
+      return true;
+    }
+    function countFor(key, value){
+      return workList.filter(w => matches(w, key) && matchesValue(w, key, value)).length;
+    }
     function filtered(){
-      return Object.values(WORKS).filter(w => {
-        if(state.dynasty!=='all' && w.dynasty!==state.dynasty) return false;
-        if(state.form!=='all' && w.form!==state.form) return false;
-        if(state.school!=='all' && w.school!==state.school) return false;
-        if(state.q){
-          const hay = [w.title,w.theme,w.original.join(''),(poetById(w.poetId)||{}).name].join('');
-          if(hay.indexOf(state.q) === -1) return false;
-        }
-        return true;
-      });
+      return workList.filter(w => matches(w));
     }
     function group(title, key, values){
-      return `<div class="filter-group"><span class="filter-label">${title}</span>${
-        values.map(v => `<button class="chip ${state[key]===v?'active':''}" data-key="${key}" data-value="${esc(v)}">${v==='all'?'全部':esc(v)}</button>`).join('')
+      return `<div class="filter-group" data-group="${key}"><span class="filter-label">${title}</span>${
+        values.map(v => `<button class="chip" type="button" data-key="${key}" data-value="${esc(v)}">${v==='all'?'全部':esc(v)}<span class="chip-count"></span></button>`).join('')
       }</div>`;
     }
     function buildGrid(){
@@ -390,6 +407,25 @@
         </button>`;
       }).join('') + '</div>';
     }
+    function updateChips(){
+      document.querySelectorAll('#workFilters .chip[data-key]').forEach(btn => {
+        const key = btn.getAttribute('data-key');
+        const val = btn.getAttribute('data-value');
+        const n = countFor(key, val);
+        const active = state[key] === val;
+        btn.classList.toggle('active', active);
+        btn.disabled = n === 0 && !active; // 当前组合下无结果的选项置灰不可点，避免点出空页
+        btn.querySelector('.chip-count').textContent = n;
+      });
+      const reset = document.getElementById('workReset');
+      const dirty = state.dynasty !== 'all' || state.form !== 'all' || state.school !== 'all' || !!state.q;
+      reset.hidden = !dirty;
+      reset.textContent = dirty ? `清除筛选（${filtered().length} 篇）` : '清除筛选';
+    }
+    function refresh(){
+      document.getElementById('workResults').innerHTML = buildGrid();
+      updateChips();
+    }
     function html(){
       return `
         <section class="section-tight wrap">
@@ -404,23 +440,30 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
               <input id="workSearch" type="search" placeholder="搜索作品、诗人或诗句" value="${esc(state.q)}">
             </div>
+            <button class="chip chip-reset" id="workReset" type="button" hidden>清除筛选</button>
           </div>
           <div id="workResults">${buildGrid()}</div>
         </section>`;
     }
     app.innerHTML = html();
+    updateChips();
     document.getElementById('workFilters').addEventListener('click', e => {
-      const b = e.target.closest('[data-key]');
-      if(!b) return;
+      const b = e.target.closest('.chip[data-key]');
+      if(!b || b.disabled) return;
       state[b.getAttribute('data-key')] = b.getAttribute('data-value');
-      document.getElementById('workResults').innerHTML = buildGrid();
-      document.querySelectorAll('#workFilters .chip').forEach(btn => {
-        btn.classList.toggle('active', state[btn.getAttribute('data-key')] === btn.getAttribute('data-value'));
-      });
+      refresh();
+    });
+    document.getElementById('workReset').addEventListener('click', () => {
+      state.dynasty = 'all';
+      state.form = 'all';
+      state.school = 'all';
+      state.q = '';
+      document.getElementById('workSearch').value = '';
+      refresh();
     });
     document.getElementById('workSearch').addEventListener('input', e => {
       state.q = e.target.value.trim();
-      document.getElementById('workResults').innerHTML = buildGrid();
+      refresh();
     });
   }
 

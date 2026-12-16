@@ -44,7 +44,7 @@ try {
   err(`数据装载失败：${e.message}`);
   report();
 }
-const { POETS, WORKS, ERAS, POEM_SOURCES, PERSONS } = D;
+const { POETS, WORKS, ERAS, POEM_SOURCES, PERSONS, TAXONOMY } = D;
 
 /* ---------- 2. 诗人与生平 ---------- */
 const poetIds = new Set();
@@ -99,6 +99,18 @@ Object.entries(WORKS).forEach(([key, w]) => {
     if (typeof w[f] !== 'string' || w[f].length < 10) err(`${label} ${f} 过短或缺失`);
   });
 });
+
+/* ---------- 3.1 分类口径（朝代 / 体裁筛选分组） ---------- */
+if (!TAXONOMY || !Array.isArray(TAXONOMY.dynasties) || !Array.isArray(TAXONOMY.forms)) {
+  err('未加载分类口径 TAXONOMY（请确认 index.html 已引入 js/data-taxonomy.js）');
+} else {
+  const dset = new Set(TAXONOMY.dynasties), fset = new Set(TAXONOMY.forms);
+  POETS.forEach(p => { if (!dset.has(p.dynastyGroup)) err(`诗人 ${p.id} 的 dynastyGroup 不在分类口径内：${p.dynastyGroup}`); });
+  Object.entries(WORKS).forEach(([key, w]) => {
+    if (!dset.has(w.dynastyGroup)) err(`作品 ${key} 的 dynastyGroup 不在分类口径内：${w.dynastyGroup}`);
+    if (!fset.has(w.formGroup)) err(`作品 ${key} 的 formGroup 不在分类口径内：${w.formGroup}`);
+  });
+}
 
 /* ---------- 4. 诗句入口（知识图谱） ---------- */
 Object.entries(POEM_SOURCES).forEach(([key, v]) => {

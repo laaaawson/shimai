@@ -27,7 +27,8 @@
 | 17–22 | `data-moreworks.js` ~ `data-moreworks6.js` | 生平里点名、未成解读的篇目补全（6 批） |
 | 23 | `data-morepoems.js` | 新增作品的名句入口（`Object.assign(POEM_SOURCES, ...)`） |
 | 24 | `data-stageworks.js` | 节点作品挂载补丁：正文里引用了诗句或《篇名》却未挂到该节点 `works` 的作品，按 `poetId → 'year|title'` 统一补上 |
-| 25 | `app.js` | 渲染层，最后加载 |
+| 25 | `data-taxonomy.js` | 分类口径 `TAXONOMY`：把细分朝代/体裁归并为筛选分组，为诗人补 `dynastyGroup`、为作品补 `dynastyGroup` / `formGroup` |
+| 26 | `app.js` | 渲染层，最后加载 |
 
 第 12 位 `entities.js` 之后的文件可以直接改写 `POEM_SOURCES`、追加 `PERSONS`，这是**有意的覆盖**：把原本只有出处卡的 key 升级成 `{ work: '作品id' }`。
 
@@ -123,6 +124,7 @@ STAGE_PATCH['sushi'] = [ /* 完整 stages 数组 */ ];
 | `background` | string | ✓ | 创作背景 |
 | `why` | string | ✓ | **为什么会有这一首** |
 | `famous` | string[] | 选填 | 传诵名句，每条必须能在某行 `original` 中原样命中 |
+| `dynastyGroup` / `formGroup` | string | 派生 | 由 `data-taxonomy.js` 按 `TAXONOMY.dynastyOf()` / `TAXONOMY.formOf()` 生成，供作品库筛选；**不要手写进原始作品对象** |
 
 七层解读在抽屉里依次呈现：原文 → 注释与译文 → 人物故事 → 创作背景 → 为什么会有这首 → 延伸视频。
 
@@ -136,6 +138,17 @@ Object.assign(WORKS, MORE_WORKS_A);
 ```
 
 `data-fulltext*.js` 是补丁而非新增，形如 `Object.assign(WORKS.xxx, { original: [...], famous: [...] })` 并去掉标题里的「（节选）」。
+
+### 筛选分类口径 `TAXONOMY`（`js/data-taxonomy.js`）
+
+原始 `dynasty` / `form` 允许写细分标签（如「唐 · 盛唐」「词 · 慢词」「乐府 · 七言古诗」），卡片与详情原样展示；作品库、诗人谱的筛选只认统一口径：
+
+- 朝代 `TAXONOMY.dynasties`：先秦 / 汉 / 东晋 / 唐 / 五代 / 北宋 / 南宋 / 元 / 明 / 清；`dynastyOf()` 把「唐 · 盛唐」「盛唐」「唐 · 晚唐」都归到「唐」，「南唐 · 宋」「南宋末」分别归到「五代」「南宋」。
+- 体裁 `TAXONOMY.forms`：绝句 / 律诗 / 古体诗 / 乐府 / 歌行 / 楚辞 / 词 / 散曲 / 戏曲 / 赋 / 骈文 / 铭文 / 楹联 / 散文；`formOf()` 按关键词优先归并（如「乐府 · 七言古诗」→ 乐府，「词 · 慢词」→ 词，「山水游记 / 书信 / 史论」→ 散文）。
+- 跨代诗人用 `POET_DYNASTY_GROUP` 单独指定（王冕→元、宋濂→明、张岱→明、李清照→南宋）。
+- 新增原始标签若不属于已有口径，需在 `TAXONOMY` 的对应函数里补规则，否则会落到「其他」或被归进散文，`npm run check` 会检查 `dynastyGroup` / `formGroup` 是否都在口径列表内。
+
+作品库筛选条会实时显示每个选项在当前其他条件下的可匹配篇数；组合后为 0 的选项置灰不可点，需先切回「全部」或点「清除筛选」。
 
 ---
 
