@@ -92,7 +92,7 @@ PR 描述里请说明「补了什么 / 依据什么版本与资料 / 是否新�
 补完后，通常还要做两件事：
 
 1. 在这位诗人对应生平节点的 `works` 数组里加上新 id（打开诗人页，作品会出现在时间线上）。如果不想改原节点对象，也可以沿用 `js/data-stageworks.js` 的 `STAGE_WORK_LINKS`：键写 `'年份|节点标题'`，值写作品 id 数组，加载时会自动补挂；
-2. 若正文里出现过该篇的名句，在 `js/data-morepoems.js` 补一条入口：
+2. 若正文里出现过该篇的名句，在 `js/data-morepoems.js` 或下一批 `js/data-morepoems*.js` 补一条入口：
    ```js
    "第一句，第二句": { work: "xinyipian" },
    ```
@@ -101,6 +101,9 @@ PR 描述里请说明「补了什么 / 依据什么版本与资料 / 是否新�
 ---
 
 ## 补一位诗人 / 丰富生平
+
+> 想补哪一位，可先看 [`docs/ROADMAP.md`](docs/ROADMAP.md) 的后续批次清单；新批次诗人可新建 `js/data-extra6.js`（生平）与 `js/data-moreworks8.js`（作品），名句与人物卡放 `js/data-morepoems3.js`，再按顺序接入 `index.html`。
+
 
 诗人对象字段见 [数据字典](docs/DATA_FORMAT.md#诗人poets)。生平节点 `stages` 的规格：
 

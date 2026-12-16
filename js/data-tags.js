@@ -17,6 +17,25 @@ const SEASON_WORDS = {
 
 /* 作品 id → 季节（多季连写，如 '秋冬'） */
 const WORK_SEASONS = {
+  /* 第五批诗人新增作品（季节标注见各篇时令线索） */
+  wangyuehuaiyuan: '秋',
+  ganyu1: '春秋',
+  ganyu7: '冬',
+  genglouzi: '秋',
+  pusaman_wei: '春',
+  taicheng: '春',
+  sidixiang: '春',
+  dengkuaige: '秋',
+  jihuangjifu: '春',
+  qingpingyue_huang: '春',
+  ezhounanlou: '夏',
+  qingyuan_hezhu: '春',
+  zhegutian_hezhu: '秋',
+  liuzhouge: '秋',
+  xiaochi: '夏',
+  xiaochujingcisi: '夏',
+  suxinshixugongdian: '春',
+  xianjuchuxiawushuiqi: '夏',
   hezichi: '冬',
   mizhoulie: '冬',
   yuzhongjiziyou: '春',
