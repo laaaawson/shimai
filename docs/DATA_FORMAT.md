@@ -19,20 +19,21 @@
 | --- | --- | --- |
 | 1 | `data.js` | 定义 `POETS` / `WORKS` / `ERAS` / `NAV` / `VIDEO_LINK` |
 | 2 | `data-bajia.js` | 唐宋八大家其余七家 |
-| 3–7 | `data-extra.js` ~ `data-extra5.js` | 诗人分批扩充：课本常见诗人（4 批）+ 第五批（张九龄、温庭筠、韦庄、黄庭坚、贺铸、杨万里），并补入 `ERAS` |
-| 8 | `data-stages.js` | `STAGE_PATCH`：把偏简的 `stages` 覆盖为苏轼级详版 |
-| 9–12 | `data-fulltext.js` ~ `data-fulltext4.js` | 全文补丁：把节选篇目补成完整 `original` + `famous` |
-| 13 | `entities.js` | 定义 `POEM_SOURCES`、`PERSONS`、`buildMatchers()` |
-| 14–17 | `data-sourceworks.js` ~ `data-sourceworks4.js` | 出处卡篇目升级为完整解读，并把 `POEM_SOURCES` 指向新作品 |
-| 18–24 | `data-moreworks.js` ~ `data-moreworks7.js` | 作品补全（7 批）；`data-moreworks7.js` 为新诗人的 24 篇代表作 |
-| 25 | `data-morepoems.js` | 新增作品的名句入口（`Object.assign(POEM_SOURCES, ...)`） |
-| 26 | `data-morepoems2.js` | 新诗人的名句入口与人物卡（`Object.assign(POEM_SOURCES, ...)` + `PERSONS.push(...)`） |
-| 27 | `data-stageworks.js` | 节点作品挂载补丁：正文里引用了诗句或《篇名》却未挂到该节点 `works` 的作品，按 `poetId → 'year|title'` 统一补上 |
-| 28 | `data-taxonomy.js` | 分类口径 `TAXONOMY`：把细分朝代/体裁归并为筛选分组，为诗人补 `dynastyGroup`、为作品补 `dynastyGroup` / `formGroup` |
-| 29 | `data-tags.js` | 季节与意象标签：`SEASONS` / `WORK_SEASONS` / `TAG_RULES`，为作品补 `seasons` 与 `tags`，并提供 `SEASON_WORDS` 供搜索扩展 |
-| 30 | `app.js` | 渲染层，最后加载 |
+| 3–8 | `data-extra.js` ~ `data-extra6.js` | 诗人分批扩充：课本常见诗人（4 批）+ 第五批（张九龄、温庭筠、韦庄、黄庭坚、贺铸、杨万里）+ 第六批（王翰、李颀、常建、崔护、李绅、罗隐、杜荀鹤、冯延巳），并补入 `ERAS` |
+| 9 | `data-stages.js` | `STAGE_PATCH`：把偏简的 `stages` 覆盖为苏轼级详版 |
+| 10–13 | `data-fulltext.js` ~ `data-fulltext4.js` | 全文补丁：把节选篇目补成完整 `original` + `famous` |
+| 14 | `entities.js` | 定义 `POEM_SOURCES`、`PERSONS`、`buildMatchers()` |
+| 15–18 | `data-sourceworks.js` ~ `data-sourceworks4.js` | 出处卡篇目升级为完整解读，并把 `POEM_SOURCES` 指向新作品 |
+| 19–26 | `data-moreworks.js` ~ `data-moreworks8.js` | 作品补全（8 批）；`data-moreworks8.js` 为第六批诗人的 28 篇代表作 |
+| 27 | `data-morepoems.js` | 新增作品的名句入口（`Object.assign(POEM_SOURCES, ...)`） |
+| 28 | `data-morepoems2.js` | 第五批诗人的名句入口与人物卡（`Object.assign(POEM_SOURCES, ...)` + `PERSONS.push(...)`） |
+| 29 | `data-morepoems3.js` | 第六批诗人的名句入口与人物卡（`Object.assign(POEM_SOURCES, ...)` + `PERSONS.push(...)`） |
+| 30 | `data-stageworks.js` | 节点作品挂载补丁：正文里引用了诗句或《篇名》却未挂到该节点 `works` 的作品，按 `poetId → 'year|title'` 统一补上 |
+| 31 | `data-taxonomy.js` | 分类口径 `TAXONOMY`：把细分朝代/体裁归并为筛选分组，为诗人补 `dynastyGroup`、为作品补 `dynastyGroup` / `formGroup` |
+| 32 | `data-tags.js` | 季节与意象标签：`SEASONS` / `WORK_SEASONS` / `TAG_RULES`，为作品补 `seasons` 与 `tags`，并提供 `SEASON_WORDS` 供搜索扩展 |
+| 33 | `app.js` | 渲染层，最后加载 |
 
-第 13 位 `entities.js` 之后的文件可以直接改写 `POEM_SOURCES`、用 `PERSONS.push(...)` 追加人物，这是**有意的覆盖**：把原本只有出处卡的 key 升级成 `{ work: '作品id' }`。
+第 14 位 `entities.js` 之后的文件可以直接改写 `POEM_SOURCES`、用 `PERSONS.push(...)` 追加人物，这是**有意的覆盖**：把原本只有出处卡的 key 升级成 `{ work: '作品id' }`。
 
 ---
 
@@ -221,7 +222,7 @@ Object.assign(WORKS, MORE_WORKS_A);
 
 ## 8. 新增数据文件的规范
 
-1. 命名沿用 `data-<用途><批次>.js`，如 `data-moreworks7.js`；
+1. 命名沿用 `data-<用途><批次>.js`，如 `data-moreworks8.js`；
 2. 文件头注释写明批次职责与加载位置；
 3. 用 `const MORE_WORKS_G = {...}` + `Object.assign(WORKS, MORE_WORKS_G)` 这类模式，不要重复声明 `WORKS`；
 4. 在 `index.html` 的合适位置插入 `<script src="js/新文件.js"></script>`；
