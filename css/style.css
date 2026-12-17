@@ -166,23 +166,20 @@ button{font-family:inherit;cursor:pointer}
 .chip-reset{border-style:dashed;border-color:var(--cinnabar);color:var(--cinnabar)}
 .chip-reset:hover{background:var(--cinnabar-soft)}
 .chip-reset[hidden]{display:none}
-.search-hints{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:2px}
-.search-hint{border:none;background:transparent;padding:2px 7px;border-radius:12px;font-size:12px;color:var(--ink-2);border:1px dashed var(--line);transition:all .16s}
-.search-hint:hover{color:var(--cinnabar);border-color:var(--cinnabar);background:var(--cinnabar-soft)}
 .entity-tags-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
 .tag-soft{font-size:12px;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:2px 9px}
 .tag-soft.muted{color:var(--ink-3)}
+.filter-search-row{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .search-box{
-  margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);
-  border-radius:8px;padding:0 12px;background:var(--paper-2);min-width:300px;flex:1 1 300px;max-width:420px;
+  margin-left:0;display:flex;align-items:center;gap:8px;border:1px solid var(--line);
+  border-radius:8px;padding:0 12px;background:var(--paper-2);flex:0 1 420px;min-width:260px;max-width:420px;
 }
 .search-box input{border:none;background:none;outline:none;padding:10px 0;font-size:14px;width:100%;color:var(--ink)}
 .search-box svg{flex:none;color:var(--ink-3)}
 .works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 .work-card{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--paper-2);transition:all .22s;display:block}
 .work-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--ink-3)}
-.work-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
-.work-card-title{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.4}
+.work-card-title{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.45;margin-bottom:12px;text-wrap:balance}
 .work-card-poet{font-size:13px;color:var(--cinnabar);margin-bottom:16px}
 .work-card-excerpt{font-family:var(--serif);font-size:14px;color:var(--ink-2);line-height:1.85;margin-bottom:20px;min-height:52px}
 .work-card-foot{display:flex;gap:8px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line-soft)}
@@ -443,7 +440,8 @@ button{font-family:inherit;cursor:pointer}
   .stage-node{left:43px}
   .stage-body{padding-left:8px}
   .stage-title{font-size:18px}
-  .search-box{margin-left:0;width:100%}
+  .filter-search-row{width:100%}
+  .search-box{flex:1 1 100%;width:100%;max-width:none}
   .poem-original{padding:26px 16px}
   .poem-line{font-size:16px;letter-spacing:.02em}
   .detail-section{padding:28px 0}

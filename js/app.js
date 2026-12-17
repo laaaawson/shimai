@@ -399,13 +399,11 @@
       return '<div class="works-grid">' + list.map(w => {
         const p = poetById(w.poetId);
         return `<button class="work-card" data-work="${w.id}" style="text-align:left;width:100%">
-          <div class="work-card-head">
-            <div class="work-card-title">${esc(w.title)}</div>
-            <span class="tag">${esc(w.form)}</span>
-          </div>
+          <div class="work-card-title">${esc(w.title)}</div>
           <div class="work-card-poet">${esc(p?p.name:'')} · ${esc(w.dynasty)} · ${esc(w.year)}</div>
           <div class="work-card-excerpt">${esc(w.original[0])}</div>
           <div class="work-card-foot">
+            <span class="tag">${esc(w.form)}</span>
             <span class="tag jade">${esc(w.school)}</span>
             <span class="tag">${esc(w.theme)}</span>
           </div>
@@ -438,19 +436,17 @@
           <h2 class="h-section">课本里的每一篇，都有来处</h2>
           <p class="section-lead">按朝代、体裁、季节、学段筛选，或直接搜索意象（如 春天、树木、建筑），找到你要读的那一篇。共收录 ${workCount()} 篇精讲，一律为完整原文，名句高亮标出。</p>
           <div class="filter-bar" id="workFilters">
+            <div class="filter-search-row">
+              <div class="search-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                <input id="workSearch" type="search" placeholder="搜索作品、诗人、季节或意象（如 春天 / 树木 / 建筑）" value="${esc(state.q)}">
+              </div>
+              <button class="chip chip-reset" id="workReset" type="button" hidden>清除筛选</button>
+            </div>
             ${group('朝代','dynasty',dynasties)}
             ${group('体裁','form',forms)}
             ${group('季节','season',seasons)}
             ${group('学段','school',schools)}
-            <div class="search-box">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-              <input id="workSearch" type="search" placeholder="搜索作品、诗人、季节或意象（如 春天 / 树木 / 建筑）" value="${esc(state.q)}">
-            </div>
-            <button class="chip chip-reset" id="workReset" type="button" hidden>清除筛选</button>
-            <div class="search-hints">
-              <span class="filter-label">试试搜</span>
-              ${['春天', '秋天', '月亮', '树木', '建筑', '边塞', '田园', '儿童'].map(q => `<button type="button" class="search-hint" data-quick="${q}">${q}</button>`).join('')}
-            </div>
           </div>
           <div id="workResults">${buildGrid()}</div>
         </section>`;
@@ -458,13 +454,6 @@
     app.innerHTML = html();
     updateChips();
     document.getElementById('workFilters').addEventListener('click', e => {
-      const quick = e.target.closest('[data-quick]');
-      if(quick){
-        state.q = quick.getAttribute('data-quick');
-        document.getElementById('workSearch').value = state.q;
-        refresh();
-        return;
-      }
       const b = e.target.closest('.chip[data-key]');
       if(!b || b.disabled) return;
       state[b.getAttribute('data-key')] = b.getAttribute('data-value');
