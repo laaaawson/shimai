@@ -10,7 +10,7 @@
 
 | 方式 | 适合 | 涉及文件 |
 | --- | --- | --- |
-| 补一篇作品 | 课本篇目、生平里点名却没有解读的篇目 | 在 `js/data-moreworks*.js` 末尾的对应 `MORE_WORKS_X` 对象里加一条，或新建 `data-moreworks9.js` |
+| 补一篇作品 | 课本篇目、生平里点名却没有解读的篇目 | 在 `js/data-moreworks*.js` 末尾的对应 `MORE_WORKS_X` 对象里加一条，或新建 `data-moreworks11.js` |
 | 补诗人 / 丰富生平 | 新诗人、某位诗人生平太简 | `js/data-extra*.js`（诗人与作品）、`js/data-stages.js`（生平补丁） |
 | 纠错 | 时序、史实、引文、错字、归属 | 直接改对应数据文件；不确定归属先开 Issue 讨论 |
 | 改功能与排版 | 交互、样式、校验工具 | `js/app.js`、`css/style.css`、`scripts/` |
@@ -102,7 +102,7 @@ PR 描述里请说明「补了什么 / 依据什么版本与资料 / 是否新�
 
 ## 补一位诗人 / 丰富生平
 
-> 想补哪一位，可先看 [`docs/ROADMAP.md`](docs/ROADMAP.md) 的后续批次清单；新批次诗人可新建 `js/data-extra8.js`（生平）与 `js/data-moreworks10.js`（作品），名句与人物卡放 `js/data-morepoems5.js`，再按顺序接入 `index.html`。
+> 想补哪一位，可先看 [`docs/ROADMAP.md`](docs/ROADMAP.md) 的后续批次清单；新批次诗人可新建 `js/data-extra9.js`（生平）与 `js/data-moreworks11.js`（作品），名句与人物卡放 `js/data-morepoems6.js`，再按顺序接入 `index.html`。
 
 
 诗人对象字段见 [数据字典](docs/DATA_FORMAT.md#诗人poets)。生平节点 `stages` 的规格：
