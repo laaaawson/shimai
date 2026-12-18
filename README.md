@@ -67,21 +67,21 @@ npm run stats          # 查看当前收录规模
 
 | 项目 | 数量 |
 | --- | ---: |
-| 诗人 | 105 |
-| 作品 | 433 |
+| 诗人 | 113 |
+| 作品 | 465 |
 | 时代现场 | 14 |
-| 人物 | 248 |
-| 诗句入口 | 1,329 |
-| 生平节点 | 1,157 |
-| 生平字数 | 303,178 |
-| 原文字数 | 56,959 |
-| 高亮片段 | 1,356 |
+| 人物 | 292 |
+| 诗句入口 | 1,498 |
+| 生平节点 | 1,252 |
+| 生平字数 | 326,149 |
+| 原文字数 | 59,082 |
+| 高亮片段 | 1,467 |
 
 | 学段 | 篇数 |
 | --- | ---: |
-| 高中 | 181 |
-| 小学 | 64 |
-| 初中 | 102 |
+| 高中 | 204 |
+| 小学 | 67 |
+| 初中 | 108 |
 | 大学 | 86 |
 
 ---
@@ -100,18 +100,19 @@ shimai/
 ├── js/
 │   ├── data.js             # 核心数据：POETS / WORKS / ERAS / NAV / VIDEO_LINK
 │   ├── data-bajia.js       # 唐宋八大家等分批扩充
-│   ├── data-extra*.js      # 诗人分批扩充（9 批：data-extra9.js 为金元明元好问、赵孟頫、萨都剌、白朴、高启、唐寅、杨慎、夏完淳）
+│   ├── data-extra*.js      # 诗人分批扩充（10 批：data-extra9.js 为金元明 8 家，data-extra10.js 为清代吴伟业、顾炎武、朱彝尊、王士禛、查慎行、袁枚、黄景仁、林则徐）
 │   ├── data-stages.js      # 生平补丁：覆盖偏简的 stages 为详版
 │   ├── data-fulltext*.js   # 全文补丁：把节选篇目补成完整原文 + famous
 │   ├── entities.js         # POEM_SOURCES（诗句入口）/ PERSONS（人物）/ buildMatchers()
 │   ├── data-sourceworks*.js# 出处卡篇目升级为完整解读（4 批）
-│   ├── data-moreworks*.js  # 作品补全（11 批：data-moreworks11.js 为第九批诗人代表作 30 篇）
+│   ├── data-moreworks*.js  # 作品补全（12 批：data-moreworks11.js 为第九批 30 篇，data-moreworks12.js 为第十批诗人代表作 32 篇）
 │   ├── data-morepoems.js   # 新增作品的名句入口
 │   ├── data-morepoems2.js  # 第五批诗人的名句入口与人物卡（POEM_SOURCES / PERSONS）
 │   ├── data-morepoems3.js  # 第六批诗人的名句入口与人物卡（POEM_SOURCES / PERSONS）
 │   ├── data-morepoems4.js  # 第七批诗人的名句入口与人物卡（POEM_SOURCES / PERSONS）
 │   ├── data-morepoems5.js  # 第八批诗人的名句入口与人物卡（POEM_SOURCES / PERSONS）
 │   ├── data-morepoems6.js  # 第九批诗人的名句入口与人物卡（POEM_SOURCES / PERSONS）
+│   ├── data-morepoems7.js  # 第十批诗人的名句入口与人物卡（POEM_SOURCES / PERSONS）
 │   ├── data-stageworks.js  # 节点作品挂载补丁：正文引用的作品补挂到 stages[].works
 │   ├── data-taxonomy.js    # 分类口径：朝代/体裁归并成筛选分组，原始细分标签保留展示
 │   ├── data-tags.js        # 季节与意象标签：春夏秋冬筛选 + 树木/建筑等搜索标签
@@ -187,20 +188,20 @@ git push origin add/<篇目或功能名>   # 然后开 Pull Request
    - **Build command** = `npm run build`
    - **Build output directory** = `dist`
    - 若界面有 **Deploy command** 字段：**清空留空**，不要填 `npx wrangler deploy`（那是 Worker 形态的命令）；
-4. **Save and Deploy**：日志出现 `Success: Build command completed`、上传 `dist/` 的 49 个文件、部署成功即上线。之后每次 push `main` 自动重新部署，PR 也有预览部署。
+4. **Save and Deploy**：日志出现 `Success: Build command completed`、上传 `dist/` 的 52 个文件、部署成功即上线。之后每次 push `main` 自动重新部署，PR 也有预览部署。
    - **成功判据（可远程核验）**：Pages Git 集成部署成功后，GitHub commit 上会出现由 GitHub App `cloudflare-workers-and-pages` 写入的 check-run **`Cloudflare Pages: Deployed successfully`**（同账号 `china_world_heritage` 的每个 commit 都有）；本仓库所有 commit 目前只有两条 `github-actions` 检查（数据一致性校验、部署到 GitHub Pages），说明尚未连上 Pages Git 集成。
 
 仓库侧对应文件：
 
 - `wrangler.toml`：Pages 形态（`name = "shimai-poetry"` + `pages_build_output_dir = "./dist"`），**不要**改成 `[assets]` 或 `main` —— 那是 Worker 形态，会分配 `<项目名>.<账户子域>.workers.dev`，地址里会带账户名；
-- `scripts/build.mjs`（`npm run build`）：零依赖，把 `index.html`、它引用的 43 个 JS/CSS，以及 `favicon.svg` / `robots.txt` / `sitemap.xml` / `404.html` / `_headers` 复制到 `dist/`，共 49 个文件；新增数据文件同步 `index.html` 后无需改构建脚本；
+- `scripts/build.mjs`（`npm run build`）：零依赖，把 `index.html`、它引用的 46 个 JS/CSS，以及 `favicon.svg` / `robots.txt` / `sitemap.xml` / `404.html` / `_headers` 复制到 `dist/`，共 52 个文件；新增数据文件同步 `index.html` 后无需改构建脚本；
 - `.node-version`：锁定 Node 22（Cloudflare 日志实测 `nodejs@22.24.0`）；
 - 站点级静态文件与参考站点的 `public/` 等价，直接放在仓库根目录：`favicon.svg`、`robots.txt`、`sitemap.xml`（hash 路由单页，只列首页）、`404.html`、`_headers`（Cloudflare Pages 的安全头与缓存策略，GitHub Pages 忽略）。
 
 验证部署是否生效：
 
 ```bash
-npm run build   # 本地先确认 dist/ 产出 49 个文件
+npm run build   # 本地先确认 dist/ 产出 52 个文件
 curl -I https://shimai-poetry.pages.dev/                        # 200 且 server: cloudflare
 curl -s https://shimai-poetry.pages.dev/ | grep '<title>'       # 诗脉 · 读懂诗人，再读他的诗
 curl -sI https://shimai-poetry.pages.dev/favicon.svg | head -1  # 200
