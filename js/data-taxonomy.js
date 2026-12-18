@@ -15,7 +15,7 @@ const TAXONOMY = {
     if (!s) return '其他';
     if (s.includes('战国') || s.includes('先秦')) return '先秦';
     if (s.includes('东汉') || s.includes('汉')) return '汉';
-    if (s.includes('东晋') || s.includes('西晋') || s.includes('魏晋') || s.includes('南朝')) return '东晋';
+    if (s.includes('东晋') || s.includes('西晋') || s.includes('魏晋') || s.includes('三国魏') || s.includes('南朝') || s.includes('北朝')) return '东晋'; // 魏晋南北朝合为一组
     if (s.includes('南唐') || s.includes('五代')) return '五代';
     if (s.includes('北宋') && s.includes('南宋')) return '南宋'; // 两宋之交：主要创作在南渡后
     if (s.includes('两宋之交')) return '南宋';
