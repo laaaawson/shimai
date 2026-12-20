@@ -1,0 +1,212 @@
+/* 诗脉 · 第十三批诗人的名句入口与人物卡
+   POEM_SOURCES：把新增作品的名句、篇名接入知识图谱，正文里点到即可弹出完整解读
+   PERSONS：为八位新诗人及与其生平密切相关的历史人物建档 */
+
+Object.assign(POEM_SOURCES, {
+  '别范安成': { work: 'shenyue_biefan' },
+  '生平少年日，分手易前期': { work: 'shenyue_biefan' },
+  '及尔同衰暮，非复别离时': { work: 'shenyue_biefan' },
+  '勿言一樽酒，明日难重持': { work: 'shenyue_biefan' },
+  '梦中不识路，何以慰相思': { work: 'shenyue_biefan' },
+  '夜夜曲': { work: 'shenyue_yeyequ' },
+  '河汉纵且横，北斗横复直': { work: 'shenyue_yeyequ' },
+  '星汉空如此，宁知心有忆': { work: 'shenyue_yeyequ' },
+  '孤灯暧不明，寒机晓犹织': { work: 'shenyue_yeyequ' },
+  '零泪向谁道，鸡鸣徒叹息': { work: 'shenyue_yeyequ' },
+  '石塘濑听猿': { work: 'shenyue_shitang' },
+  '嗷嗷夜猿鸣，溶溶晨雾合': { work: 'shenyue_shitang' },
+  '不知声远近，惟见山重沓': { work: 'shenyue_shitang' },
+  '既欢东岭唱，复伫西岩答': { work: 'shenyue_shitang' },
+  '伤谢朓': { work: 'shenyue_shangxietiao' },
+  '吏部信才杰，文峰振奇响': { work: 'shenyue_shangxietiao' },
+  '调与金石谐，思逐风云上': { work: 'shenyue_shangxietiao' },
+  '尺璧尔何冤，一日同丘壤': { work: 'shenyue_shangxietiao' },
+  '山中杂诗': { work: 'wujun_shanzhong' },
+  '山际见来烟，竹中窥落日': { work: 'wujun_shanzhong' },
+  '鸟向檐上飞，云从窗里出': { work: 'wujun_shanzhong' },
+  '与朱元思书': { work: 'wujun_yuzhu' },
+  '风烟俱净，天山共色': { work: 'wujun_yuzhu' },
+  '从流飘荡，任意东西': { work: 'wujun_yuzhu' },
+  '奇山异水，天下独绝': { work: 'wujun_yuzhu' },
+  '急湍甚箭，猛浪若奔': { work: 'wujun_yuzhu' },
+  '鸢飞戾天者，望峰息心': { work: 'wujun_yuzhu' },
+  '经纶世务者，窥谷忘反': { work: 'wujun_yuzhu' },
+  '答柳恽': { work: 'wujun_daliu' },
+  '秋月照层岭，寒风扫高木': { work: 'wujun_daliu' },
+  '雾露夜侵衣，关山晓催轴': { work: 'wujun_daliu' },
+  '君去欲何之，参差间原陆': { work: 'wujun_daliu' },
+  '一见终无缘，怀悲空满目': { work: 'wujun_daliu' },
+  '赠王桂阳': { work: 'wujun_zengwang' },
+  '松生数寸时，遂为草所没': { work: 'wujun_zengwang' },
+  '未见笼云心，谁知负霜骨': { work: 'wujun_zengwang' },
+  '何当数千尺，为君覆明月': { work: 'wujun_zengwang' },
+  '胡无人行': { work: 'wujun_huwuren' },
+  '剑头利如芒，恒持照眼光': { work: 'wujun_huwuren' },
+  '铁骑追骁虏，金羁讨黠羌': { work: 'wujun_huwuren' },
+  '高秋八九月，胡地早风霜': { work: 'wujun_huwuren' },
+  '男儿不惜死，破胆与君尝': { work: 'wujun_huwuren' },
+  '诏问山中何所有赋诗以答': { work: 'taohongjing_zhaowen' },
+  '山中何所有，岭上多白云': { work: 'taohongjing_zhaowen' },
+  '只可自怡悦，不堪持赠君': { work: 'taohongjing_zhaowen' },
+  '答谢中书书': { work: 'taohongjing_daxie' },
+  '山川之美，古来共谈': { work: 'taohongjing_daxie' },
+  '高峰入云，清流见底': { work: 'taohongjing_daxie' },
+  '两岸石壁，五色交辉': { work: 'taohongjing_daxie' },
+  '青林翠竹，四时俱备': { work: 'taohongjing_daxie' },
+  '晓雾将歇，猿鸟乱鸣': { work: 'taohongjing_daxie' },
+  '夕日欲颓，沉鳞竞跃': { work: 'taohongjing_daxie' },
+  '实是欲界之仙都': { work: 'taohongjing_daxie' },
+  '寒夜怨': { work: 'taohongjing_hanyeyuan' },
+  '夜云生，夜鸿惊，凄切嘹唳伤夜情': { work: 'taohongjing_hanyeyuan' },
+  '空山霜满高烟平，铅华沉照帐孤明': { work: 'taohongjing_hanyeyuan' },
+  '寒月微，寒风紧': { work: 'taohongjing_hanyeyuan' },
+  '情人不胜怨，思来谁能忍': { work: 'taohongjing_hanyeyuan' },
+  '之零陵郡次新亭': { work: 'fanyun_zhilingling' },
+  '江干远树浮，天末孤烟起': { work: 'fanyun_zhilingling' },
+  '江天自如合，烟树还相似': { work: 'fanyun_zhilingling' },
+  '沧流未可源，高帆去何已': { work: 'fanyun_zhilingling' },
+  '送沈记室夜别': { work: 'fanyun_songshen' },
+  '桂水澄夜氛，楚山清晓云': { work: 'fanyun_songshen' },
+  '秋风两乡怨，秋月千里分': { work: 'fanyun_songshen' },
+  '寒枝宁共采，霜猿行独闻': { work: 'fanyun_songshen' },
+  '扪萝正意我，折桂方思君': { work: 'fanyun_songshen' },
+  '渡黄河': { work: 'fanyun_duhuanghe' },
+  '河流迅且浊，汤汤不可陵': { work: 'fanyun_duhuanghe' },
+  '空庭偃旧木，荒畴余故塍': { work: 'fanyun_duhuanghe' },
+  '不睹人行迹，但见狐兔兴': { work: 'fanyun_duhuanghe' },
+  '寄言河上老，此水何当澄': { work: 'fanyun_duhuanghe' },
+  '咏寒松': { work: 'fanyun_yonghansong' },
+  '修条拂层汉，密叶障天浔': { work: 'fanyun_yonghansong' },
+  '凌风知劲节，负雪见贞心': { work: 'fanyun_yonghansong' },
+  '渡河北': { work: 'wangbao_duhebei' },
+  '秋风吹木叶，还似洞庭波': { work: 'wangbao_duhebei' },
+  '常山临代郡，亭障绕黄河': { work: 'wangbao_duhebei' },
+  '心悲异方乐，肠断陇头歌': { work: 'wangbao_duhebei' },
+  '薄暮临征马，失道北山阿': { work: 'wangbao_duhebei' },
+  '关山月': { work: 'wangbao_guanshanyue' },
+  '关山夜月明，秋色照孤城': { work: 'wangbao_guanshanyue' },
+  '影亏同汉阵，轮满逐胡兵': { work: 'wangbao_guanshanyue' },
+  '天寒光转白，风多晕欲生': { work: 'wangbao_guanshanyue' },
+  '寄言亭上吏，游客解鸡鸣': { work: 'wangbao_guanshanyue' },
+  '高句丽': { work: 'wangbao_gaogouli' },
+  '萧萧易水生波，燕赵佳人自多': { work: 'wangbao_gaogouli' },
+  '倾杯覆碗漼漼，垂手奋袖婆娑': { work: 'wangbao_gaogouli' },
+  '不惜黄金散尽，只畏白日蹉跎': { work: 'wangbao_gaogouli' },
+  '咏月赠人': { work: 'wangbao_yongyue' },
+  '月色当秋夜，斜晖映薄帷': { work: 'wangbao_yongyue' },
+  '上弦如半璧，初魄似蛾眉': { work: 'wangbao_yongyue' },
+  '渡云光忽驶，中天影更迟': { work: 'wangbao_yongyue' },
+  '高阳怀许掾，对此益相思': { work: 'wangbao_yongyue' },
+  '采莲赋': { work: 'xiaogang_cailianfu' },
+  '望江南兮清且空，对荷花兮丹复红': { work: 'xiaogang_cailianfu' },
+  '于是素腕举，红袖长': { work: 'xiaogang_cailianfu' },
+  '回巧笑，堕明珰': { work: 'xiaogang_cailianfu' },
+  '叶滑不留綖，心忙无假薰': { work: 'xiaogang_cailianfu' },
+  '千春谁与乐，唯有妾随君': { work: 'xiaogang_cailianfu' },
+  '咏内人昼眠': { work: 'xiaogang_yongneiren' },
+  '梦笑开娇靥，眠鬟压落花': { work: 'xiaogang_yongneiren' },
+  '簟文生玉腕，香汗浸红纱': { work: 'xiaogang_yongneiren' },
+  '夫婿恒相伴，莫误是倡家': { work: 'xiaogang_yongneiren' },
+  '江南弄·采莲曲': { work: 'xiaogang_cailianqu' },
+  '桂楫兰桡浮碧水，江花玉面两相似': { work: 'xiaogang_cailianqu' },
+  '莲疏藕折香风起': { work: 'xiaogang_cailianqu' },
+  '香风起，白日低，采莲曲，使君迷': { work: 'xiaogang_cailianqu' },
+  '北斗阑干去，夜夜心独伤': { work: 'xiaogang_yeyequ' },
+  '月辉横射枕，灯光半隐床': { work: 'xiaogang_yeyequ' },
+  '玉树后庭花': { work: 'chenshubao_yushu' },
+  '丽宇芳林对高阁，新装艳质本倾城': { work: 'chenshubao_yushu' },
+  '妖姬脸似花含露，玉树流光照后庭': { work: 'chenshubao_yushu' },
+  '花开花落不长久，落红满地归寂中': { work: 'chenshubao_yushu' },
+  '入隋侍宴应诏诗': { work: 'chenshubao_rusui' },
+  '日月光天德，山河壮帝居': { work: 'chenshubao_rusui' },
+  '太平无以报，愿上东封书': { work: 'chenshubao_rusui' },
+  '戏赠沈后': { work: 'chenshubao_xizeng' },
+  '留人不留人，不留人也去': { work: 'chenshubao_xizeng' },
+  '此处不留人，自有留人处': { work: 'chenshubao_xizeng' },
+  '古意诗二首·其一': { work: 'yanzhitui_guyi' },
+  '十五好诗书，二十弹冠仕': { work: 'yanzhitui_guyi' },
+  '歌舞未终曲，风尘暗天起': { work: 'yanzhitui_guyi' },
+  '狐兔穴宗庙，霜露沾朝市': { work: 'yanzhitui_guyi' },
+  '未获殉陵墓，独生良足耻': { work: 'yanzhitui_guyi' },
+  '白发窥明镜，忧伤没余齿': { work: 'yanzhitui_guyi' },
+  '从周入齐夜度砥柱': { work: 'yanzhitui_dizhu' },
+  '侠客重艰辛，夜出小平津': { work: 'yanzhitui_dizhu' },
+  '马色迷关吏，鸡鸣起戍人': { work: 'yanzhitui_dizhu' },
+  '露鲜华剑彩，月照宝刀新': { work: 'yanzhitui_dizhu' },
+  '问我将何去，北海就孙宾': { work: 'yanzhitui_dizhu' },
+  '颜氏家训·序致': { work: 'yanzhitui_xuzhi' },
+  '夫圣贤之书，教人诚孝，慎言检迹，立身扬名，亦已备矣': { work: 'yanzhitui_xuzhi' },
+  '禁童子之暴谑，则师友之诫，不如傅婢之指挥': { work: 'yanzhitui_xuzhi' },
+  '年始九岁，便丁荼蓼，家涂离散，百口索然': { work: 'yanzhitui_xuzhi' },
+  '夜觉晓非，今悔昨失': { work: 'yanzhitui_xuzhi' },
+  '故留此二十篇，以为汝曹后车耳': { work: 'yanzhitui_xuzhi' },
+});
+
+PERSONS.push(
+  /* ---------- 第十三批诗人 ---------- */
+  {
+    id: 'wujun', name: '吴均', aliases: ['吴叔庠', '吴朝请'],
+    dynasty: '南朝梁', role: '文学家 · 《与朱元思书》作者',
+    bio: '字叔庠，吴兴故鄣人。家世寒贱，好学有俊才，沈约见其文颇加称赏；柳恽为吴兴太守时召为主簿，日引与赋诗。文辞清拔有古气，时人仿之，号「吴均体」。《与朱元思书》《山中杂诗》传诵千古，另有《胡无人行》《赠王桂阳》《答柳恽》等，因撰《齐春秋》直书忤旨被焚书免职。',
+    poetId: 'wujun', related: ['shenyue', 'fanyun', 'xietiao', 'jiangyan', 'liangwudi']
+  },
+  {
+    id: 'taohongjing', name: '陶弘景', aliases: ['陶通明', '华阳隐居', '山中宰相'],
+    dynasty: '南朝梁', role: '道教思想家 · 医药学家 · 山中宰相',
+    bio: '字通明，自号华阳隐居，丹阳秣陵人。隐居句曲山（茅山）四十余年，梁武帝屡加征聘不出，朝廷每有吉凶征讨大事遣使入山咨询，时称「山中宰相」。博通儒释道、天文历算与医药，撰《本草经集注》《真诰》；诗《诏问山中何所有赋诗以答》、文《答谢中书书》皆为千古名篇，卒谥贞白先生。',
+    poetId: 'taohongjing', related: ['liangwudi', 'shenyue', 'taoyuanming', 'xietiao', 'wujun']
+  },
+  {
+    id: 'chenshubao', name: '陈叔宝', aliases: ['陈后主', '元秀', '黄奴'],
+    dynasty: '南朝陈', role: '陈朝末代皇帝 · 《玉树后庭花》作者',
+    bio: '字元秀，小字黄奴，陈宣帝长子。582 年即位，为陈朝末代皇帝。在位时大兴临春、结绮、望仙三阁，宠张丽华，与江总等文士游宴赋诗，《玉树后庭花》为后世亡国之音的代称。589 年隋军破建康，被俘入隋，封长城县公，604 年卒于洛阳。',
+    poetId: 'chenshubao', related: ['chenxuan', 'xuling', 'liangjiandi', 'zhanglihua']
+  },
+  {
+    id: 'yanzhitui', name: '颜之推', aliases: ['颜介'],
+    dynasty: '南朝梁 · 北朝齐', role: '文学家 · 教育家 · 《颜氏家训》作者',
+    bio: '字介，琅邪临沂人，生于江陵，颜协之子。历仕梁、西魏、北齐、北周、隋五朝，官至北齐黄门侍郎、北周御史上士。博通经史、音韵、博物与佛道，撰《颜氏家训》二十篇，被尊为「家训之祖」；另有《观我生赋》《古意诗二首》《从周入齐夜度砥柱》等。',
+    poetId: 'yanzhitui', related: ['liangyuandi', 'yuxin', 'wangbao', 'liangjiandi', 'liangwudi', 'wujun']
+  },
+  {
+    id: 'zhanglihua', name: '张丽华', aliases: ['张贵妃'],
+    dynasty: '南朝陈', role: '陈后主宠妃',
+    bio: '出身寒微，父兄以织席为业。入宫后以聪慧有才辩深得陈后主宠幸，宠冠后宫；陈后主常携之临春阁宴游，甚至使她参决奏事，朝中诸臣多因其请托而行事。祯明三年（589）隋军破建康，与陈后主同藏景阳宫井中被获，后被斩于青溪。',
+    related: ['chenshubao', 'chenxuan']
+  }
+);
+
+/* 为已有人物卡补上诗人生平关联与新关系 */
+(function () {
+  const fix = {
+    shenyue: {
+      id: 'shenyue', name: '沈约', aliases: ['沈休文'],
+      dynasty: '南朝梁', role: '文学家 · 史学家 · 永明体创始人',
+      bio: '字休文，吴兴武康人。历仕宋、齐、梁，官至尚书令，封建昌县侯。著《宋书》一百卷，提出「四声八病」之说，与谢朓、王融等开创永明体，为近体诗声律奠基；诗文以清丽典赡见称，与范云并称「沈范」，代表作《别范安成》《夜夜曲》《石塘濑听猿》《伤谢朓》。',
+      poetId: 'shenyue', related: ['xielingyun', 'zhongrong', 'xietiao', 'liangwudi', 'fanyun', 'hexun', 'wujun']
+    },
+    fanyun: {
+      id: 'fanyun', name: '范云', aliases: ['范彦龙'],
+      dynasty: '南朝梁', role: '竟陵八友之一 · 梁初重臣 · 诗人',
+      bio: '字彦龙，南乡舞阴人。齐时为竟陵八友之一，与沈约、谢朓同游西邸；入梁官至尚书右仆射，封霄城县侯，与沈约同以佐命之臣兼领文坛，时称「沈范」。诗风清丽典赡，代表作《之零陵郡次新亭》《送沈记室夜别》《渡黄河》《咏寒松》。',
+      poetId: 'fanyun', related: ['hexun', 'shenyue', 'xietiao', 'liangwudi', 'wujun', 'jiangyan']
+    },
+    wangbao: {
+      id: 'wangbao', name: '王褒', aliases: ['王子渊'],
+      dynasty: '南朝梁 · 北朝周', role: '文学家 · 与庾信并称「庾王」',
+      bio: '字子渊，琅邪临沂人，曾祖王俭为南齐名臣。仕梁起家秘书郎，袭爵南昌县侯，官至左仆射；江陵陷落后入西魏，历仕北周，官至宜州刺史。与庾信并称「庾王」，诗风早年绮丽，入北后苍劲沉郁，代表作《渡河北》《关山月》《高句丽》《咏月赠人》，有《王司空集》辑本。',
+      poetId: 'wangbao', related: ['yuxin', 'yuwentai', 'yanzhitui', 'liangjiandi', 'liangyuandi', 'liangwudi']
+    },
+    liangjiandi: {
+      id: 'liangjiandi', name: '梁简文帝', aliases: ['萧纲', '萧世缵'],
+      dynasty: '南朝梁', role: '梁朝皇帝（549—551 在位） · 宫体诗倡导者',
+      bio: '字世缵，梁武帝第三子。六岁能文，初封晋安王，中大通三年（531）昭明太子萧统卒后立为皇太子。在东宫与徐摛、庾肩吾、庾信、徐陵等文士唱和，倡「宫体诗」，代表作《采莲赋》《咏内人昼眠》《江南弄·采莲曲》《夜夜曲》。侯景之乱中即位，551 年为侯景所废并杀，年四十九。',
+      poetId: 'xiaogang', related: ['xiaotong', 'liangwudi', 'liangyuandi', 'yuxin', 'yujianwu', 'xuling', 'yanzhitui', 'wangbao']
+    }
+  };
+  Object.keys(fix).forEach(id => {
+    const i = PERSONS.findIndex(p => p.id === id);
+    if (i >= 0) PERSONS[i] = fix[id]; else PERSONS.push(fix[id]);
+  });
+})();
+

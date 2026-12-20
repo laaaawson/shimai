@@ -19,29 +19,30 @@
 | --- | --- | --- |
 | 1 | `data.js` | 定义 `POETS` / `WORKS` / `ERAS` / `NAV` / `VIDEO_LINK` |
 | 2 | `data-bajia.js` | 唐宋八大家其余七家 |
-| 3–14 | `data-extra.js` ~ `data-extra12.js` | 诗人分批扩充：课本常见诗人（4 批）+ 第五批（张九龄、温庭筠、韦庄、黄庭坚、贺铸、杨万里）+ 第六批（王翰、李颀、常建、崔护、李绅、罗隐、杜荀鹤、冯延巳）+ 第七批（张先、宋祁、梅尧臣、苏舜钦、晏几道、陈师道、张耒、晁补之、李之仪、朱敦儒、岳飞）+ 第八批（陈与义、张孝祥、范成大、叶绍翁、刘过、刘克庄、王沂孙、张炎）+ 第九批（元好问、赵孟頫、萨都剌、白朴、高启、唐寅、杨慎、夏完淳）+ 第十批（吴伟业、顾炎武、朱彝尊、王士禛、查慎行、袁枚、黄景仁、林则徐）+ 第十一批（《诗经》民歌、古诗十九首、乐府民歌、曹植、阮籍、左思、谢灵运、鲍照）+ 第十二批（张衡、曹丕、王粲、江淹、谢朓、何逊、阴铿、庾信）；并补入 `ERAS`（先秦、汉代、魏晋、南北朝时代现场，更新建安与南北朝导语） |
-| 15 | `data-stages.js` | `STAGE_PATCH`：把偏简的 `stages` 覆盖为苏轼级详版 |
-| 16–19 | `data-fulltext.js` ~ `data-fulltext4.js` | 全文补丁：把节选篇目补成完整 `original` + `famous` |
-| 20 | `entities.js` | 定义 `POEM_SOURCES`、`PERSONS`、`buildMatchers()` |
-| 21–24 | `data-sourceworks.js` ~ `data-sourceworks4.js` | 出处卡篇目升级为完整解读，并把 `POEM_SOURCES` 指向新作品 |
-| 25 | `data-stages2.js` | 生平全面化补丁 `FIX[id]`：给未达标的诗人补 `detail` 段、补挂 `attach` 作品、追加 `add` 节点（按年份稳定排序），使全站 129 位诗人都达 ≥10 节点 / 每节点 3 段 / ≥2500 字。**必须在 `data-sourceworks4.js` 之后**（林逋在 sourceworks4 中定义） |
-| 26–39 | `data-moreworks.js` ~ `data-moreworks14.js` | 作品补全（14 批）；`data-moreworks13.js` 为第十一批 33 篇，`data-moreworks14.js` 为第十二批 32 篇 |
-| 40 | `data-morepoems.js` | 新增作品的名句入口（`Object.assign(POEM_SOURCES, ...)`） |
-| 41 | `data-morepoems2.js` | 第五批诗人的名句入口与人物卡（`Object.assign(POEM_SOURCES, ...)` + `PERSONS.push(...)`） |
-| 42 | `data-morepoems3.js` | 第六批诗人的名句入口与人物卡（`Object.assign(POEM_SOURCES, ...)` + `PERSONS.push(...)`） |
-| 43 | `data-morepoems4.js` | 第七批诗人的名句入口与人物卡（`Object.assign(POEM_SOURCES, ...)` + `PERSONS.push(...)`） |
-| 44 | `data-morepoems5.js` | 第八批诗人的名句入口与人物卡（207 条名句/篇名入口 + 22 张人物卡） |
-| 45 | `data-morepoems6.js` | 第九批诗人的名句入口与人物卡（164 条名句/篇名入口 + 38 张人物卡） |
-| 46 | `data-morepoems7.js` | 第十批诗人的名句入口与人物卡（169 条名句/篇名入口 + 44 张人物卡） |
-| 47 | `data-morepoems8.js` | 第十一批诗人的名句入口与人物卡（199 条名句/篇名入口 + 40 张人物卡，另更新曹植、谢灵运旧卡） |
-| 48 | `data-morepoems9.js` | 第十二批诗人的名句入口与人物卡（169 条名句/篇名入口 + 45 张人物卡，另更新曹丕、王粲旧卡） |
-| 49 | `data-patches.js` | 校订补丁：`POEM_SOURCES` 错挂改指（`retarget`）、异文改成原文写法（`retext`，旧键删除新键指向同一作品），以及 `BIO_ADD` / `BIO_ADD2` 给 65 位诗人追加简介段（代表作 + 文学史定位，全站简介均 ≥100 字）。**放在 `data-morepoems9.js` 之后**，这样能覆盖全部入口与人物卡 |
-| 50 | `data-stageworks.js` | 节点作品挂载补丁：正文里引用了诗句或《篇名》却未挂到该节点 `works` 的作品，按 `poetId → 'year|title'` 统一补上 |
-| 51 | `data-taxonomy.js` | 分类口径 `TAXONOMY`：把细分朝代/体裁归并为筛选分组，为诗人补 `dynastyGroup`、为作品补 `dynastyGroup` / `formGroup` |
-| 52 | `data-tags.js` | 季节与意象标签：`SEASONS` / `WORK_SEASONS` / `TAG_RULES`，为作品补 `seasons` 与 `tags`，并提供 `SEASON_WORDS` 供搜索扩展 |
-| 53 | `app.js` | 渲染层，最后加载 |
+| 3–15 | `data-extra.js` ~ `data-extra13.js` | 诗人分批扩充：课本常见诗人（4 批）+ 第五批（张九龄、温庭筠、韦庄、黄庭坚、贺铸、杨万里）+ 第六批（王翰、李颀、常建、崔护、李绅、罗隐、杜荀鹤、冯延巳）+ 第七批（张先、宋祁、梅尧臣、苏舜钦、晏几道、陈师道、张耒、晁补之、李之仪、朱敦儒、岳飞）+ 第八批（陈与义、张孝祥、范成大、叶绍翁、刘过、刘克庄、王沂孙、张炎）+ 第九批（元好问、赵孟頫、萨都剌、白朴、高启、唐寅、杨慎、夏完淳）+ 第十批（吴伟业、顾炎武、朱彝尊、王士禛、查慎行、袁枚、黄景仁、林则徐）+ 第十一批（《诗经》民歌、古诗十九首、乐府民歌、曹植、阮籍、左思、谢灵运、鲍照）+ 第十二批（张衡、曹丕、王粲、江淹、谢朓、何逊、阴铿、庾信）+ 第十三批（沈约、吴均、陶弘景、范云、王褒、萧纲、陈叔宝、颜之推）；并补入 `ERAS`（先秦、汉代、魏晋、南北朝时代现场，持续更新建安与南北朝导语） |
+| 16 | `data-stages.js` | `STAGE_PATCH`：把偏简的 `stages` 覆盖为苏轼级详版 |
+| 17–20 | `data-fulltext.js` ~ `data-fulltext4.js` | 全文补丁：把节选篇目补成完整 `original` + `famous` |
+| 21 | `entities.js` | 定义 `POEM_SOURCES`、`PERSONS`、`buildMatchers()` |
+| 22–25 | `data-sourceworks.js` ~ `data-sourceworks4.js` | 出处卡篇目升级为完整解读，并把 `POEM_SOURCES` 指向新作品 |
+| 26 | `data-stages2.js` | 生平全面化补丁 `FIX[id]`：给未达标的诗人补 `detail` 段、补挂 `attach` 作品、追加 `add` 节点（按年份稳定排序），使全站诗人都达 ≥10 节点 / 每节点 3 段 / ≥2500 字。**必须在 `data-sourceworks4.js` 之后**（林逋在 sourceworks4 中定义） |
+| 27–41 | `data-moreworks.js` ~ `data-moreworks15.js` | 作品补全（15 批）；`data-moreworks13.js` 为第十一批 33 篇，`data-moreworks14.js` 为第十二批 32 篇，`data-moreworks15.js` 为第十三批 30 篇 |
+| 42 | `data-morepoems.js` | 新增作品的名句入口（`Object.assign(POEM_SOURCES, ...)`） |
+| 43 | `data-morepoems2.js` | 第五批诗人的名句入口与人物卡（`Object.assign(POEM_SOURCES, ...)` + `PERSONS.push(...)`） |
+| 44 | `data-morepoems3.js` | 第六批诗人的名句入口与人物卡（`Object.assign(POEM_SOURCES, ...)` + `PERSONS.push(...)`） |
+| 45 | `data-morepoems4.js` | 第七批诗人的名句入口与人物卡（`Object.assign(POEM_SOURCES, ...)` + `PERSONS.push(...)`） |
+| 46 | `data-morepoems5.js` | 第八批诗人的名句入口与人物卡（207 条名句/篇名入口 + 22 张人物卡） |
+| 47 | `data-morepoems6.js` | 第九批诗人的名句入口与人物卡（164 条名句/篇名入口 + 38 张人物卡） |
+| 48 | `data-morepoems7.js` | 第十批诗人的名句入口与人物卡（169 条名句/篇名入口 + 44 张人物卡） |
+| 49 | `data-morepoems8.js` | 第十一批诗人的名句入口与人物卡（199 条名句/篇名入口 + 40 张人物卡，另更新曹植、谢灵运旧卡） |
+| 50 | `data-morepoems9.js` | 第十二批诗人的名句入口与人物卡（169 条名句/篇名入口 + 45 张人物卡，另更新曹丕、王粲旧卡） |
+| 51 | `data-morepoems10.js` | 第十三批诗人的名句入口与人物卡（137 条名句/篇名入口 + 5 张新人物卡，另更新沈约、范云、王褒、梁简文帝 4 张旧卡补 `poetId` 与 `related`） |
+| 52 | `data-patches.js` | 校订补丁：`POEM_SOURCES` 错挂改指（`retarget`）、异文改成原文写法（`retext`，旧键删除新键指向同一作品），以及 `BIO_ADD` / `BIO_ADD2` 给 65 位诗人追加简介段（代表作 + 文学史定位，全站简介均 ≥100 字）。**放在 `data-morepoems9.js` 之后**，这样能覆盖全部入口与人物卡 |
+| 53 | `data-stageworks.js` | 节点作品挂载补丁：正文里引用了诗句或《篇名》却未挂到该节点 `works` 的作品，按 `poetId → 'year|title'` 统一补上 |
+| 54 | `data-taxonomy.js` | 分类口径 `TAXONOMY`：把细分朝代/体裁归并为筛选分组，为诗人补 `dynastyGroup`、为作品补 `dynastyGroup` / `formGroup` |
+| 55 | `data-tags.js` | 季节与意象标签：`SEASONS` / `WORK_SEASONS` / `TAG_RULES`，为作品补 `seasons` 与 `tags`，并提供 `SEASON_WORDS` 供搜索扩展 |
+| 56 | `app.js` | 渲染层，最后加载 |
 
-第 20 位 `entities.js` 之后的文件可以直接改写 `POEM_SOURCES`、用 `PERSONS.push(...)` 追加人物，这是**有意的覆盖**：把原本只有出处卡的 key 升级成 `{ work: '作品id' }`。
+第 21 位 `entities.js` 之后的文件可以直接改写 `POEM_SOURCES`、用 `PERSONS.push(...)` 追加人物，这是**有意的覆盖**：把原本只有出处卡的 key 升级成 `{ work: '作品id' }`。
 
 `data-stages2.js` 与 `data-patches.js` 都是**顺序敏感**的补丁文件：前者必须在 `data-sourceworks4.js` 之后，后者必须在 `data-morepoems9.js` 之后。新增补丁时同样先确认被覆盖的数据已定义，再插到它之后。
 

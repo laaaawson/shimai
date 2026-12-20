@@ -50,7 +50,7 @@ npm run serve                    # 人工点一遍新增篇目与相邻链路
 - **成功判据（可远程核验）**：Pages Git 集成部署成功后，GitHub commit 上会出现 GitHub App `cloudflare-workers-and-pages` 写入的 check-run `Cloudflare Pages: Deployed successfully`（同账号 `china_world_heritage` 每个 commit 都有）；本仓库所有 commit 目前只有 `github-actions` 的两条（数据一致性校验、部署到 GitHub Pages），说明尚未连上 Pages Git 集成；构建日志若出现 `Executing user deploy command: npx wrangler deploy` 也属于 Workers Builds 项目（Pages 项目无部署命令这一步）；
 - 构建设置：Production branch = `main`，Build command = `npm run build`，Build output directory = `dist`；界面出现 **Deploy command 字段要留空**（填 `npx wrangler deploy` 会报 `Missing entry-point to Worker script or to assets directory`）；
 - `wrangler.toml` 固定为 Pages 形态（`name = "shimai-poetry"` + `pages_build_output_dir = "./dist"`），**不要**加 `[assets]` 或 `main`，否则分配 `*.workers.dev`（带账户子域）；
-- `scripts/build.mjs` 零依赖组装 `dist/`：`index.html` + 引用到的 54 个 JS/CSS + 5 个站点静态文件（`favicon.svg`、`robots.txt`、`sitemap.xml`、`404.html`、`_headers`），共 60 个文件；新增数据文件同步 `index.html` 后无需改脚本；Node 由 `.node-version` 锁定 22；
+- `scripts/build.mjs` 零依赖组装 `dist/`：`index.html` + 引用到的 57 个 JS/CSS + 5 个站点静态文件（`favicon.svg`、`robots.txt`、`sitemap.xml`、`404.html`、`_headers`），共 63 个文件；新增数据文件同步 `index.html` 后无需改脚本；Node 由 `.node-version` 锁定 22；
 - 项目名不要改：`shimai.pages.dev` 已被他人占用并启用 Cloudflare Access 登录保护，`shimai-poetry` 才对应本站；
 - 同账号遗留的同名 Worker（Workers Builds）项目建议删除，否则 push 时会多出一条 `npx wrangler deploy` 的失败构建；旧地址 `https://shimai-poetry.chenzhangchao.workers.dev/` 随之停用；
 - 两条对外渠道部署的是同一份内容，互不依赖：GitHub Pages（Actions，`https://laaaawson.github.io/shimai/`）与 Cloudflare Pages（控制台直连，`https://shimai-poetry.pages.dev/`）。
