@@ -72,10 +72,10 @@ npm run stats          # 查看当前收录规模
 | 时代现场 | 18 |
 | 人物 | 377 |
 | 诗句入口 | 1,866 |
-| 生平节点 | 1,434 |
-| 生平字数 | 375,854 |
+| 生平节点 | 1,518 |
+| 生平字数 | 402,994 |
 | 原文字数 | 67,515 |
-| 高亮片段 | 1,740 |
+| 高亮片段 | 1,743 |
 
 | 学段 | 篇数 |
 | --- | ---: |
@@ -102,6 +102,7 @@ shimai/
 │   ├── data-bajia.js       # 唐宋八大家等分批扩充
 │   ├── data-extra*.js      # 诗人分批扩充（12 批：data-extra10.js 为清代 8 家，data-extra11.js 为先秦汉魏六朝 8 家，data-extra12.js 为汉魏六朝续补：张衡、曹丕、王粲、江淹、谢朓、何逊、阴铿、庾信）
 │   ├── data-stages.js      # 生平补丁：覆盖偏简的 stages 为详版
+│   ├── data-stages2.js     # 生平全面化补丁：为 54 位未达标诗人补齐 10+ 节点 / 3 段 detail / 2500+ 字，并为其他诗人补挂作品（须在 sourceworks4 之后加载）
 │   ├── data-fulltext*.js   # 全文补丁：把节选篇目补成完整原文 + famous
 │   ├── entities.js         # POEM_SOURCES（诗句入口）/ PERSONS（人物）/ buildMatchers()
 │   ├── data-sourceworks*.js# 出处卡篇目升级为完整解读（4 批）
@@ -115,6 +116,7 @@ shimai/
 │   ├── data-morepoems7.js  # 第十批诗人的名句入口与人物卡（POEM_SOURCES / PERSONS）
 │   ├── data-morepoems8.js  # 第十一批诗人的名句入口与人物卡（POEM_SOURCES / PERSONS）
 │   ├── data-morepoems9.js  # 第十二批诗人的名句入口与人物卡（POEM_SOURCES / PERSONS）
+│   ├── data-patches.js     # 名句入口校订（错挂改指、异文归一）与 65 位诗人简介补全（BIO_ADD / BIO_ADD2，全站简介均 ≥100 字）
 │   ├── data-stageworks.js  # 节点作品挂载补丁：正文引用的作品补挂到 stages[].works
 │   ├── data-taxonomy.js    # 分类口径：朝代/体裁归并成筛选分组，原始细分标签保留展示
 │   ├── data-tags.js        # 季节与意象标签：春夏秋冬筛选 + 树木/建筑等搜索标签
@@ -190,20 +192,20 @@ git push origin add/<篇目或功能名>   # 然后开 Pull Request
    - **Build command** = `npm run build`
    - **Build output directory** = `dist`
    - 若界面有 **Deploy command** 字段：**清空留空**，不要填 `npx wrangler deploy`（那是 Worker 形态的命令）；
-4. **Save and Deploy**：日志出现 `Success: Build command completed`、上传 `dist/` 的 58 个文件、部署成功即上线。之后每次 push `main` 自动重新部署，PR 也有预览部署。
+4. **Save and Deploy**：日志出现 `Success: Build command completed`、上传 `dist/` 的 60 个文件、部署成功即上线。之后每次 push `main` 自动重新部署，PR 也有预览部署。
    - **成功判据（可远程核验）**：Pages Git 集成部署成功后，GitHub commit 上会出现由 GitHub App `cloudflare-workers-and-pages` 写入的 check-run **`Cloudflare Pages: Deployed successfully`**（同账号 `china_world_heritage` 的每个 commit 都有）；本仓库所有 commit 目前只有两条 `github-actions` 检查（数据一致性校验、部署到 GitHub Pages），说明尚未连上 Pages Git 集成。
 
 仓库侧对应文件：
 
 - `wrangler.toml`：Pages 形态（`name = "shimai-poetry"` + `pages_build_output_dir = "./dist"`），**不要**改成 `[assets]` 或 `main` —— 那是 Worker 形态，会分配 `<项目名>.<账户子域>.workers.dev`，地址里会带账户名；
-- `scripts/build.mjs`（`npm run build`）：零依赖，把 `index.html`、它引用的 52 个 JS/CSS，以及 `favicon.svg` / `robots.txt` / `sitemap.xml` / `404.html` / `_headers` 复制到 `dist/`，共 58 个文件；新增数据文件同步 `index.html` 后无需改构建脚本；
+- `scripts/build.mjs`（`npm run build`）：零依赖，把 `index.html`、它引用的 54 个 JS/CSS，以及 `favicon.svg` / `robots.txt` / `sitemap.xml` / `404.html` / `_headers` 复制到 `dist/`，共 60 个文件；新增数据文件同步 `index.html` 后无需改构建脚本；
 - `.node-version`：锁定 Node 22（Cloudflare 日志实测 `nodejs@22.24.0`）；
 - 站点级静态文件与参考站点的 `public/` 等价，直接放在仓库根目录：`favicon.svg`、`robots.txt`、`sitemap.xml`（hash 路由单页，只列首页）、`404.html`、`_headers`（Cloudflare Pages 的安全头与缓存策略，GitHub Pages 忽略）。
 
 验证部署是否生效：
 
 ```bash
-npm run build   # 本地先确认 dist/ 产出 58 个文件
+npm run build   # 本地先确认 dist/ 产出 60 个文件
 curl -I https://shimai-poetry.pages.dev/                        # 200 且 server: cloudflare
 curl -s https://shimai-poetry.pages.dev/ | grep '<title>'       # 诗脉 · 读懂诗人，再读他的诗
 curl -sI https://shimai-poetry.pages.dev/favicon.svg | head -1  # 200
