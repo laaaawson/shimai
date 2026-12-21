@@ -78,7 +78,7 @@ const STAGE_WORK_LINKS = {
     '701|生于蒲州，名出维摩诘': ['jiuyuejiuri'],
     '约730|妻亡不续，孤居三十年': ['zhuliguan'],
     '约741|得辋川别业，半官半隐': ['zhuliguan'],
-    '约758|复官至尚书右丞': ['zhongnanbieye'],
+    '760|复官至尚书右丞': ['zhongnanbieye'],
     '约761以后|诗中有画，王孟并称': ['xiangsi', 'songyuaner', 'shizhisai', 'shanjuqiuming', 'luzhai', 'zhuliguan']
   },
 
