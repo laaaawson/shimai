@@ -1,14 +1,12 @@
 /* 诗脉 · 节点作品挂载补丁
-   时间线正文里引用了诗句、或提到《篇名》，却没有把该作品挂到节点 works 的情况，
-   在这里统一补上，让每个节点下面都能直接点「进入诗文阅读」，而不是只能点正文里的诗句。
-   键：poetId → 'year|title' → 作品 id 数组；只补正文确实引用到的作品。 */
+   时间线正文里提到《篇名》或引用诗句、却没有把该作品挂到节点 works 的情况，在这里统一补上，
+   让每个节点下面都能直接点「进入诗文阅读」。只补与节点时期相符的作品：
+   卒年/身后/远年回顾节点若只是引名句作感慨、而作品另有创作节点，不再补挂；
+   仅引句但节点即创作时期（前后 2 年内，或正文即以该诗为话题）的保留。
+   键：poetId → 'year|title' → 作品 id 数组。 */
 const STAGE_WORK_LINKS = {
   sushi: {
-    '1077|徐州抗洪': ['dingfengbo'],
-    '1091|辗转州郡，风云再变': ['nanhaiwuweng'],
-    '1094|贬惠州，岭南岁月': ['huizhouyijue', 'liuruting'],
-    '1097|再贬儋州，天涯海角': ['nanhaiwuweng', 'biehainan'],
-    '1101|北归病逝，一生如梦': ['dingfengbo']
+    '1094|贬惠州，岭南岁月': ['huizhouyijue', 'liuruting']
   },
 
   libai: {
@@ -23,7 +21,7 @@ const STAGE_WORK_LINKS = {
     '759|弃官入蜀，一路流民': ['xinanli', 'tongguanli', 'shihaoli', 'xinhunbie', 'chuilaobie', 'wujiabie'],
     '760|成都草堂，片刻安宁': ['chunyexiyu'],
     '762|闻官军收河南河北': ['wenguanjun'],
-    '765|离蜀漂泊，天地沙鸥': ['wangyue', 'qiuxing1']
+    '765|离蜀漂泊，天地沙鸥': ['qiuxing1']
   },
 
   xinqiji: {
@@ -69,13 +67,11 @@ const STAGE_WORK_LINKS = {
     '约399|入桓玄幕，乱世浮沉': ['yinjiu'],
     '405|彭泽令，不为五斗米折腰': ['guiqulaixi'],
     '约406|归园田居，复得返自然': ['guiyuantianju3'],
-    '420|刘裕代晋，隐者不出': ['yongjingke', 'dushanhaijing1'],
-    '约427以后|苏轼和陶，田园诗宗': ['yinjiu']
+    '420|刘裕代晋，隐者不出': ['yongjingke', 'dushanhaijing1']
   },
 
   wangwei: {
-    '701|生于蒲州，名出维摩诘': ['jiuyuejiuri'],
-    '约730|妻亡不续，孤居三十年': ['zhuliguan'],
+    '约717|游长安，诗名早著': ['jiuyuejiuri'],
     '约741|得辋川别业，半官半隐': ['zhuliguan'],
     '760|复官至尚书右丞': ['zhongnanbieye'],
     '约761以后|诗中有画，王孟并称': ['xiangsi', 'songyuaner', 'shizhisai', 'shanjuqiuming', 'luzhai', 'zhuliguan']
@@ -94,7 +90,6 @@ const STAGE_WORK_LINKS = {
 
   gaoshi: {
     '约731|北游燕赵，欲入军幕': ['yingzhouge'],
-    '765|卒，谥忠': ['yangexing', 'biedongda'],
     '约765以后|高岑并称，边塞双峰': ['yangexing', 'biedongda']
   },
 
@@ -140,7 +135,7 @@ const STAGE_WORK_LINKS = {
 
   dumu: {
     '约837|宣州判官，江南咏史': ['epanggongfu'],
-    '850|入为司勋员外郎，修国史': ['shanxing', 'epanggongfu'],
+    '850|入为司勋员外郎，修国史': ['epanggongfu'],
     '约852以后|小李杜，七绝与史论': ['epanggongfu', 'boqinhuai', 'chibi', 'shanxing']
   },
 
@@ -148,13 +143,11 @@ const STAGE_WORK_LINKS = {
     '838|入王茂元幕，娶其女': ['yeyujibei'],
     '约842|丁母忧，闲居永乐学道': ['jinse'],
     '858|罢归郑州，病卒': ['dengleyouyuan'],
-    '约858以后|一篇锦瑟解人难': ['jinse', 'wuti', 'dengleyouyuan']
+    '约858以后|一篇锦瑟解人难': ['jinse', 'wuti']
   },
 
   liqingzhao: {
     '约1099|少女词名，点绛唇与如梦令': ['rumengling_changji', 'dianjiangchun'],
-    '1129|明诚病逝建康': ['yijianmei'],
-    '约1150|声声慢，寻寻觅觅': ['yijianmei'],
     '约1155以后|婉约词宗，易安体': ['xiarijueju']
   },
 
@@ -162,8 +155,7 @@ const STAGE_WORK_LINKS = {
     '约1144|娶唐琬，沈园之恨': ['chaitoufeng', 'shenyuan1'],
     '1163|隆兴初赐进士出身，力主北伐': ['shufen', 'guanshanyue'],
     '约1167|闲居山阴，游山西村': ['busuanziyongmei'],
-    '1172|南郑幕府，铁马秋风大散关': ['shufen'],
-    '约1210以后|九千首诗，剑南气魄': ['youshanxicun', 'busuanziyongmei']
+    '1172|南郑幕府，铁马秋风大散关': ['shufen']
   },
 
   liuyong: {
@@ -200,7 +192,6 @@ const STAGE_WORK_LINKS = {
 
   chenziang: {
     '约686|北征突厥，感遇初成': ['ganyu2'],
-    '692|丁继母忧，解官归蜀': ['ganyu2'],
     '695|擢右拾遗，建言益切': ['dengyouzhoutai'],
     '约710以后|唐音开山，风骨之祖': ['ganyu2', 'dengyouzhoutai']
   },
@@ -208,7 +199,6 @@ const STAGE_WORK_LINKS = {
   wangzhihuan: {
     '约725|漫游河朔，交高适王昌龄': ['dengguanque', 'liangzhouci', 'yanci'],
     '约730|旗亭画壁，一场诗坛传说': ['liangzhouci'],
-    '742|卒于文安任所': ['liangzhouci'],
     '约742以后|六首存世，两首不朽': ['dengguanque', 'liangzhouci']
   },
 
@@ -218,7 +208,6 @@ const STAGE_WORK_LINKS = {
 
   weiyingwu: {
     '约788|苏州刺史，世称韦苏州': ['jilidan'],
-    '约791|罢郡寓居，贫而自适': ['chuzhouxijian'],
     '约792以后|王孟韦柳，淡远一脉': ['chuzhouxijian']
   },
 
@@ -276,21 +265,17 @@ const STAGE_WORK_LINKS = {
 
   yuanzhen: {
     '约809|娶韦丛，旋赋遣悲怀': ['qianbeihuai2', 'qianbeihuai3'],
-    '815|通州司马，通江唱和': ['wenletian'],
-    '831|暴卒武昌，元白之终': ['lisisi']
+    '815|通州司马，通江唱和': ['wenletian']
   },
 
   liuchangqing: {
     '约757|长洲尉、海盐令，初下狱': ['xinnianzuo'],
     '约770|监察御史、转运判官': ['changshaguojiayi'],
-    '约777|吴仲孺诬奏，再贬睦州': ['fengxue_suzhuren'],
     '约789|卒于江南，大历之音': ['fengxue_suzhuren', 'songlingche', 'changshaguojiayi']
   },
 
   nalanxingde: {
-    '1676|成进士，授三等侍卫': ['changxiangsi_nalan'],
-    '1677|卢氏病逝，悼亡之痛': ['huanxisha_shuinian', 'jinlüqu_wangfu'],
-    '约1685以后|北宋以来，一人而已': ['mulanhu', 'changxiangsi_nalan']
+    '1677|卢氏病逝，悼亡之痛': ['huanxisha_shuinian', 'jinlüqu_wangfu']
   },
 
   mazhiyuan: {
@@ -306,7 +291,6 @@ const STAGE_WORK_LINKS = {
   },
 
   zengji: {
-    '1162|孝宗即位，以通奉大夫致仕': ['sanqudaozhong'],
     '1166|卒，谥文清': ['yujuwuxing', 'sanqudaozhong']
   },
 
@@ -328,14 +312,12 @@ const STAGE_WORK_LINKS = {
   },
 
   tangxianzu: {
-    '约1565|从罗汝芳、徐良傅学': ['mudantingjitici'],
     '1598|玉茗堂，牡丹亭成': ['mudantingjitici'],
-    '1616|卒，与莎翁同年': ['mudantingyouyuan', 'mudantingjitici']
+    '1616|卒，与莎翁同年': ['mudantingyouyuan']
   },
 
   wangpan: {
-    '约1505|正德初，河上官船': ['chaotianziyonglaba'],
-    '约1520|野菜谱，以备荒年': ['chaotianziyonglaba']
+    '约1505|正德初，河上官船': ['chaotianziyonglaba']
   },
 
   guanhanqing: {
