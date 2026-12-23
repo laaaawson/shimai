@@ -14,8 +14,7 @@ const STAGE_WORK_LINKS = {
   libai: {
     '720|初出蜀，干谒无功': ['shangliyong'],
     '725|仗剑去国，辞亲远游': ['dujingmensongbie'],
-    '742|奉诏入京，供奉翰林': ['nanlingbieertong', 'qingpingtiao1'],
-    '762|病逝当涂，落幕': ['jiangjinjiu']
+    '742|奉诏入京，供奉翰林': ['nanlingbieertong', 'qingpingtiao1']
   },
 
   dufu: {
