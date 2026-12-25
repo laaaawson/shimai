@@ -200,6 +200,46 @@ const ILLUSTRATIONS = {
     liuchangqing: {
       src: 'assets/illus/poet/liuchangqing.webp', thumb: 'assets/illus/poet/liuchangqing-thumb.webp',
       alt: '刘长卿全身像（横幅册页）：唐式幞头、青灰圆领袍外披旧氅，肩雪拄杖提行囊立于芙蓉山柴门前，背景雪山枯树、白屋茅舍、柴门黄狗、疏林与飞雪'
+    },
+    nalanxingde: {
+      src: 'assets/illus/poet/nalanxingde.webp', thumb: 'assets/illus/poet/nalanxingde-thumb.webp',
+      alt: '纳兰性德全身像（横幅册页）：清代暖帽红缨、长辫、石青长袍外罩藏青马褂，佩腰刀持词稿立于深秋府邸园林水榭回廊，背景残荷、金黄梧叶红枫、孤灯与残月'
+    },
+    mazhiyuan: {
+      src: 'assets/illus/poet/mazhiyuan.webp', thumb: 'assets/illus/poet/mazhiyuan-thumb.webp',
+      alt: '马致远全身像（横幅册页）：元代软巾、赭灰交领布袍，拄竹杖持曲稿立于秋日古道石桥边，身旁一匹瘦马，背景枯藤老树昏鸦、小桥流水人家、古道西风黄叶与远山'
+    },
+    zhangyanghao: {
+      src: 'assets/illus/poet/zhangyanghao.webp', thumb: 'assets/illus/poet/zhangyanghao-thumb.webp',
+      alt: '张养浩全身像（横幅册页）：元代幞头、深青圆领官袍革带，持文书立于潼关城外黄土高坡，背景潼关城楼、奔涌黄河、峰峦如聚、秋云与飞雁'
+    },
+    zhuxi: {
+      src: 'assets/illus/poet/zhuxi.webp', thumb: 'assets/illus/poet/zhuxi-thumb.webp',
+      alt: '朱熹全身像（横幅册页）：南宋高士巾、深青交领宽袖道袍，持书卷立于书院方塘石阶，背景半亩方塘天光云影、石栏垂柳、白鹿洞书院白墙青瓦、修竹苍松与远山'
+    },
+    zengji: {
+      src: 'assets/illus/poet/zengji.webp', thumb: 'assets/illus/poet/zengji-thumb.webp',
+      alt: '曾几全身像（横幅册页）：南宋幅巾、淡青灰圆领袍，拄竹杖提竹篓立于三衢山道溪岸，背景黄梅满树、黄鹂栖枝、绿荫山道、溪边小舟与晴云青山'
+    },
+    songlian: {
+      src: 'assets/illus/poet/songlian.webp', thumb: 'assets/illus/poet/songlian-thumb.webp',
+      alt: '宋濂全身像（横幅册页）：黑色幅巾、青灰交领布袍，执笔捧古书立于雪中书院窗前，脚边竹编书箧，背景雪屋、翠竹红梅、案头书卷砚台与漫天细雪'
+    },
+    zhangdai: {
+      src: 'assets/illus/poet/zhangdai.webp', thumb: 'assets/illus/poet/zhangdai-thumb.webp',
+      alt: '张岱全身像（横幅册页）：明式方巾、深赭毳衣大氅，提红泥火炉立于一叶扁舟船头，背景雪后西湖上下一白、长堤一痕、湖心亭一点、淡墨远山与飞雪'
+    },
+    guiyouguang: {
+      src: 'assets/illus/poet/guiyouguang.webp', thumb: 'assets/illus/poet/guiyouguang-thumb.webp',
+      alt: '归有光全身像（横幅册页）：明代方巾、青灰交领布袍，持书卷轻扶轩窗立于项脊轩小院，背景满架图书、亭亭如盖的枇杷树、修竹兰草、啄食小鸟与明月'
+    },
+    tangxianzu: {
+      src: 'assets/illus/poet/tangxianzu.webp', thumb: 'assets/illus/poet/tangxianzu-thumb.webp',
+      alt: '汤显祖全身像（横幅册页）：明代方巾、淡青交领直裰，持曲本执毛笔立于玉茗堂牡丹亭畔，背景牡丹亭朱柱飞檐、盛开的红白牡丹、太湖石曲池、回廊漏窗与彩蝶'
+    },
+    wangpan: {
+      src: 'assets/illus/poet/wangpan.webp', thumb: 'assets/illus/poet/wangpan-thumb.webp',
+      alt: '王磐全身像（横幅册页）：明代方巾、素米色交领布袍，持曲稿立于高邮城西小楼木栏露台，背景高邮湖运河烟波、垂柳芦苇、远处挂着官旗与大喇叭的官船与飞鸟'
     }
   },
   persons: {},
