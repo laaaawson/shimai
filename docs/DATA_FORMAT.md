@@ -13,6 +13,12 @@
 - 字符串一律用英文单引号 `'` 包裹；正文内的引用用「」或《》。不要用 ASCII 双引号做 JS 字符串分隔符（容易与正文引号冲突）。
 - 校验工具用 `new Function()` 把数据文件（排除 `app.js`）拼接执行后取全局常量，`npm run check` 与浏览器看到的是同一份数据。
 
+### 插图文件与清单
+
+- 图片放在 `assets/illus/poet/`（后续还有 `persons/`、`works/`），文件名用条目 id：`<id>.webp`（诗人 640×800 主图）与 `<id>-thumb.webp`（240×300 缩略图），4:5 裁切已避开生成平台右下角标识。
+- `js/data-illus.js` 的 `ILLUSTRATIONS.poets[id]` 目前含 `src`、`thumb`、`alt`；作品的 `src` / `thumb` / `alt` 约定相同，后续可加 `refs`、`caption`。
+- 规范见 [ILLUSTRATIONS.md](ILLUSTRATIONS.md)；`npm run check` 会校验插图指向的 id 是否存在、文件是否真实存在、`alt` 是否为空。
+
 ### 当前脚本顺序
 
 | # | 文件 | 职责 |
@@ -42,7 +48,8 @@
 | 59 | `data-stageworks.js` | 节点作品挂载补丁：正文里引用了诗句或《篇名》却未挂到该节点 `works` 的作品，按 `poetId → 'year|title'` 统一补上 |
 | 60 | `data-taxonomy.js` | 分类口径 `TAXONOMY`：把细分朝代/体裁归并为筛选分组，为诗人补 `dynastyGroup`、为作品补 `dynastyGroup` / `formGroup` |
 | 61 | `data-tags.js` | 季节与意象标签：`SEASONS` / `WORK_SEASONS` / `TAG_RULES`，为作品补 `seasons` 与 `tags`，并提供 `SEASON_WORDS` 供搜索扩展 |
-| 62 | `app.js` | 渲染层，最后加载 |
+| 62 | `data-illus.js` | 插图清单 `ILLUSTRATIONS`：`meta` 风格与说明，`poets` / `persons` / `works` 按 id 登记 `src` / `thumb` / `alt`；缺图自动回退到 SVG 占位 |
+| 63 | `app.js` | 渲染层，最后加载 |
 
 第 23 位 `entities.js` 之后的文件可以直接改写 `POEM_SOURCES`、用 `PERSONS.push(...)` 追加人物，这是**有意的覆盖**：把原本只有出处卡的 key 升级成 `{ work: '作品id' }`。
 

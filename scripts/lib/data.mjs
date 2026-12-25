@@ -34,7 +34,7 @@ export function loadData() {
   const files = scriptFiles().filter(f => path.basename(f) !== 'app.js');
   const src = files.map(f => read(f)).join('\n');
   // eslint-disable-next-line no-new-func
-  return new Function(src + '\nreturn { POETS, WORKS, ERAS, POEM_SOURCES, PERSONS, TAXONOMY, SEASONS, SEASON_WORDS, NAV, VIDEO_LINK };')();
+  return new Function(src + '\nreturn { POETS, WORKS, ERAS, POEM_SOURCES, PERSONS, TAXONOMY, SEASONS, SEASON_WORDS, NAV, VIDEO_LINK, ILLUSTRATIONS: typeof ILLUSTRATIONS !== \"undefined\" ? ILLUSTRATIONS : null };')();
 }
 
 /** 复用 app.js 里的名句与高亮逻辑，确保校验口径与页面一致 */

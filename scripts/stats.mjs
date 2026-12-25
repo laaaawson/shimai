@@ -6,7 +6,7 @@
 
 import { loadData, loadHighlighter, highlightTexts } from './lib/data.mjs';
 
-const { POETS, WORKS, ERAS, POEM_SOURCES, PERSONS } = loadData();
+const { POETS, WORKS, ERAS, POEM_SOURCES, PERSONS, ILLUSTRATIONS } = loadData();
 const { renderOriginalLines } = loadHighlighter(POEM_SOURCES);
 const works = Object.values(WORKS);
 const stages = POETS.flatMap(p => p.stages);
@@ -16,6 +16,7 @@ const data = {
   作品: works.length,
   时代现场: ERAS.length,
   人物: PERSONS.length,
+  插图: ILLUSTRATIONS ? ['poets','persons','works'].reduce((n,k) => n + Object.keys(ILLUSTRATIONS[k]||{}).length, 0) : 0,
   诗句入口: Object.keys(POEM_SOURCES).length,
   生平节点: stages.length,
   生平字数: stages.reduce((n, s) => n + (s.detail || []).join('').length + String(s.event || '').length + String(s.insight || '').length, 0),

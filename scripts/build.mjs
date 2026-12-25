@@ -31,7 +31,17 @@ staticFiles.forEach(f => {
   fs.copyFileSync(src, path.join(out, f));
 });
 
+// 插图目录（人物画像、诗意图）：整目录原样复制，HTML 里用相对路径引用，不在 script/css 清单里
+const countFiles = dir => fs.readdirSync(dir, { withFileTypes: true })
+  .reduce((n, e) => n + (e.isDirectory() ? countFiles(path.join(dir, e.name)) : 1), 0);
+let illusCount = 0;
+const illusRoot = path.join(root, 'assets');
+if (fs.existsSync(illusRoot)) {
+  fs.cpSync(illusRoot, path.join(out, 'assets'), { recursive: true });
+  illusCount = countFiles(path.join(out, 'assets'));
+}
+
 console.log(
-  `构建完成：dist/ 共 ${assets.length + staticFiles.length + 1} 个文件` +
-  `（index.html + ${assets.length} 个引用资源 + ${staticFiles.length} 个静态文件）`
+  `构建完成：dist/ 共 ${assets.length + staticFiles.length + illusCount + 1} 个文件` +
+  `（index.html + ${assets.length} 个引用资源 + ${staticFiles.length} 个静态文件 + ${illusCount} 个插图文件）`
 );

@@ -44,11 +44,11 @@ try {
   err(`数据装载失败：${e.message}`);
   report();
 }
-const { POETS, WORKS, ERAS, POEM_SOURCES, PERSONS, TAXONOMY, SEASONS } = D;
+const { POETS, WORKS, ERAS, POEM_SOURCES, PERSONS, TAXONOMY, SEASONS, ILLUSTRATIONS } = D;
 
 /* ---------- 2. 诗人与生平 ---------- */
 const poetIds = new Set();
-let stageCount = 0, bioChars = 0;
+let stageCount = 0, bioChars = 0, illusCount = 0;
 POETS.forEach(p => {
   const label = `诗人 ${p.id || '(无 id)'}`;
   if (poetIds.has(p.id)) err(`诗人 id 重复：${p.id}`);
@@ -196,6 +196,30 @@ try {
 halfSentences.slice(0, 20).forEach(x => warn(`疑似半句高亮：${x}`));
 if (halfSentences.length > 20) warn(`另有 ${halfSentences.length - 20} 条疑似半句高亮`);
 
+/* ---------- 6.5 插图清单（AI 生成 · 艺术再现） ---------- */
+try {
+  const idSets = {
+    poets: new Set(POETS.map(p => p.id)),
+    persons: new Set(PERSONS.map(p => p.id)),
+    works: new Set(Object.keys(WORKS))
+  };
+  if (ILLUSTRATIONS) {
+    Object.entries(idSets).forEach(([kind, ids]) => {
+      const dict = ILLUSTRATIONS[kind] || {};
+      Object.entries(dict).forEach(([id, art]) => {
+        illusCount++;
+        if (!ids.has(id)) err(`插图 ${kind}/${id} 指向不存在的条目`);
+        ['src', 'thumb', 'alt'].forEach(f => { if (!art[f]) err(`插图 ${kind}/${id} 缺少字段 ${f}`); });
+        [art.src, art.thumb].filter(Boolean).forEach(rel => {
+          if (!fs.existsSync(path.join(ROOT, rel))) err(`插图文件不存在：${rel}`);
+        });
+      });
+    });
+  }
+} catch (e) {
+  err(`插图清单校验失败：${e.message}`);
+}
+
 /* ---------- 7. 文本卫生（警告级） ---------- */
 const LEFT_OVER = /\b(returned|human|familiar|water|inherits|Upper|position|former|friendship|contemporaries|incubation|fifth|calibrate|gradual|undefined|TODO|FIXME)\b/;
 scriptFiles().filter(f => path.basename(f) !== 'app.js').forEach(f => {
@@ -208,7 +232,7 @@ scriptFiles().filter(f => path.basename(f) !== 'app.js').forEach(f => {
 function report() {
   const stat = D ? {
     诗人: POETS.length, 作品: Object.keys(WORKS).length, 时代现场: ERAS.length,
-    人物: PERSONS.length, 诗句入口: Object.keys(POEM_SOURCES).length,
+    人物: PERSONS.length, 插图: illusCount, 诗句入口: Object.keys(POEM_SOURCES).length,
     生平节点: stageCount, 生平字数: bioChars, 原文字数: originalChars,
     可高亮作品: markedWorks, 高亮片段: markCount
   } : {};

@@ -11,6 +11,10 @@
   }
   function poetById(id){ return POETS.find(p => p.id === id); }
   function workCount(){ return Object.keys(WORKS).length; }
+  /* ---------- 插图（AI 生成 · 艺术再现） ---------- */
+  function illusOf(kind, id){
+    return (typeof ILLUSTRATIONS !== 'undefined' && ILLUSTRATIONS[kind] && ILLUSTRATIONS[kind][id]) || null;
+  }
 
   /* ---------- 实体识别：把正文中的诗句与人名变成可点击节点 ---------- */
   const MATCHERS = buildMatchers();
@@ -214,9 +218,10 @@
   function poetCard(p){
     const colorMap = {ink:'cinnabar',red:'cinnabar',blue:'jade',teal:'jade',gold:'gold',cinnabar:'cinnabar',jade:'jade'};
     const count = p.stages.reduce((n,s) => n + (s.works||[]).length, 0);
+    const art = illusOf('poets', p.id);
     return `<a class="poet-card" href="#/poet/${p.id}">
       <div class="poet-card-top" style="background:var(--${colorMap[p.color]||'jade'}-soft)">
-        ${mountainArt('poet')}
+        ${art ? `<img class="poet-card-art" src="${esc(art.thumb || art.src)}" alt="" loading="lazy" decoding="async" width="240" height="300">` : mountainArt('poet')}
       </div>
       <div class="poet-card-content">
         <div class="poet-card-name">${esc(p.name)} <small>${esc(p.dynasty)}</small></div>
@@ -267,6 +272,7 @@
   function viewPoet(id){
     const p = poetById(id);
     if(!p) return viewNotFound();
+    const portrait = illusOf('poets', id);
     const stagesHtml = p.stages.map((s,i) => {
       const hasWorks = (s.works||[]).length > 0;
       const hasDetail = Array.isArray(s.detail) && s.detail.length > 0;
@@ -307,7 +313,10 @@
             <div class="poet-hero-bio">${linkify(p.bio)}</div>
             <div class="poet-hero-tags">${p.tags.map(t => `<span class="tag jade">${esc(t)}</span>`).join('')}</div>
           </div>
-          <div class="poet-hero-art">${mountainArt('poet')}</div>
+          <div class="poet-hero-art">
+            ${portrait ? `<img class="poet-portrait" src="${esc(portrait.src)}" alt="${esc(portrait.alt || (p.name + '画像'))}" width="640" height="800" decoding="async">` : mountainArt('poet')}
+            ${portrait ? '<span class="poet-portrait-note">AI 生成 · 艺术再现</span>' : ''}
+          </div>
         </div>
       </section>
       <section class="section wrap">
@@ -706,6 +715,7 @@
   function entityPersonHtml(id){
     const p = personById(id);
     if(!p) return '';
+    const avatar = illusOf('persons', id) || illusOf('poets', id);
     const related = (p.related||[]).map(personById).filter(Boolean);
     const relHtml = related.length ? `<section class="dsec">
       <div class="dsec-head"><div class="dsec-num">◇</div><h4>相关人物</h4><span class="hint">点名字继续跳转</span></div>
@@ -722,6 +732,7 @@
     const enter = p.poetId ? `<a class="ent-primary" href="#/poet/${p.poetId}" data-close-drawer>进入${esc(p.name)}的生平时间线 →</a>` : '';
     return `${entityTop('人物简介')}
       <div class="drawer-hero">
+        ${avatar ? `<img class="drawer-avatar" src="${esc(avatar.thumb || avatar.src)}" alt="${esc(p.name)}画像（AI 生成 · 艺术再现）" width="240" height="300" loading="lazy" decoding="async">` : ''}
         <div class="drawer-hero-kicker">人物图谱 · ${esc(p.dynasty)}</div>
         <h2 class="drawer-title" id="drawerTitle">${esc(p.name)}</h2>
         <div class="ep-meta">${esc(p.role)}</div>
