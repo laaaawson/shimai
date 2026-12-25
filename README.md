@@ -127,7 +127,7 @@ shimai/
 │   ├── data-illus.js       # 插图清单：诗人 / 人物 / 作品的 AI 工笔画像与诗意图路径、alt 文案
 │   └── app.js              # 渲染层：hash 路由、页面、抽屉、linkify、名句高亮
 ├── assets/
-│   └── illus/poet/         # 诗人画像 WebP（640×800 主图 + 240×300 缩略图），命名用诗人 id
+│   └── illus/poet/         # 诗人画像 WebP（1280×800，8:5 横幅主图 + 320×200 缩略图），命名用诗人 id
 ├── scripts/
 │   ├── lib/data.mjs        # 公共装载模块（与浏览器同序合并执行）
 │   ├── build.mjs           # npm run build：零依赖组装 dist/（Cloudflare 构建用）

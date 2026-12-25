@@ -15,7 +15,7 @@
 
 ### 插图文件与清单
 
-- 图片放在 `assets/illus/poet/`（后续还有 `persons/`、`works/`），文件名用条目 id：`<id>.webp`（诗人 640×800 主图）与 `<id>-thumb.webp`（240×300 缩略图），4:5 裁切已避开生成平台右下角标识。
+- 图片放在 `assets/illus/poet/`（后续还有 `persons/`、`works/`），文件名用条目 id：`<id>.webp`（1280×800，8:5 横幅主图）与 `<id>-thumb.webp`（320×200 缩略图），由 1536×1024 原图裁为 8:5（避开生成平台右下角标识）后生成。
 - `js/data-illus.js` 的 `ILLUSTRATIONS.poets[id]` 目前含 `src`、`thumb`、`alt`；作品的 `src` / `thumb` / `alt` 约定相同，后续可加 `refs`、`caption`。
 - 规范见 [ILLUSTRATIONS.md](ILLUSTRATIONS.md)；`npm run check` 会校验插图指向的 id 是否存在、文件是否真实存在、`alt` 是否为空。
 

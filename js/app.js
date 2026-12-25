@@ -221,7 +221,7 @@
     const art = illusOf('poets', p.id);
     return `<a class="poet-card" href="#/poet/${p.id}">
       <div class="poet-card-top" style="background:var(--${colorMap[p.color]||'jade'}-soft)">
-        ${art ? `<img class="poet-card-art" src="${esc(art.thumb || art.src)}" alt="" loading="lazy" decoding="async" width="240" height="300">` : mountainArt('poet')}
+        ${art ? `<img class="poet-card-art" src="${esc(art.thumb || art.src)}" alt="" loading="lazy" decoding="async" width="320" height="200">` : mountainArt('poet')}
       </div>
       <div class="poet-card-content">
         <div class="poet-card-name">${esc(p.name)} <small>${esc(p.dynasty)}</small></div>
@@ -314,7 +314,7 @@
             <div class="poet-hero-tags">${p.tags.map(t => `<span class="tag jade">${esc(t)}</span>`).join('')}</div>
           </div>
           <div class="poet-hero-art">
-            ${portrait ? `<img class="poet-portrait" src="${esc(portrait.src)}" alt="${esc(portrait.alt || (p.name + '画像'))}" width="640" height="800" decoding="async">` : mountainArt('poet')}
+            ${portrait ? `<img class="poet-portrait" src="${esc(portrait.src)}" alt="${esc(portrait.alt || (p.name + '画像'))}" width="1280" height="800" decoding="async">` : mountainArt('poet')}
             ${portrait ? '<span class="poet-portrait-note">AI 生成 · 艺术再现</span>' : ''}
           </div>
         </div>
@@ -732,7 +732,7 @@
     const enter = p.poetId ? `<a class="ent-primary" href="#/poet/${p.poetId}" data-close-drawer>进入${esc(p.name)}的生平时间线 →</a>` : '';
     return `${entityTop('人物简介')}
       <div class="drawer-hero">
-        ${avatar ? `<img class="drawer-avatar" src="${esc(avatar.thumb || avatar.src)}" alt="${esc(p.name)}画像（AI 生成 · 艺术再现）" width="240" height="300" loading="lazy" decoding="async">` : ''}
+        ${avatar ? `<img class="drawer-avatar" src="${esc(avatar.thumb || avatar.src)}" alt="${esc(p.name)}画像（AI 生成 · 艺术再现）" width="320" height="200" loading="lazy" decoding="async">` : ''}
         <div class="drawer-hero-kicker">人物图谱 · ${esc(p.dynasty)}</div>
         <h2 class="drawer-title" id="drawerTitle">${esc(p.name)}</h2>
         <div class="ep-meta">${esc(p.role)}</div>
