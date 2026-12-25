@@ -104,6 +104,102 @@ const ILLUSTRATIONS = {
     dumu: {
       src: 'assets/illus/poet/dumu.webp', thumb: 'assets/illus/poet/dumu-thumb.webp',
       alt: '杜牧全身像（横幅册页）：唐式幞头、深青圆领袍，举杯立于扬州烟雨石桥，背景红枫、亭台楼阁与画舫'
+    },
+    lishangyin: {
+      src: 'assets/illus/poet/lishangyin.webp', thumb: 'assets/illus/poet/lishangyin-thumb.webp',
+      alt: '李商隐全身像（横幅册页）：唐式幞头、深青蓝圆领袍，持无题诗稿立于巴山驿馆秋池边，背景夜雨、梧桐残荷、窗内烛光与远山'
+    },
+    liqingzhao: {
+      src: 'assets/illus/poet/liqingzhao.webp', thumb: 'assets/illus/poet/liqingzhao-thumb.webp',
+      alt: '李清照全身像（横幅册页，宋代女装）：高髻玉钗、月白直领长褙子配淡青抹胸长裙与披帛，持词稿拈梅花立于江南庭院梅树下，背景太湖石、窗棂与归雁'
+    },
+    luyou: {
+      src: 'assets/illus/poet/luyou.webp', thumb: 'assets/illus/poet/luyou-thumb.webp',
+      alt: '陆游全身像（横幅册页）：宋式幞头、赭褐圆领袍外披深青披风，按剑持诗稿立于山阴江坡北望，背景镜湖会稽山、老柳芦苇与北飞雁'
+    },
+    liuyong: {
+      src: 'assets/illus/poet/liuyong.webp', thumb: 'assets/illus/poet/liuyong-thumb.webp',
+      alt: '柳永全身像（横幅册页）：北宋幞头、青灰圆领襕衫，持词稿举酒盏立于汴京虹桥，背景汴河画舫、酒楼酒旗、垂柳与远山'
+    },
+    fanzhongyan: {
+      src: 'assets/illus/poet/fanzhongyan.webp', thumb: 'assets/illus/poet/fanzhongyan-thumb.webp',
+      alt: '范仲淹全身像（横幅册页）：北宋展脚幞头、紫红官袍玉带，持文稿立于邓州城楼高台，背景洞庭湖烟波、岳阳楼、君山、风帆与沙鸥'
+    },
+    liyu: {
+      src: 'assets/illus/poet/liyu.webp', thumb: 'assets/illus/poet/liyu-thumb.webp',
+      alt: '李煜全身像（横幅册页）：五代幞头、月白宽袖长袍，持词稿倚雕栏立于小楼前，背景深院梧桐、残月、一江春水与宫墙寒云'
+    },
+    liuyuxi: {
+      src: 'assets/illus/poet/liuyuxi.webp', thumb: 'assets/illus/poet/liuyuxi-thumb.webp',
+      alt: '刘禹锡全身像（横幅册页）：唐式幞头、深青圆领袍，持诗稿立于金陵乌衣巷口，背景白墙黑瓦、野草闲花、秦淮桥影、夕阳与双燕'
+    },
+    wangbo: {
+      src: 'assets/illus/poet/wangbo.webp', thumb: 'assets/illus/poet/wangbo-thumb.webp',
+      alt: '王勃全身像（横幅册页）：唐式幞头、月白圆领袍，执笔捧文稿立于滕王阁高台，背景楼阁飞檐、赣江孤舟、落霞孤鹜与晚云'
+    },
+    chenziang: {
+      src: 'assets/illus/poet/chenziang.webp', thumb: 'assets/illus/poet/chenziang-thumb.webp',
+      alt: '陈子昂全身像（横幅册页）：唐式幞头、深青圆领袍外披赭灰大氅，按剑持稿立于幽州古台残垣，背景荒草枯木、燕山易水寒云与残阳寒鸦'
+    },
+    wangzhihuan: {
+      src: 'assets/illus/poet/wangzhihuan.webp', thumb: 'assets/illus/poet/wangzhihuan-thumb.webp',
+      alt: '王之涣全身像（横幅册页）：唐式幞头、赭色圆领袍外披深青短氅，按剑举杯立于鹳雀楼高台，背景黄河、中条山、白日依山与归鸟暮云'
+    },
+    lihe: {
+      src: 'assets/illus/poet/lihe.webp', thumb: 'assets/illus/poet/lihe-thumb.webp',
+      alt: '李贺全身像（横幅册页）：唐式幞头、暗青窄袖袍外罩淡赭短褐，执笔提旧锦囊立于荒郊古道，身旁一头瘦驴，背景枯木秋草、残碑、冷月萤火与寒云'
+    },
+    weiyingwu: {
+      src: 'assets/illus/poet/weiyingwu.webp', thumb: 'assets/illus/poet/weiyingwu-thumb.webp',
+      alt: '韦应物全身像（横幅册页）：唐式幞头、淡青圆领袍，持诗稿立于滁州西涧溪岸小桥旁，背景春潮幽草、野渡孤舟、深树黄鹂、细雨与远山'
+    },
+    zhangji: {
+      src: 'assets/illus/poet/zhangji.webp', thumb: 'assets/illus/poet/zhangji-thumb.webp',
+      alt: '张继全身像（横幅册页）：唐式幞头、青灰圆领袍外披暗青短氅，持诗稿立于姑苏枫桥桥头，脚边行囊，背景石拱桥、客船渔火、红枫乌桕、寒山寺、残月与霜天'
+    },
+    mengjiao: {
+      src: 'assets/illus/poet/mengjiao.webp', thumb: 'assets/illus/poet/mengjiao-thumb.webp',
+      alt: '孟郊全身像（横幅册页）：唐式幞头、旧青褐袍外罩补丁短褐，捧家书诗稿立于秋夜茅屋院门前，背景纸窗油灯与老母缝衣侧影、针线笸箩、枯树篱笆与月色寒林'
+    },
+    wentianxiang: {
+      src: 'assets/illus/poet/wentianxiang.webp', thumb: 'assets/illus/poet/wentianxiang-thumb.webp',
+      alt: '文天祥全身像（横幅册页）：宋式幞头、素青长袍外披深青大氅，持文稿立于零丁洋礁石上，背景惊涛孤舟、浪花、暗云海鸟与远山'
+    },
+    gongzizhen: {
+      src: 'assets/illus/poet/gongzizhen.webp', thumb: 'assets/illus/poet/gongzizhen-thumb.webp',
+      alt: '龚自珍全身像（横幅册页）：清代瓜皮小帽长辫、青灰长衫外罩茶褐马褂，持诗稿立于江南运河驿道，背景石桥漕船、垂柳、落花纷飞与暮春群山'
+    },
+    yuqian: {
+      src: 'assets/illus/poet/yuqian.webp', thumb: 'assets/illus/poet/yuqian-thumb.webp',
+      alt: '于谦全身像（横幅册页）：明代乌纱帽、绯红官袍玉带，按剑持文稿立于北京德胜门城楼垛口，背景城墙城楼、明旗营帐旌旗、燕山寒云与飞鸟'
+    },
+    wangmian: {
+      src: 'assets/illus/poet/wangmian.webp', thumb: 'assets/illus/poet/wangmian-thumb.webp',
+      alt: '王冕全身像（横幅册页）：元代竹编斗笠、粗布长衫外罩赭褐短褐，执笔托画纸立于九里山梅林溪畔，背景老梅白梅、茅屋篱笆、小桥溪水与远山'
+    },
+    zhengxie: {
+      src: 'assets/illus/poet/zhengxie.webp', thumb: 'assets/illus/poet/zhengxie-thumb.webp',
+      alt: '郑燮全身像（横幅册页）：清代瓜皮小帽长辫、青灰长衫外罩茶褐马褂，执笔托砚立于小院竹石前，背景白墙月洞门、修竹太湖石、石阶与云山'
+    },
+    yanshu: {
+      src: 'assets/illus/poet/yanshu.webp', thumb: 'assets/illus/poet/yanshu-thumb.webp',
+      alt: '晏殊全身像（横幅册页）：北宋展脚幞头、紫色官袍玉带，端酒盏持词稿立于府邸后园小亭前，背景香径池桥、垂柳海棠、落花双燕、楼阁与斜阳'
+    },
+    qinguan: {
+      src: 'assets/illus/poet/qinguan.webp', thumb: 'assets/illus/poet/qinguan-thumb.webp',
+      alt: '秦观全身像（横幅册页）：北宋幞头、淡青圆领袍，持词稿仰首立于秋夜江畔高台，背景银河纤云飞星、喜鹊群飞、芦苇小舟与淡墨山影'
+    },
+    zhoubangyan: {
+      src: 'assets/illus/poet/zhoubangyan.webp', thumb: 'assets/illus/poet/zhoubangyan-thumb.webp',
+      alt: '周邦彦全身像（横幅册页）：北宋幞头、淡青灰圆领袍，持词谱执笔立于荷塘水榭曲桥边，背景风荷含露、细雨水面、回廊曲桥、垂柳浮萍与远山'
+    },
+    yuanzhen: {
+      src: 'assets/illus/poet/yuanzhen.webp', thumb: 'assets/illus/poet/yuanzhen-thumb.webp',
+      alt: '元稹全身像（横幅册页）：唐式幞头、深青圆领袍，持诗稿立于巫峡江边高崖，背景巫山十二峰、行云雨雾、峡江孤舟、飞雁与远山'
+    },
+    liuchangqing: {
+      src: 'assets/illus/poet/liuchangqing.webp', thumb: 'assets/illus/poet/liuchangqing-thumb.webp',
+      alt: '刘长卿全身像（横幅册页）：唐式幞头、青灰圆领袍外披旧氅，肩雪拄杖提行囊立于芙蓉山柴门前，背景雪山枯树、白屋茅舍、柴门黄狗、疏林与飞雪'
     }
   },
   persons: {},
